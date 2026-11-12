@@ -2,7 +2,7 @@ import uuid
 from pathlib import Path
 from django.db import models
 from django.core.exceptions import ValidationError
-from django.core.validators import RegexValidator
+from django.core.validators import RegexValidator, MinValueValidator, MaxValueValidator
 from django.utils import timezone
 from .validators import validate_upload, validate_link
 
@@ -165,6 +165,42 @@ class Service(models.Model):
     class Meta:verbose_name='servicio';ordering=['position']
     def __str__(self):return self.title
 
+class Branch(models.Model):
+    slug = models.SlugField('Identificador de la sede', unique=True, help_text='Se usa en los enlaces. Evita cambiarlo después de publicar.')
+    name = models.CharField('Ciudad / nombre de la sede', max_length=120)
+    short_name = models.CharField('Nombre corto en el mapa', max_length=60, blank=True)
+    region = models.CharField('Región', max_length=100)
+    kind = models.CharField('Tipo de ubicación', max_length=20, choices=[('principal', 'Sede principal'), ('sucursal', 'Sucursal'), ('almacen', 'Almacenes'), ('construccion', 'En construcción')], default='sucursal')
+    address = models.CharField('Dirección confirmada', max_length=350, blank=True, help_text='Sin dirección, la web no muestra el botón Cómo llegar. No escribas una dirección aproximada.')
+    description = models.TextField('Información de atención', blank=True, help_text='Opcional: indicaciones para visitas, almacenes o sedes en construcción.')
+    phone = models.CharField('WhatsApp de esta sede', max_length=18, blank=True, validators=[RegexValidator(r'^\d{8,18}$', 'Escribe solo dígitos, con código de país, por ejemplo 51994974243.')], help_text='Vacío = WhatsApp general de Morgillo.')
+    hours = models.CharField('Horario de esta sede', max_length=180, blank=True)
+    directions_video_url = models.URLField('Video de cómo llegar', blank=True, max_length=500)
+    latitude = models.DecimalField('Latitud', max_digits=9, decimal_places=6, null=True, blank=True, validators=[MinValueValidator(-19), MaxValueValidator(1)], help_text='Opcional. En Google Maps haz clic derecho sobre la ubicación y copia las coordenadas. Primero va la latitud.')
+    longitude = models.DecimalField('Longitud', max_digits=9, decimal_places=6, null=True, blank=True, validators=[MinValueValidator(-82), MaxValueValidator(-68)], help_text='Segundo valor. Sin ambos valores la sede aparece en la lista y en el footer, pero no se inventa un pin.')
+    published = models.BooleanField('Visible en Contacto y en el footer', default=True)
+    position = models.PositiveIntegerField('Orden', default=0, help_text='Los números menores aparecen primero.')
+
+    class Meta:
+        verbose_name = 'sede'
+        verbose_name_plural = 'Sedes'
+        ordering = ['position', 'name', 'pk']
+        constraints = [
+            models.UniqueConstraint(fields=['kind'], condition=models.Q(kind='principal', published=True), name='one_published_principal_branch'),
+            models.CheckConstraint(condition=(models.Q(latitude__isnull=True, longitude__isnull=True) | models.Q(latitude__isnull=False, longitude__isnull=False)), name='branch_coordinates_pair'),
+        ]
+
+    def __str__(self):
+        return self.name
+
+    def clean(self):
+        super().clean()
+        if (self.latitude is None) != (self.longitude is None):
+            raise ValidationError('Completa latitud y longitud, o deja ambos campos vacíos.')
+        if self.published and self.kind == 'principal' and Branch.objects.filter(published=True, kind='principal').exclude(pk=self.pk).exists():
+            raise ValidationError({'kind': 'Ya hay una sede principal visible. Ocúltala o cambia su tipo antes de elegir otra.'})
+
+
 class SiteSettings(models.Model):
     id=models.PositiveSmallIntegerField(primary_key=True,default=1,editable=False)
     name=models.CharField('Nombre de empresa',max_length=120,default='Morgillo')
@@ -223,3 +259,19 @@ class ClienteInteresado(models.Model):
 
     def __str__(self):
         return f"{self.nombre} - {self.maquina}"
+
+
+class InteractionEvent(models.Model):
+    event_id = models.UUIDField(unique=True)
+    session = models.UUIDField(db_index=True)
+    kind = models.CharField(max_length=24, choices=[('page_view','Página vista'),('whatsapp_click','Clic en WhatsApp'),('banner_view','Banner visto'),('banner_click','Clic en banner')], db_index=True)
+    path = models.CharField(max_length=250)
+    area = models.CharField(max_length=16, blank=True)
+    source = models.CharField(max_length=24, blank=True)
+    campaign = models.CharField(max_length=80, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'interacción web'
+        verbose_name_plural = 'Métricas de la web'

@@ -11,6 +11,7 @@ class MorgilloAdminConfig(AdminConfig):
 
 
 MODULES = (
+    ("Resultados", "interactionevent", "Métricas de la web", "grid", "Visitas y clics en WhatsApp y banners", "Ver métricas"),
     ("Catálogo", "product", "Maquinaria", "tractor", "Equipos, fotografías y fichas técnicas", "Nuevo equipo"),
     ("Catálogo", "brand", "Marcas", "layers", "Marcas y representación comercial", "Nueva marca"),
     ("Catálogo", "category", "Categorías", "grid", "Agricultura, construcción e implementos", "Nueva categoría"),
@@ -19,6 +20,7 @@ MODULES = (
     ("Contenido", "event", "Eventos", "calendar", "Ferias, encuentros y exposiciones", "Nuevo evento"),
     ("Contenido", "campaign", "Campañas", "megaphone", "Banners y promociones programadas", "Nueva campaña"),
     ("Empresa", "service", "Servicios", "tool", "Servicio técnico y atención al cliente", "Nuevo servicio"),
+    ("Empresa", "branch", "Sedes", "pin", "Ubicaciones del mapa, Contacto y pie de página", "Nueva sede"),
     ("Empresa", "sitesettings", "Configuración", "settings", "Empresa, contacto e identidad del sitio", "Configurar sitio"),
 )
 

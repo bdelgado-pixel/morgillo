@@ -28,11 +28,11 @@ export default function Gallery({
   if (!asset) {
     return (
       <div className={styles.empty}>
-        <div aria-hidden="true">IMG</div>
+        
 
         <span>Imagen pendiente</span>
 
-        <p>La imagen del equipo podrá actualizarse desde el CMS.</p>
+        <p>Solicita fotografías de este equipo a nuestro equipo comercial.</p>
       </div>
     );
   }

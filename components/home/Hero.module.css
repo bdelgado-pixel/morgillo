@@ -2,11 +2,11 @@
   --red:
     var(
       --mg-red,
-      #d71920
+      #da1820
     );
 
   --machine-accent:
-    #f36f21;
+    #ff7600;
 
   --sector-accent:
     #4f812d;
@@ -1533,3 +1533,7 @@
     animation: none;
   }
 }
+.poster {position:absolute;inset:8% 0 6%;z-index:2;pointer-events:none;opacity:1;transition:opacity 280ms ease;}
+.poster img {object-fit:contain;filter:drop-shadow(0 20px 18px #0002);}
+.posterReady {opacity:0;visibility:hidden;transition:opacity 280ms ease,visibility 0s 280ms;}
+@media(prefers-reduced-motion:reduce){.poster,.posterReady{transition:none;}}

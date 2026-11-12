@@ -2,7 +2,7 @@
   --red:
     var(
       --mg-red,
-      #d71920
+      #da1820
     );
 
   --red-deep:
@@ -1918,3 +1918,12 @@
     padding: 25px;
   }
 }
+
+.routeVideo {display:flex;align-items:center;gap:16px;padding:22px 0;margin:22px 0;border-block:1px solid var(--border);color:var(--foreground);text-decoration:none;}
+.routeVideo strong,.routeVideo small {display:block;}
+.routeVideo strong {font-size:17px;line-height:1.4;}
+.routeVideo small {margin-top:5px;color:var(--muted);font-size:13px;line-height:1.6;}
+.routeVideo > svg {flex-shrink:0;color:#da1820;margin-left:auto;}
+.routePlay {display:grid;place-items:center;width:46px;height:46px;flex-shrink:0;background:#da1820;color:white;}
+.routeVideo:hover strong {text-decoration:underline;}
+.routeVideo:focus-visible {outline:3px solid #da1820;outline-offset:4px;}

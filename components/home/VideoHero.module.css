@@ -1,0 +1,20 @@
+
+.hero { position:relative; background:#132a5c; color:#fff; min-height:560px; height:min(760px,calc(100svh - 110px)); isolation:isolate; }
+.video,.shade { position:absolute; inset:0; width:100%; height:100%; }
+.video { object-fit:cover; z-index:-2; }
+.shade { z-index:-1; background:linear-gradient(0deg,#071329d9,transparent 65%,#07132944); }
+.content { height:100%; display:flex; flex-direction:column; justify-content:space-between; padding-block:28px 0; }
+.motto { align-self:flex-start; padding:7px 12px; background:#132a5cbb; font-size:clamp(14px,2vw,24px); text-transform:uppercase; letter-spacing:.08em; }
+.caption { margin-top:auto; padding-block:40px; }
+.caption h1 { font-size:clamp(48px,8vw,110px); margin:0; text-transform:uppercase; line-height:1; }
+.caption p { font-size:clamp(20px,2.5vw,32px); margin:8px 0 16px; }
+.caption a { display:inline-flex; padding:12px 22px; color:#132a5c; font-weight:700; }
+.controls { display:flex; justify-content:space-between; border-top:1px solid #fff9; }
+.controls > div { display:flex; flex:1; }
+.controls button { padding:14px 24px; text-align:left; min-height:48px; }
+.controls > div button { flex:1; border-top:3px solid transparent; font-size:20px; }
+.controls button[aria-pressed="true"] { border-color:#fff; background:#132a5c66; }
+.controls span { display:block; font-size:14px; }
+@media(max-width:600px) { .hero { min-height:520px; } .controls button { padding:10px; } .controls > div button { font-size:17px; } .motto { max-width:270px; } }
+
+.video{animation:reveal .65s ease-out}@keyframes reveal{from{opacity:.65}to{opacity:1}}@media(prefers-reduced-motion:reduce){.video{animation:none}}

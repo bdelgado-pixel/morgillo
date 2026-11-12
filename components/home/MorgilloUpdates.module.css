@@ -1,0 +1,15 @@
+.section { padding-block:clamp(36px,5vw,76px); }
+.section h1 { margin:0 0 18px; font-size:clamp(30px,4vw,56px); font-style:italic; font-weight:900; text-transform:uppercase; line-height:1.05; }
+.filters { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+.filters button { min-height:44px; padding:8px 16px; background:var(--surface); font-weight:800; }
+.filters button[aria-pressed="true"] { background:var(--morgillo-blue); color:#fff; }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.card { border:1px solid var(--border); }
+.media { position:relative; display:grid; place-items:center; aspect-ratio:16 / 9; background:var(--morgillo-blue); color:#fff; text-align:center; font-weight:800; }
+.media img { object-fit:cover; }
+.copy { padding:14px; }
+.copy p { margin:0 0 4px; font-weight:800; text-transform:uppercase; font-size:.875rem; }
+.copy h2 { margin:0; font-size:clamp(17px,2vw,23px); font-weight:850; }
+.card:hover h2 { text-decoration:underline; }
+.social { display:inline-block; margin-top:20px; text-decoration:underline; }
+@media(max-width:650px) { .grid { grid-template-columns:1fr; } }

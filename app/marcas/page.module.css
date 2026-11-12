@@ -1,6 +1,6 @@
 .page {
   --red:
-    var(--mg-red, #d71920);
+    var(--mg-red, #da1820);
 
   --graphite:
     var(--mg-graphite, #252525);
@@ -601,7 +601,7 @@
   --brand-accent:
     var(
       --mg-kubota,
-      #f36f21
+      #ff7600
     );
 }
 
@@ -610,7 +610,7 @@
   --brand-accent:
     var(
       --mg-kobelco,
-      #00a6c7
+      #00c8c4
     );
 }
 
@@ -619,7 +619,7 @@
   --brand-accent:
     var(
       --mg-bull,
-      #f0b400
+      #f7ab00
     );
 }
 

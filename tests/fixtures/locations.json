@@ -1,0 +1,123 @@
+[
+  {
+    "id": "tarapoto",
+    "nombre": "Tarapoto",
+    "region": "San Martín",
+    "tipo": "principal",
+    "coordinates": [
+      -76.37,
+      -6.49
+    ],
+    "direccion": "Vía de Evitamiento Cdra. 28, Tarapoto",
+    "horario": "Lunes a viernes: 7:00 a. m. – 7:00 p. m. · Sábados: 7:00 a. m. – 2:00 p. m.",
+    "videoUrl": "https://www.facebook.com/share/r/1SvZmnwNYb/?mibextid=wwXIfr"
+  },
+  {
+    "id": "chiclayo",
+    "nombre": "Chiclayo · Lambayeque",
+    "region": "Lambayeque",
+    "direccion": "Sublote 02, sector Mocce, Lambayeque, Lambayeque, Perú",
+    "tipo": "sucursal",
+    "coordinates": [
+      -79.8884,
+      -6.73
+    ]
+  },
+  {
+    "id": "trujillo",
+    "nombre": "Trujillo",
+    "region": "La Libertad",
+    "direccion": "Av. Ramón Castilla 1110, carretera a Huanchaco, Huanchaco, Trujillo, La Libertad, Perú",
+    "tipo": "sucursal",
+    "coordinates": [
+      -79.05,
+      -8.03
+    ]
+  },
+  {
+    "id": "nueva-cajamarca",
+    "nombre": "Nueva Cajamarca",
+    "region": "San Martín",
+    "direccion": "Av. Cajamarca Sur 1141, Nueva Cajamarca, San Martín, Perú",
+    "tipo": "sucursal",
+    "coordinates": [
+      -77.31,
+      -5.94
+    ]
+  },
+  {
+    "id": "pucallpa",
+    "nombre": "Pucallpa",
+    "region": "Ucayali",
+    "direccion": "Sector Santa Teresita, parcela El Arca de Noé, lote B2, Campo Verde, Ucayali, Perú",
+    "tipo": "sucursal",
+    "coordinates": [
+      -74.55,
+      -8.38
+    ]
+  },
+  {
+    "id": "huancayo",
+    "nombre": "Huancayo",
+    "region": "Junín",
+    "direccion": "Carretera Central, km 13.5, Hualhuas, Junín, Perú",
+    "tipo": "sucursal",
+    "coordinates": [
+      -75.21,
+      -12.07
+    ]
+  },
+  {
+    "id": "cusco",
+    "nombre": "Cusco",
+    "region": "Cusco",
+    "direccion": "Chingo Grande S/N, Saylla, Cusco, Perú",
+    "tipo": "sucursal",
+    "coordinates": [
+      -71.98,
+      -13.55
+    ]
+  },
+  {
+    "id": "ica",
+    "nombre": "Ica",
+    "region": "Ica",
+    "direccion": "Panamericana Sur, km 296.20, Subtanjalla, Ica, Perú",
+    "tipo": "sucursal",
+    "coordinates": [
+      -75.73,
+      -14.07
+    ]
+  },
+  {
+    "id": "callao",
+    "nombre": "Callao",
+    "region": "Callao",
+    "direccion": "Av. Guardia Chalaca 1802, Bellavista, Callao, Perú",
+    "tipo": "sucursal",
+    "coordinates": [
+      -77.13,
+      -12.06
+    ]
+  },
+  {
+    "id": "lima",
+    "nombre": "Lima",
+    "region": "Lima",
+    "tipo": "almacen",
+    "coordinates": [
+      -77.04,
+      -12.04
+    ]
+  },
+  {
+    "id": "bellavista",
+    "nombre": "Bellavista",
+    "region": "San Martín",
+    "tipo": "construccion",
+    "coordinates": [
+      -76.59,
+      -7.06
+    ]
+  }
+]

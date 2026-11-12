@@ -87,7 +87,22 @@ export type Service = {
   description: string;
   requirements: string[];
 };
+export type Branch = {
+  id: string;
+  nombre: string;
+  nombreCorto?: string;
+  region: string;
+  direccion?: string;
+  tipo: "principal" | "sucursal" | "almacen" | "construccion";
+  coordinates: [number, number] | null;
+  descripcion?: string;
+  telefono?: string;
+  horario?: string;
+  videoUrl?: string;
+};
+
 export type ContentSnapshot = {
+  locations: Branch[];
   products: Product[];
   brands: Brand[];
   categories: CategoryItem[];

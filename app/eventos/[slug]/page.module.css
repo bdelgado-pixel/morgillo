@@ -1,6 +1,6 @@
 .page {
   --red:
-    var(--mg-red, #d71920);
+    var(--mg-red, #da1820);
 
   --status:
     #777c7e;
@@ -1403,3 +1403,13 @@
     transition: none !important;
   }
 }
+.eventRecap {
+  margin-block: 24px;
+  padding: clamp(18px, 4vw, 30px);
+  background: var(--morgillo-blue);
+  border-left: 4px solid var(--morgillo-red);
+  color: #fff;
+}
+.eventRecap h2 { margin: 0 0 8px; color: inherit; font-size: clamp(1.25rem, 3vw, 1.65rem); }
+.eventRecap a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.eventRecap a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }

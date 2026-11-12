@@ -3,8 +3,10 @@ import type { Metadata } from "next";
 
 import "./globals.css";
 
+import InteractionMetrics from "@/components/InteractionMetrics";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import LocationsProvider from "@/components/locations/LocationsProvider";
 import CampaignFeed from "@/components/campaigns/CampaignFeed";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { getContactNumbers } from "@/lib/contact";
@@ -14,7 +16,7 @@ import {
   getSite,
 } from "@/lib/content";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 /* =========================================================
    METADATA GLOBAL
@@ -59,32 +61,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /* =========================================================
-   THEME
-========================================================= */
-
-const themeScript = `
-(function () {
-  try {
-    var savedTheme = localStorage.getItem("morgillo-theme");
-
-    var dark =
-      savedTheme === "dark" ||
-      (
-        !savedTheme &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches
-      );
-
-    document.documentElement.classList.toggle("dark", dark);
-
-    document.documentElement.style.colorScheme =
-      dark
-        ? "dark"
-        : "light";
-  } catch (e) {}
-})();
-`;
-
-/* =========================================================
    ROOT LAYOUT
 ========================================================= */
 
@@ -98,17 +74,12 @@ export default async function RootLayout({
   return (
     <html
       lang="es"
+      style={{ colorScheme: "light" }}
       suppressHydrationWarning
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: themeScript,
-          }}
-        />
-      </head>
-
       <body>
+        <InteractionMetrics />
+        <LocationsProvider initial={content.locations}>
 
         {/* ACCESSIBILITY */}
 
@@ -122,6 +93,7 @@ export default async function RootLayout({
         {/* HEADER GLOBAL */}
 
         <Header
+          hasNews={content.articles.some(article => article.published)}
           site={content.site}
           categories={content.categories}
           brands={content.brands.filter(
@@ -145,7 +117,7 @@ export default async function RootLayout({
 
         {/* FOOTER GLOBAL */}
 
-        <Footer />
+        <Footer site={content.site} />
 
         {/* CAMPAIGN POPUP GLOBAL */}
 
@@ -160,6 +132,7 @@ export default async function RootLayout({
         ===================================== */}
 
         <WhatsAppButton numbers={getContactNumbers(content.site)} />
+        </LocationsProvider>
 
       </body>
     </html>

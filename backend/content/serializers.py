@@ -1,6 +1,18 @@
 from django.db.models import Q
 from django.utils import timezone
-from .models import Product,Brand,Category,Campaign,Article,Event,Service,SiteSettings
+from .models import Product,Brand,Category,Campaign,Article,Event,Service,SiteSettings,Branch
+
+def branch_data(branch):
+    return {
+        'id': branch.slug, 'nombre': branch.name, 'nombreCorto': branch.short_name,
+        'region': branch.region, 'tipo': branch.kind, 'direccion': branch.address,
+        'descripcion': branch.description, 'telefono': branch.phone, 'horario': branch.hours,
+        'videoUrl': branch.directions_video_url,
+        'coordinates': [float(branch.longitude), float(branch.latitude)] if branch.longitude is not None and branch.latitude is not None else None,
+    }
+
+def locations_payload():
+    return {'locations': [branch_data(branch) for branch in Branch.objects.filter(published=True)]}
 
 def media_url(asset):return f'/cms-media/{asset.pk}' if asset else ''
 def asset_data(asset):return {'id':str(asset.pk),'url':media_url(asset),'alt':asset.alt,'kind':asset.kind}
@@ -26,4 +38,4 @@ def content_payload():
     site=SiteSettings.objects.select_related('logo','hero_image').first()
     if not site:raise ValueError('Ejecuta python manage.py seed_initial.')
     products=Product.objects.filter(published=True,category__published=True).filter(Q(brand__isnull=True)|Q(brand__active=True)).select_related('brand','category').prefetch_related('gallery__asset','documents__asset','specifications')
-    return {'products':[product_data(p) for p in products],'brands':[brand_data(b) for b in Brand.objects.filter(active=True).select_related('image')],'categories':[category_data(c) for c in Category.objects.filter(published=True).select_related('image')],'articles':[article_data(a) for a in Article.objects.filter(published=True,published_at__lte=now).select_related('image')],'events':[article_data(e) for e in Event.objects.filter(published=True,published_at__lte=now).select_related('image')],'services':[{'slug':s.slug,'title':s.title,'description':s.description,'requirements':s.requirements.splitlines()} for s in Service.objects.filter(published=True)],'site':site_data(site),**campaign_payload()}
+    return {**locations_payload(), 'products':[product_data(p) for p in products],'brands':[brand_data(b) for b in Brand.objects.filter(active=True).select_related('image')],'categories':[category_data(c) for c in Category.objects.filter(published=True).select_related('image')],'articles':[article_data(a) for a in Article.objects.filter(published=True,published_at__lte=now).select_related('image')],'events':[article_data(e) for e in Event.objects.filter(published=True,published_at__lte=now).select_related('image')],'services':[{'slug':s.slug,'title':s.title,'description':s.description,'requirements':s.requirements.splitlines()} for s in Service.objects.filter(published=True)],'site':site_data(site),**campaign_payload()}

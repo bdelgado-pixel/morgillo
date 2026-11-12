@@ -1,10 +1,10 @@
-import Hero from "@/components/home/Hero";
-import FeaturedMachinery from "@/components/home/FeaturedMachinery";
-import Categories from "@/components/home/Categories";
-import BrandsSection from "@/components/home/BrandsSection";
-import ServicesSection from "@/components/home/ServicesSection";
+import VideoHero from "@/components/home/VideoHero";
+import MachineryAdvisor from "@/components/home/MachineryAdvisor";
+import { getContactNumbers } from "@/lib/contact";
+import WorkBrands from "@/components/home/WorkBrands";
+import ServiceHelp from "@/components/home/ServiceHelp";
 import CompanySection from "@/components/home/CompanySection";
-import ContactSection from "@/components/home/ContactSection";
+import HomeContact from "@/components/home/HomeContact";
 import NewsSection from "@/components/home/NewsSection";
 import CustomerGallery from "@/components/home/CustomerGallery";
 
@@ -47,27 +47,18 @@ export default async function Home() {
 
   return (
     <main>
-      <Hero />
+      <VideoHero />
 
-      <FeaturedMachinery
-        products={
-          products
-        }
+      <MachineryAdvisor
+        products={products.map(({ slug, name, category }) => ({ slug, name, category }))}
+        salesPhone={getContactNumbers(content.site).ventas}
       />
 
-      <Categories />
-
-      <BrandsSection
-        brands={brands.filter(
-          (brand) =>
-            brand.primary !==
-            false,
-        )}
-      />
+      <WorkBrands brands={brands} products={products} />
 
       <CompanySection />
 
-      <ServicesSection />
+      <ServiceHelp site={content.site} />
 
       <CampaignFeed
         initial={
@@ -83,7 +74,7 @@ export default async function Home() {
 
       {articles.length > 0 && <NewsSection articles={articles} />}
 
-      <ContactSection />
+      <HomeContact site={content.site} />
     </main>
   );
 }                                                                                                                                                           

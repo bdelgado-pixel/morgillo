@@ -1,0 +1,14 @@
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+<IfModule mod_mime.c>
+  AddType model/gltf-binary .glb
+  AddType application/wasm .wasm
+  AddType application/json .json
+  AddType text/plain .txt
+  AddType image/webp .webp
+</IfModule>
+<IfModule mod_headers.c>
+  <Files "morgillo-config.json">
+    Header set Cache-Control "no-store"
+  </Files>
+</IfModule>

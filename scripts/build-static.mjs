@@ -1,0 +1,67 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { spawn } from 'node:child_process';
+import { existsSync, renameSync } from 'node:fs';
+import crypto from 'node:crypto';
+import { prepareStatic } from './prepare-static.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const require = createRequire(import.meta.url);
+const dynamicRoutes = [
+  ['app/maquinaria/[slug]/page.tsx', data=>data.products.length+data.categories.length],
+  ['app/marcas/[slug]/page.tsx', data=>data.brands.length],
+  ['app/servicios/[slug]/page.tsx', data=>data.services.length],
+  ['app/novedades/[slug]/page.tsx', data=>data.articles.filter(item=>item.published).length],
+  ['app/eventos/[slug]/page.tsx', data=>data.events.filter(item=>item.published).length],
+];
+const moved=[];
+function restore() {
+  for(const [source,disabled] of moved.splice(0).reverse()) if(existsSync(disabled)&&!existsSync(source))renameSync(disabled,source);
+}
+for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>{restore();process.exit(130);});
+
+async function run() {
+  // Recover the source if a previous build was forcibly interrupted.
+  for(const [relative] of dynamicRoutes){
+    const source=path.join(root,relative),disabled=source+'.static-build-disabled';
+    if(existsSync(disabled)){
+      if(existsSync(source))throw new Error('Hay dos copias de una ruta deshabilitada. Revisar antes de compilar.');
+      renameSync(disabled,source);
+    }
+  }
+  let snapshot;
+  if(process.argv.includes('--use-prepared')){
+    snapshot=JSON.parse(await fs.readFile(path.join(root,'.static/content.json'),'utf8'));
+    const manifest=JSON.parse(await fs.readFile(path.join(root,'.static/manifest.json'),'utf8'));
+    for(const file of manifest.files){
+      const bytes=await fs.readFile(path.join(root,'public',file.path));
+      if(crypto.createHash('sha256').update(bytes).digest('hex')!==file.sha256)throw new Error('Los medios preparados cambiaron. Ejecutar una generación completa.');
+    }
+    console.log('Revisión de código con la copia pública ya preparada; no se actualiza el CMS.');
+  }else ({snapshot}=await prepareStatic());
+  // Next export rejects [] from generateStaticParams. Omit only empty detail routes.
+  // Restore every source file even when compilation fails; never invent placeholder articles.
+  for(const [relative,count] of dynamicRoutes){
+    if(count(snapshot)===0){
+      const source=path.join(root,relative),disabled=source+'.static-build-disabled';
+      await fs.rename(source,disabled);moved.push([source,disabled]);
+      console.log(`Sin contenido publicado: ${relative} (se conserva la página de listado).`);
+    }
+  }
+  let result;
+  try{result = await new Promise((resolve,reject) => {
+    const child = spawn(process.execPath, [require.resolve('next/dist/bin/next'), 'build'], {
+      cwd:root, stdio:'inherit', env:{...process.env,MORGILLO_STATIC_EXPORT:'1',NEXT_PUBLIC_STATIC_EXPORT:'true'},
+    });
+    child.on('error',reject);child.on('exit',code=>resolve(code ?? 1));
+  });}finally{restore();}
+  if (result) throw new Error(`La compilación estática terminó con código ${result}.`);
+  // GitHub Pages and ordinary file servers must preserve Next's _next directory.
+  await fs.writeFile(path.join(root,'out/.nojekyll'),'');
+  // The old unused duplicate is kept in source, but is not needed in the published website.
+  await fs.rm(path.join(root,'out/models/kubota.glb'),{force:true});
+  console.log('Exportación terminada: publicar el contenido de out/. No requiere Node.js en el hosting.');
+}
+run().catch(error=>{console.error(error.message);process.exitCode=1;});

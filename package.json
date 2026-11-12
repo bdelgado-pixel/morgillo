@@ -4,11 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "node scripts/build-static.mjs",
+    "start": "node scripts/serve-static.mjs",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "build:static": "node scripts/build-static.mjs",
+    "preview": "node scripts/serve-static.mjs",
+    "package:hosting": "node scripts/package-hosting.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.8",

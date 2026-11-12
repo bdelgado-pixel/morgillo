@@ -1,4 +1,9 @@
 .next/
+out/
+.static/
+public/cms-assets/
+public/morgillo-config.json
+deployment-packages/
 node_modules/
 *.tsbuildinfo
 

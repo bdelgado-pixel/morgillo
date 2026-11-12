@@ -1,3 +1,4 @@
+import MorgilloUpdates from "@/components/home/MorgilloUpdates";
 import type {
 
   Metadata,
@@ -230,6 +231,8 @@ export default async function NewsPage() {
 
 
 
+  if (articles.length === 0) return <main><MorgilloUpdates /></main>;
+
   return (
 
     <main
@@ -330,19 +333,6 @@ export default async function NewsPage() {
 
 
 
-            <span
-
-              className={
-
-                styles.heroCode
-
-              }
-
-            >
-
-              MRG / NEWS
-
-            </span>
 
           </div>
 

@@ -15,7 +15,7 @@ export const site = {
     "Vía de Evitamiento Cdra. 28, Tarapoto",
 
   hours:
-    "Lunes a sábado · 8:00 – 19:00",
+    "Lunes a viernes: 7:00 a. m. – 7:00 p. m. · Sábados: 7:00 a. m. – 2:00 p. m.",
 
   webmail:
     "https://webmail.supremecluster.com/",
@@ -135,4 +135,11 @@ export function whatsapp(
   return `https://wa.me/${phone}?text=${encodeURIComponent(
     message,
   )}`;
+}
+export const morgilloTikTok = "https://www.tiktok.com/@morgillo.maquinaria";
+
+export function withMorgilloTikTok(social: {label: string; href: string}[]) {
+  return social.some(link => link.label.toLowerCase() === "tiktok" || /^https:\/\/(?:www\.)?tiktok\.com\//i.test(link.href))
+    ? social
+    : [...social, {label: "TikTok", href: morgilloTikTok}];
 }

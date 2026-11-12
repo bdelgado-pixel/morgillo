@@ -1,7 +1,7 @@
 /* Shared tokens must belong to both placements: a dialog is outside .section. */
 .section,
 .dialog {
-  --campaign-red: #d71920;
+  --campaign-red: #da1820;
   --campaign-red-hover: #b9151b;
   --campaign-surface: #ffffff;
   --campaign-soft: #f2f4f3;

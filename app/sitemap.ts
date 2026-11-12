@@ -1,3 +1,4 @@
+import { productSlug } from "@/lib/product-display";
 import type {
   MetadataRoute,
 } from "next";
@@ -13,7 +14,7 @@ import {
 
 
 export const dynamic =
-  "force-dynamic";
+  "force-static";
 
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -79,7 +80,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       )
       .map(
         (product) =>
-          `/maquinaria/${product.slug}`,
+          `/maquinaria/${productSlug(product.slug)}`,
       ),
 
 

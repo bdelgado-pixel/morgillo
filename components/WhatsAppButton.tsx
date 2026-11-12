@@ -1,4 +1,5 @@
 "use client";
+import { trackWhatsApp } from "@/lib/analytics";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronRight, HardHat, Headset, MessageSquare, Package, Send, Tractor, Truck, Wrench, X } from "lucide-react";
@@ -55,6 +56,7 @@ export default function WhatsAppButton({ numbers }: { numbers: ContactNumbers })
       `Ciudad: ${city.trim()}`,
       "Autorizo a Morgillo a contactarme sobre esta consulta.",
     ].join("\n");
+    trackWhatsApp(whatsapp(message, destination.number), "asistente");
     window.location.assign(whatsapp(message, destination.number));
   }
   return <>

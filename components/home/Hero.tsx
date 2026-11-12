@@ -8,6 +8,8 @@ import {
 } from "react";
 
 import Link from "next/link";
+import Image from "next/image";
+import dynamic from "next/dynamic";
 
 import {
   AnimatePresence,
@@ -24,15 +26,15 @@ import {
   whatsapp,
 } from "@/data/site";
 
-import HeroScene, {
-  type HeroMachine3D,
-} from "./HeroScene";
+import type { HeroMachine3D } from "./HeroScene";
+const HeroScene = dynamic(() => import("./HeroScene"), {ssr:false});
 
 import styles from "./Hero.module.css";
 
 
 type HeroMachine =
   HeroMachine3D & {
+    poster: string;
     brand: string;
     modelName: string;
     sector: string;
@@ -53,6 +55,7 @@ const AUTO_CHANGE_MS =
 const machines: HeroMachine[] = [
   {
     id: "kubota",
+    poster: "/images/machinery/M108S.png",
 
     brand: "KUBOTA",
 
@@ -96,6 +99,7 @@ const machines: HeroMachine[] = [
 
   {
     id: "kobelco",
+    poster: "/images/machinery/KOBELCO.webp",
 
     brand:
       "KOBELCO",
@@ -140,6 +144,7 @@ const machines: HeroMachine[] = [
 
   {
     id: "bull",
+    poster: "/images/machinery/BULL.webp",
 
     brand:
       "BULL",
@@ -482,6 +487,7 @@ export default function Hero() {
       }
       aria-labelledby="hero-title"
     >
+      <link rel="preload" href={machines[0].model} as="fetch" crossOrigin="anonymous" type="model/gltf-binary" />
       {/* =================================================
           BACKGROUND
       ================================================== */}
@@ -742,14 +748,7 @@ export default function Hero() {
               styles.visual
             }
 
-            initial={
-              reducedMotion
-                ? false
-                : {
-                    opacity: 0,
-                    x: 25,
-                  }
-            }
+            initial={false}
 
             animate={{
               opacity: 1,
@@ -767,6 +766,9 @@ export default function Hero() {
               ],
             }}
           >
+            <div className={`${styles.poster} ${initialReady ? styles.posterReady : ""}`} aria-hidden={initialReady}>
+              <Image src={current.poster} alt={`${current.brand} ${current.modelName}`} fill priority sizes="(max-width: 850px) 100vw, 55vw" />
+            </div>
             <HeroScene
               machine={
                 requested
@@ -819,8 +821,8 @@ export default function Hero() {
               <div>
                 <small>
                   {loading
-                    ? "Preparando modelo"
-                    : "Modelo 3D activo"}
+                    ? "Cargando vista 360°"
+                    : "Vista 360°"}
                 </small>
 
 

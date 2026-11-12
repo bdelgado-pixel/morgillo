@@ -9,6 +9,7 @@ from django.utils.text import slugify
 from .models import (
     Article,
     Brand,
+    Branch,
     Campaign,
     Category,
     Event,
@@ -1991,6 +1992,37 @@ class ServiceAdmin(admin.ModelAdmin):
 # =========================================================
 
 
+@admin.register(Branch)
+class BranchAdmin(admin.ModelAdmin):
+    list_display = ('name', 'kind', 'region', 'visibility', 'map_status', 'position', 'frontend')
+    list_display_links = ('name',)
+    list_editable = ('position',)
+    list_filter = ('published', 'kind', 'region')
+    search_fields = ('name', 'short_name', 'region', 'address')
+    prepopulated_fields = {'slug': ('name',)}
+    readonly_fields = ('frontend',)
+    actions = (unpublish_selected,)
+    fieldsets = (
+        ('Sede', {'fields': ('name', 'short_name', 'region', 'kind', 'address', 'description')}),
+        ('Atención y cómo llegar', {'fields': ('phone', 'hours', 'directions_video_url')}),
+        ('Punto en el mapa del Perú (opcional)', {'fields': ('latitude', 'longitude'), 'description': 'Puedes publicar una sede sin coordenadas. Aparecerá en Contacto y en el footer; agrega ambos valores cuando tengas la ubicación confirmada.'}),
+        ('Publicación', {'fields': ('published', 'position', 'frontend'), 'description': 'Guardar actualiza el mapa y el footer de la web conectada a este backend, en un máximo aproximado de 30 segundos. Ocultar conserva la sede para publicarla más adelante.'}),
+        ('Opciones avanzadas', {'fields': ('slug',), 'classes': ('collapse',)}),
+    )
+
+    @admin.display(description='Publicación', ordering='published')
+    def visibility(self, obj):
+        return status_badge('Visible' if obj.published else 'Oculta', 'success' if obj.published else 'neutral')
+
+    @admin.display(description='Mapa')
+    def map_status(self, obj):
+        return 'Con pin' if obj.latitude is not None and obj.longitude is not None else 'En lista · sin coordenadas'
+
+    @admin.display(description='Vista previa')
+    def frontend(self, obj):
+        return frontend_link(f'/contacto/?sede={obj.slug}#sedes') if obj and obj.pk else 'Guarda la sede para abrir su ficha.'
+
+
 @admin.register(SiteSettings)
 class SettingsAdmin(admin.ModelAdmin):
     autocomplete_fields = (
@@ -2194,3 +2226,26 @@ class ClienteInteresadoAdmin(admin.ModelAdmin):
         "consentimiento_at",
         "creado_at",
     )
+
+
+from .models import InteractionEvent
+from django.db.models import Count
+
+@admin.register(InteractionEvent)
+class InteractionEventAdmin(admin.ModelAdmin):
+    change_list_template = 'admin/content/interactionevent/change_list.html'
+    list_display = ('created_at','kind','area','source','path','campaign')
+    list_filter = ('created_at','kind','area','source','campaign')
+    search_fields = ('path',)
+    date_hierarchy = 'created_at'
+    readonly_fields = ('event_id','session','kind','path','area','source','campaign','created_at')
+    def has_add_permission(self,request):return False
+    def has_change_permission(self,request,obj=None):return False
+    def changelist_view(self,request,extra_context=None):
+        response=super().changelist_view(request,extra_context)
+        if hasattr(response,'context_data') and response.context_data and 'cl' in response.context_data:
+            q=response.context_data['cl'].queryset
+            visits=q.filter(kind='page_view').values('session').distinct().count()
+            contacts=q.filter(kind='whatsapp_click').values('session').distinct().count()
+            response.context_data.update(metric_visits=visits,metric_contacts=contacts,metric_clicks=q.filter(kind='whatsapp_click').count(),metric_pages=q.filter(kind='page_view').count(),metric_areas=list(q.filter(kind='whatsapp_click').values('area').annotate(total=Count('id')).order_by('-total')))
+        return response

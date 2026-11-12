@@ -1,6 +1,6 @@
 .page {
   --red:
-    var(--mg-red, #d71920);
+    var(--mg-red, #da1820);
 
   --red-deep:
     var(--mg-red-deep, #b9151b);
@@ -1537,3 +1537,6 @@
   .heroPhoto { object-position:43% center; }
   .heroContent h1 { font-size:clamp(40px,10.5vw,58px); }
 }
+
+.service[data-service-disabled="true"] {cursor:default;}
+ .service[data-service-disabled="true"] .serviceMeta {visibility:hidden;}

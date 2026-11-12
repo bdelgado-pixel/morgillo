@@ -2,7 +2,7 @@
   --red:
     var(
       --mg-red,
-      #d71920
+      #da1820
     );
 
   --graphite:
@@ -16,6 +16,8 @@
 
   position: relative;
 
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   height: 100%;
 
@@ -55,7 +57,7 @@
   --accent:
     var(
       --mg-kubota,
-      #f36f21
+      #ff7600
     );
 }
 
@@ -63,7 +65,7 @@
   --accent:
     var(
       --mg-kobelco,
-      #00a6c7
+      #00c8c4
     );
 }
 
@@ -71,7 +73,7 @@
   --accent:
     var(
       --mg-bull,
-      #f0b400
+      #f7ab00
     );
 }
 
@@ -83,7 +85,7 @@
 .link {
   display: flex;
 
-  height: 100%;
+  flex: 1;
 
   flex-direction: column;
 
@@ -1073,3 +1075,19 @@
     transition: none;
   }
 }
+
+.consult {
+  display: flex;
+  flex-shrink: 0;
+  position: relative;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  background: var(--morgillo-blue);
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.consult:hover { background: var(--morgillo-red); }

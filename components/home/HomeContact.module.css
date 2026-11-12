@@ -1,0 +1,6 @@
+.band { background:var(--morgillo-blue); color:#fff; padding-block:clamp(24px,4vw,48px); }
+.band h2 { margin:0 0 16px; font-size:clamp(24px,3vw,42px); font-weight:900; font-style:italic; text-transform:uppercase; line-height:1.08; }
+.actions { display:flex; gap:10px; flex-wrap:wrap; }
+.actions a { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 14px; border:1px solid #fff; font-weight:750; }
+.actions a[target] { background:#25d366; border-color:#25d366; color:#092718; }
+.actions a:focus-visible { outline:2px solid #fff; outline-offset:3px; }

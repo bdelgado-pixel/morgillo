@@ -195,9 +195,6 @@ export default async function ContactSection() {
                 </strong>
               </div>
 
-              <span>
-                MRG / CONTACT
-              </span>
             </div>
 
 

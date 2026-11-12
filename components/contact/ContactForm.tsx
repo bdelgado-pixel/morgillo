@@ -1,4 +1,5 @@
 "use client";
+import { trackWhatsApp } from "@/lib/analytics";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, MessageCircle, Send, TriangleAlert } from "lucide-react";
@@ -6,11 +7,11 @@ import { whatsapp } from "@/data/site";
 import { contactMessage, formatContactPhone, getContactDestination, isContactPhoneValid, type ContactNumbers } from "@/lib/contact";
 import styles from "./ContactForm.module.css";
 
-export default function ContactForm({ numbers }: { numbers: ContactNumbers }) {
+export default function ContactForm({ numbers, initialTopic = "Maquinaria", compact = false }: { numbers: ContactNumbers; initialTopic?: string; compact?:boolean }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [topic, setTopic] = useState("Maquinaria");
+  const [topic, setTopic] = useState(initialTopic);
   const [message, setMessage] = useState("");
   const [company, setCompany] = useState("");
   const [error, setError] = useState("");
@@ -44,11 +45,11 @@ export default function ContactForm({ numbers }: { numbers: ContactNumbers }) {
     const submitted = {
       name: String(values.get("name") || ""), phone: String(values.get("phone") || ""),
       email: String(values.get("email") || ""), topic: String(values.get("topic") || "Maquinaria"),
-      message: String(values.get("message") || ""),
+      message: [values.get("terrain") && "Terreno: " + values.get("terrain"), values.get("zone") && "Zona: " + values.get("zone"), String(values.get("message") || "")].filter(Boolean).join("\n"),
     };
     const target = getContactDestination(submitted.topic, numbers);
     if (values.get("company")) return;
-    if (submitted.name.trim().length < 2 || !isContactPhoneValid(submitted.phone) || submitted.message.trim().length < 3) {
+    if (submitted.name.trim().length < 2 || !isContactPhoneValid(submitted.phone) || String(values.get("message") || "").trim().length < 3) {
       setError("Escribe tu nombre, un teléfono válido y una breve consulta de al menos 3 caracteres.");
       return;
     }
@@ -57,15 +58,16 @@ export default function ContactForm({ numbers }: { numbers: ContactNumbers }) {
       return;
     }
     setError("");
+    trackWhatsApp(whatsapp(contactMessage(submitted), target.number), "formulario");
     window.location.assign(whatsapp(contactMessage(submitted), target.number));
   }
 
-  return <div className={styles.wrapper}>
+  return <div className={styles.wrapper} data-compact={compact}>
     <div className={styles.top}><div><span /><strong>WhatsApp directo</strong></div><span>Atención por área</span></div>
     <div className={styles.heading}>
       <div className={styles.icon}><MessageCircle size={26} strokeWidth={1.7} /></div>
       <p>Escríbenos</p>
-      <h2>Envía tu consulta<span> a Morgillo.</span></h2>
+      <h2>¿En qué te ayudamos?</h2>
       <p className={styles.description}>Déjanos tu teléfono y cuéntanos qué necesitas. Te conectamos con el área indicada.</p>
     </div>
     <form ref={formRef} onSubmit={handleSubmit} className={styles.form}>
@@ -94,6 +96,10 @@ export default function ContactForm({ numbers }: { numbers: ContactNumbers }) {
           <option value="Implementos">Implementos</option>
           <option value="Otra consulta">Otra consulta</option>
         </select>
+      </div>
+      <div className={styles.row}>
+        <div className={styles.field}><label htmlFor="contact-terrain">Terreno</label><select id="contact-terrain" name="terrain"><option value="">Selecciona</option><option>Campo</option><option>Construcción</option></select></div>
+        <div className={styles.field}><label htmlFor="contact-zone">Ciudad o región</label><input id="contact-zone" name="zone" placeholder="Ej. Tarapoto" maxLength={80}/></div>
       </div>
       <div className={styles.destination} id="contact-destination" role="status">
         <MessageCircle size={19} aria-hidden="true" /><div><span>Tu consulta irá a</span><strong>{destination.label} · {formatContactPhone(destination.number)}</strong></div>

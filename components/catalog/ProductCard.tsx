@@ -1,3 +1,4 @@
+import { productSlug, cardSpecifications } from "@/lib/product-display";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -8,6 +9,9 @@ import {
 import type {
   Product,
 } from "@/types/content";
+
+import { whatsapp } from "@/data/site";
+import { productInquiry, normalize } from "@/lib/catalog";
 
 import styles from "./ProductCard.module.css";
 
@@ -26,19 +30,16 @@ const categoryLabels = {
 
 export default function ProductCard({
   product,
+  salesPhone,
 }: {
   product: Product;
+  salesPhone?: string;
 }) {
   const image =
     product.images[0];
 
 
-  const specifications =
-    product.specifications.slice(
-      0,
-      2,
-    );
-
+  const specifications = cardSpecifications(product);
 
   const brand =
     product.brandId?.trim()
@@ -63,7 +64,7 @@ export default function ProductCard({
       }
     >
       <Link
-        href={`/maquinaria/${product.slug}`}
+        href={`/maquinaria/${productSlug(product.slug)}`}
         className={
           styles.link
         }
@@ -207,7 +208,7 @@ export default function ProductCard({
           </h3>
 
 
-          {product.model && (
+          {product.model && !normalize(product.name).includes(normalize(product.model)) && (
             <p
               className={
                 styles.model
@@ -286,6 +287,17 @@ export default function ProductCard({
           </div>
         </div>
       </Link>
+      {salesPhone && (
+        <a
+          className={styles.consult}
+          href={whatsapp(productInquiry(product), salesPhone)}
+          aria-label={"Consultar por WhatsApp sobre " + product.name}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Consultar por WhatsApp <ArrowUpRight size={17} aria-hidden="true" />
+        </a>
+      )}
     </article>
   );
 }

@@ -1289,3 +1289,5 @@ export default async function ArticlePage({
   );
 
 }
+export const dynamicParams = false;
+export async function generateStaticParams() { return (await getArticles()).filter(item=>item.published).map(item=>({slug:item.slug})); }

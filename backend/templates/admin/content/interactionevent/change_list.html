@@ -1,0 +1,8 @@
+{% extends "admin/change_list.html" %}
+{% block content %}
+<div class="module" style="padding:20px;margin-bottom:20px;border-top:4px solid #da1820">
+<h2>Interacción de la web</h2>
+<p>Visitas por sesión: <strong>{{ metric_visits }}</strong> · Páginas vistas: <strong>{{ metric_pages }}</strong> · Clics en WhatsApp: <strong>{{ metric_clicks }}</strong> · Sesiones con clic: <strong>{{ metric_contacts }}</strong></p>
+{% for item in metric_areas %}<p>{{ item.area|capfirst }}: <strong>{{ item.total }}</strong> clics</p>{% endfor %}
+<p>Los totales respetan los filtros seleccionados. Son intentos de contacto, no mensajes enviados ni ventas. Las sesiones son aproximadas y no equivalen a personas únicas. No se guardan nombres, teléfonos ni mensajes. Los bloqueadores o preferencias de privacidad pueden reducir el conteo.</p>
+</div>{{ block.super }}{% endblock %}

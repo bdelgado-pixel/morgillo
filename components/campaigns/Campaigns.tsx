@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 
 import type { Campaign } from "@/types/content";
+import { campaignPath } from "@/lib/static-runtime";
 
 import {
   campaignKey,
@@ -301,9 +302,7 @@ export default function Campaigns({
             ) &&
             (
               !item.paths.length ||
-              item.paths.includes(
-                path,
-              )
+              item.paths.some(value => campaignPath(value) === campaignPath(path))
             ) &&
             (
               placement ===

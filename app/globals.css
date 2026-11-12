@@ -9,7 +9,8 @@
 
 :root {
   /* Marca */
-  --morgillo-red: #d71920;
+  --morgillo-red: #da1820;
+  --morgillo-blue: #132a5c;
   --morgillo-red-hover: #b9151b;
 
   /* Tema claro */
@@ -48,6 +49,7 @@
 ========================================================= */
 
 @theme inline {
+  --color-morgillo-blue: var(--morgillo-blue);
   --color-morgillo-red: var(--morgillo-red);
   --color-morgillo-red-hover: var(--morgillo-red-hover);
 
@@ -1675,7 +1677,7 @@ body {
   width: 18px;
   height: 1px;
 
-  background: var(--morgillo-red, #d71920);
+  background: var(--morgillo-red, #da1820);
 }
 
 .morgillo-header__topbar-label p {
@@ -1809,7 +1811,7 @@ body {
 
   height: 2px;
 
-  background: var(--morgillo-red, #d71920);
+  background: var(--morgillo-red, #da1820);
 
   transform: scaleX(0);
   transform-origin: center;
@@ -1870,7 +1872,7 @@ body {
 
   padding-inline: 15px;
 
-  background: var(--morgillo-red, #d71920);
+  background: var(--morgillo-red, #da1820);
 
   color: #fff;
 
@@ -2012,7 +2014,7 @@ body {
 }
 
 .morgillo-header__mega-eyebrow {
-  color: var(--morgillo-red, #d71920);
+  color: var(--morgillo-red, #da1820);
 
   font-size: 0.54rem;
   font-weight: 900;
@@ -2060,7 +2062,7 @@ body {
 }
 
 .morgillo-header__mega-all span:last-child {
-  color: var(--morgillo-red, #d71920);
+  color: var(--morgillo-red, #da1820);
 
   font-size: 1rem;
 }
@@ -2117,7 +2119,7 @@ body {
 
   height: 2px;
 
-  background: var(--morgillo-red, #d71920);
+  background: var(--morgillo-red, #da1820);
 
   transform: scaleX(0);
 
@@ -2129,7 +2131,7 @@ body {
 .morgillo-header__mega-card-number {
   padding-top: 2px;
 
-  color: var(--morgillo-red, #d71920);
+  color: var(--morgillo-red, #da1820);
 
   font-size: 0.52rem;
   font-weight: 900;
@@ -2194,7 +2196,7 @@ body {
 
 .morgillo-header__mega-card:hover
   .morgillo-header__mega-card-arrow {
-  color: var(--morgillo-red, #d71920);
+  color: var(--morgillo-red, #da1820);
 
   transform: translate(3px, -3px);
 }
@@ -2363,7 +2365,7 @@ body {
 
   .morgillo-mobile-menu__main-link > span:last-child,
   .morgillo-mobile-menu__group > summary > span:last-child {
-    color: var(--morgillo-red, #d71920);
+    color: var(--morgillo-red, #da1820);
 
     font-size: 1rem;
   }
@@ -2415,7 +2417,7 @@ body {
   }
 
   .morgillo-mobile-menu__submenu small {
-    color: var(--morgillo-red, #d71920);
+    color: var(--morgillo-red, #da1820);
 
     font-size: 0.47rem;
     font-weight: 900;
@@ -2455,7 +2457,7 @@ body {
 
     padding: 15px 18px;
 
-    background: var(--morgillo-red, #d71920);
+    background: var(--morgillo-red, #da1820);
 
     color: #fff;
   }
@@ -2633,7 +2635,7 @@ body {
 .morgillo-mobile-menu summary:focus-visible {
   outline:
     2px solid
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   outline-offset: 4px;
 }
@@ -2747,7 +2749,7 @@ body {
 
   margin-top: 4px;
 
-  color: var(--morgillo-red, #d71920);
+  color: var(--morgillo-red, #da1820);
 
   font-size: 0.52rem;
   font-weight: 900;
@@ -2807,7 +2809,7 @@ body {
 }
 
 .morgillo-featured__catalog-arrow {
-  color: var(--morgillo-red, #d71920);
+  color: var(--morgillo-red, #da1820);
 
   font-size: 1rem;
 
@@ -2817,7 +2819,7 @@ body {
 }
 
 .morgillo-featured__catalog-link:hover::after {
-  background: var(--morgillo-red, #d71920);
+  background: var(--morgillo-red, #da1820);
 
   transform: scaleX(0.82);
 }
@@ -2856,7 +2858,7 @@ body {
   width: clamp(50px, 7vw, 100px);
   height: 2px;
 
-  background: var(--morgillo-red, #d71920);
+  background: var(--morgillo-red, #da1820);
 }
 
 /* =========================================================
@@ -2951,7 +2953,7 @@ body {
   border-color:
     color-mix(
       in srgb,
-      var(--morgillo-red, #d71920)
+      var(--morgillo-red, #da1820)
         50%,
       transparent
     );
@@ -3018,7 +3020,7 @@ body {
   height: 3px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   transition:
     width 350ms
@@ -3181,7 +3183,7 @@ body {
     padding-inline: 18px;
 
     background:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
 
     color: #fff;
 
@@ -3478,7 +3480,7 @@ body {
   border: 0;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   color: #fff;
 
@@ -3595,7 +3597,7 @@ body {
   height: 3px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   transform: scaleX(0);
 
@@ -3656,7 +3658,7 @@ body {
   border-radius: 50%;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-product-card__meta span {
@@ -3859,7 +3861,7 @@ body {
     border-color:
       color-mix(
         in srgb,
-        var(--morgillo-red, #d71920)
+        var(--morgillo-red, #da1820)
           18%,
         transparent
       );
@@ -3874,10 +3876,10 @@ body {
       rotate(0);
 
     border-color:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
 
     background:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
 
     color: #fff;
   }
@@ -3892,14 +3894,14 @@ body {
     width: 58px;
 
     background:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
   }
 
   .morgillo-product-card:hover
     .morgillo-product-card__footer
     div span {
     color:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
 
     transform:
       translate(3px, -3px);
@@ -4140,7 +4142,7 @@ body {
   margin-top: 4px;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.52rem;
   font-weight: 900;
@@ -4325,7 +4327,7 @@ body {
   height: 1px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-category__brand {
@@ -4376,7 +4378,7 @@ body {
   margin-bottom: 9px;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.49rem;
   font-weight: 900;
@@ -4473,7 +4475,7 @@ body {
 
 .morgillo-category__arrow {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 1rem;
 
@@ -4498,11 +4500,11 @@ body {
 
   border-top:
     2px solid
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   border-right:
     2px solid
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   opacity: 0;
 
@@ -4530,7 +4532,7 @@ body {
   height: 4px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   transform: scaleX(0);
 
@@ -4585,7 +4587,7 @@ body {
     width: 45px;
 
     background:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
   }
 
   .morgillo-category:hover
@@ -4641,7 +4643,7 @@ body {
   border-radius: 50%;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-categories__bottom p {
@@ -4675,7 +4677,7 @@ body {
   > a
   > span:last-child {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 1rem;
 
@@ -4942,7 +4944,7 @@ body {
   a:focus-visible {
   outline:
     2px solid
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   outline-offset: 4px;
 }
@@ -4966,7 +4968,7 @@ body {
 ========================================================= */
 
 .morgillo-brands {
-  --brand-accent: var(--morgillo-red, #d71920);
+  --brand-accent: var(--morgillo-red, #da1820);
 
   position: relative;
   width: 100%;
@@ -5007,7 +5009,7 @@ body {
 .morgillo-brands__section-number {
   margin-top: 7px;
 
-  color: var(--morgillo-red, #d71920);
+  color: var(--morgillo-red, #da1820);
 
   font-size: 0.52rem;
   font-weight: 900;
@@ -5030,14 +5032,14 @@ body {
   height: 2px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-brands__eyebrow p {
   margin: 0;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.58rem;
   font-weight: 900;
@@ -5107,7 +5109,7 @@ body {
 .morgillo-brands__header-side
   a span:last-child {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 1rem;
 
@@ -5143,7 +5145,7 @@ body {
 
 .morgillo-brand-card {
   --brand-accent:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   position: relative;
 
@@ -5627,7 +5629,7 @@ body {
   border-radius: 50%;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-brands__footer a {
@@ -5652,7 +5654,7 @@ body {
 .morgillo-brands__footer
   a span {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 /* =========================================================
@@ -5888,7 +5890,7 @@ body {
 .morgillo-brands a:focus-visible {
   outline:
     2px solid
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   outline-offset: 4px;
 }
@@ -5959,7 +5961,7 @@ body {
   margin-top: 5px;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.52rem;
   font-weight: 900;
@@ -5983,7 +5985,7 @@ body {
   margin-bottom: 12px;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.5rem;
   font-weight: 900;
@@ -6095,7 +6097,7 @@ body {
   padding-left: 4px;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.56rem;
   font-weight: 900;
@@ -6262,7 +6264,7 @@ body {
   width: 3px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   transform: scaleY(0);
 
@@ -6299,7 +6301,7 @@ body {
     width: 37px;
 
     background:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
   }
 
   .morgillo-service:hover
@@ -6313,10 +6315,10 @@ body {
   .morgillo-service:hover
     .morgillo-service__arrow {
     border-color:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
 
     background:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
 
     color: #fff;
 
@@ -6359,7 +6361,7 @@ body {
   border-radius: 50%;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-services__bottom p {
@@ -6392,7 +6394,7 @@ body {
 .morgillo-services__bottom
   > a span:last-child {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 1rem;
 
@@ -6458,7 +6460,7 @@ body {
   margin: 0 0 10px;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.52rem;
   font-weight: 900;
@@ -6713,7 +6715,7 @@ body {
 .morgillo-services a:focus-visible {
   outline:
     2px solid
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   outline-offset: 4px;
 }
@@ -6880,7 +6882,7 @@ body {
 
 .morgillo-company__eyebrow span {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.52rem;
   font-weight: 900;
@@ -6893,7 +6895,7 @@ body {
   height: 2px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-company__eyebrow p {
@@ -6962,7 +6964,7 @@ body {
   background:
     linear-gradient(
       to bottom,
-      var(--morgillo-red, #d71920),
+      var(--morgillo-red, #da1820),
       rgba(215, 25, 32, 0.12)
     );
 }
@@ -7030,10 +7032,10 @@ body {
   .morgillo-company__cta:hover
     > span:last-child {
     border-color:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
 
     background:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
 
     transform:
       translate(3px, -3px);
@@ -7073,7 +7075,7 @@ body {
   height: 4px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 /* TOP */
@@ -7098,7 +7100,7 @@ body {
   justify-content: center;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   color: #fff;
 
@@ -7175,7 +7177,7 @@ body {
   background:
     linear-gradient(
       90deg,
-      var(--morgillo-red, #d71920),
+      var(--morgillo-red, #da1820),
       rgba(255, 255, 255, 0.15)
     );
 }
@@ -7225,7 +7227,7 @@ body {
   border-radius: 50%;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   transform: translateY(-50%);
 }
@@ -7311,7 +7313,7 @@ body {
     1px solid rgba(255, 255, 255, 0.12);
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   transition:
     color 250ms ease,
@@ -7379,7 +7381,7 @@ body {
   height: 3px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   transform: scaleX(0);
 
@@ -7400,10 +7402,10 @@ body {
   .morgillo-company-feature:hover
     .morgillo-company-feature__top > div {
     border-color:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
 
     background:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
 
     color: #fff;
 
@@ -7458,7 +7460,7 @@ body {
   border-radius: 50%;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-company__brands-label p {
@@ -7489,7 +7491,7 @@ body {
 }
 
 .morgillo-company-brand {
-  --company-brand: var(--morgillo-red, #d71920);
+  --company-brand: var(--morgillo-red, #da1820);
 
   display: flex;
 
@@ -7585,7 +7587,7 @@ body {
 .morgillo-company__brands-link
   span:last-child {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 1rem;
 
@@ -7847,7 +7849,7 @@ body {
 .morgillo-company a:focus-visible {
   outline:
     2px solid
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   outline-offset: 5px;
 }
@@ -7911,7 +7913,7 @@ body {
   margin-top: 5px;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.52rem;
   font-weight: 900;
@@ -7962,7 +7964,7 @@ body {
 .morgillo-news__header-side
   a span:last-child {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 1rem;
 
@@ -8079,13 +8081,13 @@ body {
   height: 1px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-news-featured__top
   > div span:first-child {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 /* =========================================================
@@ -8190,7 +8192,7 @@ body {
   margin-bottom: 12px;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.5rem;
   font-weight: 900;
@@ -8327,7 +8329,7 @@ body {
   height: 4px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   transform: scaleX(0.13);
 
@@ -8355,17 +8357,17 @@ body {
     width: 55px;
 
     background:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
   }
 
   .morgillo-news-featured:hover
     .morgillo-news-featured__action
     > span:last-child {
     border-color:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
 
     background:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
 
     color: #fff;
 
@@ -8472,7 +8474,7 @@ body {
 .morgillo-news-card__top
   span:first-child {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 /* =========================================================
@@ -8597,7 +8599,7 @@ body {
   width: 3px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   transform: scaleY(0);
 
@@ -8639,10 +8641,10 @@ body {
     .morgillo-news-card__footer
     span:last-child {
     border-color:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
 
     background:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
 
     transform:
       translate(3px, -3px);
@@ -8693,7 +8695,7 @@ body {
   margin: 0 0 9px;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.48rem;
   font-weight: 900;
@@ -8774,7 +8776,7 @@ body {
 .morgillo-news__empty
   > div:last-child > span {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.5rem;
   font-weight: 900;
@@ -8842,7 +8844,7 @@ body {
   border-radius: 50%;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-news__bottom p {
@@ -8873,7 +8875,7 @@ body {
 .morgillo-news__bottom
   > a span {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 /* =========================================================
@@ -9132,7 +9134,7 @@ body {
 .morgillo-news a:focus-visible {
   outline:
     2px solid
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   outline-offset: 4px;
 }
@@ -9242,7 +9244,7 @@ body {
   margin-top: 5px;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.52rem;
   font-weight: 900;
@@ -9276,7 +9278,7 @@ body {
   border-radius: 50%;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-contact__availability
@@ -9291,7 +9293,7 @@ body {
     1px solid
     color-mix(
       in srgb,
-      var(--morgillo-red, #d71920) 35%,
+      var(--morgillo-red, #da1820) 35%,
       transparent
     );
 
@@ -9421,7 +9423,7 @@ body {
 .morgillo-contact__cta-top
   span:last-child {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 /* =========================================================
@@ -9454,7 +9456,7 @@ body {
     1px solid rgba(255, 255, 255, 0.16);
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-contact__whatsapp-icon svg {
@@ -9498,7 +9500,7 @@ body {
 .morgillo-contact__cta-content
   h3 span {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 /* =========================================================
@@ -9519,7 +9521,7 @@ body {
   padding-left: 22px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   color: #fff;
 
@@ -9707,7 +9709,7 @@ body {
     );
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   transition:
     background-color 250ms ease,
@@ -9810,10 +9812,10 @@ body {
   .morgillo-contact-detail:hover
     .morgillo-contact-detail__icon {
     border-color:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
 
     background:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
 
     color: #fff;
   }
@@ -9904,7 +9906,7 @@ body {
   border-radius: 50%;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-contact-location__hours p {
@@ -10022,7 +10024,7 @@ body {
   border-radius: 50%;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-contact__foot p {
@@ -10288,7 +10290,7 @@ body {
 .morgillo-contact a:focus-visible {
   outline:
     2px solid
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   outline-offset: 4px;
 }
@@ -10343,7 +10345,7 @@ body {
   height: 3px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 /* =========================================================
@@ -10395,7 +10397,7 @@ body {
   justify-content: center;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   color: #fff;
 
@@ -10478,7 +10480,7 @@ body {
   padding-left: 20px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   color: #fff;
 
@@ -10562,7 +10564,7 @@ body {
   border-radius: 50%;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 /* =========================================================
@@ -10602,7 +10604,7 @@ body {
 
 .morgillo-footer__column-title span {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.45rem;
   font-weight: 900;
@@ -10663,7 +10665,7 @@ body {
   opacity: 0;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   transform: translateX(-7px);
 
@@ -10747,7 +10749,7 @@ body {
 
 .morgillo-footer__contact a:hover {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 /* =========================================================
@@ -10791,7 +10793,7 @@ body {
   display: flex;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-footer__social svg {
@@ -10856,7 +10858,7 @@ body {
   margin-left: auto;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-footer__status {
@@ -10868,7 +10870,7 @@ body {
   border-radius: 50%;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-footer__status::after {
@@ -10886,7 +10888,7 @@ body {
 
 .morgillo-footer__whatsapp:hover {
   border-color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   background:
     rgba(215, 25, 32, 0.08);
@@ -11001,7 +11003,7 @@ body {
   border-radius: 50%;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-footer__bottom-center p {
@@ -11072,10 +11074,10 @@ body {
 .morgillo-footer__back-top:hover
   span:last-child {
   border-color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   transform: translateY(-3px);
 }
@@ -11261,7 +11263,7 @@ body {
 .morgillo-footer a:focus-visible {
   outline:
     2px solid
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   outline-offset: 4px;
 }
@@ -11347,7 +11349,7 @@ body {
   border-radius: 50%;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-header__topbar-label p {
@@ -11576,7 +11578,7 @@ body {
   height: 2px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   transform: scaleX(0);
 
@@ -11652,7 +11654,7 @@ body {
     0 13px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   color: #fff;
 
@@ -11869,7 +11871,7 @@ body {
 
 .morgillo-header__mega-label span {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.44rem;
   font-weight: 900;
@@ -11882,7 +11884,7 @@ body {
   height: 1px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-header__mega-label p {
@@ -11957,7 +11959,7 @@ body {
 .morgillo-header__mega-all
   span:last-child {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.8rem;
 }
@@ -12065,7 +12067,7 @@ body {
 .morgillo-header__mega-card-top
   span:first-child {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 /* =========================================================
@@ -12143,7 +12145,7 @@ body {
 .morgillo-header__mega-card-bottom
   span:last-child {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.8rem;
 
@@ -12165,7 +12167,7 @@ body {
   height: 3px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   transform: scaleX(0);
 
@@ -12303,7 +12305,7 @@ body {
   border-radius: 50%;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-mobile-menu__top p,
@@ -12350,7 +12352,7 @@ body {
 
 .morgillo-mobile-menu__main-link small {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.42rem;
   font-weight: 900;
@@ -12371,7 +12373,7 @@ body {
 .morgillo-mobile-menu__main-link
   > span:last-child {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.85rem;
 }
@@ -12417,7 +12419,7 @@ body {
 .morgillo-mobile-menu__group
   summary small {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.42rem;
   font-weight: 900;
@@ -12463,7 +12465,7 @@ body {
 .morgillo-mobile-menu__group[open]
   .morgillo-mobile-menu__plus {
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   color: #fff;
 
@@ -12526,7 +12528,7 @@ body {
 
 .morgillo-mobile-menu__submenu em {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.4rem;
   font-style: normal;
@@ -12581,7 +12583,7 @@ body {
   justify-content: center;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   color: #fff;
 }
@@ -12620,7 +12622,7 @@ body {
 .morgillo-mobile-menu__whatsapp
   > span:last-child {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 /* =========================================================
@@ -12684,7 +12686,7 @@ body {
   display: block;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.4rem;
   font-weight: 900;
@@ -12898,7 +12900,7 @@ body {
   summary:focus-visible {
   outline:
     2px solid
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   outline-offset: 3px;
 }
@@ -13356,7 +13358,7 @@ body {
   margin-bottom: 12px;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.52rem;
   font-weight: 900;
@@ -13374,7 +13376,7 @@ body {
   height: 3px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-field-campaign-section__heading
@@ -13409,7 +13411,7 @@ body {
 
   border-left:
     3px solid
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   color: var(--muted);
 
@@ -13502,7 +13504,7 @@ body {
   flex: 0 0 auto;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   transform:
     rotate(45deg);
@@ -13572,7 +13574,7 @@ body {
   border-radius: 50%;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 /* =========================================================
@@ -13662,7 +13664,7 @@ body {
 
   border-left:
     4px solid
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   background:
     rgba(255, 255, 255, 0.93);
@@ -13688,7 +13690,7 @@ body {
   border-radius: 50%;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-field-campaign__status
@@ -13734,7 +13736,7 @@ body {
   height: 100px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   transform:
     rotate(45deg);
@@ -13809,7 +13811,7 @@ body {
 .morgillo-field-campaign__photo-label
   strong {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.62rem;
   font-weight: 950;
@@ -13892,7 +13894,7 @@ body {
   height: 7px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 /* =========================================================
@@ -13910,10 +13912,10 @@ body {
 
   border-bottom:
     3px solid
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.52rem;
   font-weight: 950;
@@ -13940,7 +13942,7 @@ body {
   margin: 0 0 12px;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.5rem;
   font-weight: 900;
@@ -14049,7 +14051,7 @@ body {
     1px solid
     color-mix(
       in srgb,
-      var(--morgillo-red, #d71920)
+      var(--morgillo-red, #da1820)
         25%,
       transparent
     );
@@ -14057,13 +14059,13 @@ body {
   background:
     color-mix(
       in srgb,
-      var(--morgillo-red, #d71920)
+      var(--morgillo-red, #da1820)
         6%,
       var(--background)
     );
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-field-campaign__fact-icon
@@ -14123,7 +14125,7 @@ body {
   margin-top: 26px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   color: #fff;
 
@@ -14245,7 +14247,7 @@ body {
   border-radius: 50%;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-field-campaign__panel-footer
@@ -14283,7 +14285,7 @@ body {
       0 12px 28px
       color-mix(
         in srgb,
-        var(--morgillo-red, #d71920)
+        var(--morgillo-red, #da1820)
           20%,
         transparent
       );
@@ -14461,10 +14463,10 @@ body {
 
 .morgillo-field-dialog__close:hover {
   border-color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   color: #fff;
 
@@ -14752,7 +14754,7 @@ body {
   button:focus-visible {
   outline:
     2px solid
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   outline-offset: 4px;
 }
@@ -14941,7 +14943,7 @@ body {
 .morgillo-company-light__eyebrow
   span {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.48rem;
   font-weight: 950;
@@ -14955,7 +14957,7 @@ body {
   height: 3px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-company-light__eyebrow
@@ -14963,7 +14965,7 @@ body {
   margin: 0;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.51rem;
   font-weight: 900;
@@ -15087,7 +15089,7 @@ body {
     );
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-company-light__link svg {
@@ -15102,10 +15104,10 @@ body {
 
   .morgillo-company-light__link:hover {
     border-color:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
 
     color:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
 
     transform:
       translateY(-2px);
@@ -15173,7 +15175,7 @@ body {
     rotate(45deg);
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-company-light__sectors
@@ -15218,7 +15220,7 @@ body {
   border-radius: 50%;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 /* =========================================================
@@ -15305,7 +15307,7 @@ body {
 .morgillo-company-light__highlight-top
   > span {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.46rem;
   font-weight: 950;
@@ -15338,7 +15340,7 @@ body {
     );
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-company-light__highlight-icon
@@ -15400,7 +15402,7 @@ body {
   height: 4px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   transform: scaleX(0);
 
@@ -15418,7 +15420,7 @@ body {
     border-color:
       color-mix(
         in srgb,
-        var(--morgillo-red, #d71920) 30%,
+        var(--morgillo-red, #da1820) 30%,
         transparent
       );
 
@@ -15464,7 +15466,7 @@ body {
   margin-bottom: 8px;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.45rem;
   font-weight: 900;
@@ -15526,15 +15528,15 @@ body {
 .morgillo-company-light__brands-link
   span:last-child {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-company-light__brands-link:hover {
   border-color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 /* =========================================================
@@ -15706,7 +15708,7 @@ body {
     rotate(45deg);
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-company-light__bottom
@@ -15910,7 +15912,7 @@ body {
   a:focus-visible {
   outline:
     2px solid
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   outline-offset: 4px;
 }
@@ -16065,7 +16067,7 @@ body {
 .morgillo-service-hub__eyebrow
   > span {
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.48rem;
   font-weight: 950;
@@ -16079,7 +16081,7 @@ body {
   height: 3px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-service-hub__eyebrow
@@ -16087,7 +16089,7 @@ body {
   margin: 0;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.51rem;
   font-weight: 900;
@@ -16196,7 +16198,7 @@ body {
   border-radius: 50%;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 /* =========================================================
@@ -16253,7 +16255,7 @@ body {
     rotate(45deg);
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-service-hub__rail p {
@@ -16357,7 +16359,7 @@ body {
   padding-top: 5px;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.48rem;
   font-weight: 950;
@@ -16382,19 +16384,19 @@ body {
     1px solid
     color-mix(
       in srgb,
-      var(--morgillo-red, #d71920) 24%,
+      var(--morgillo-red, #da1820) 24%,
       transparent
     );
 
   background:
     color-mix(
       in srgb,
-      var(--morgillo-red, #d71920) 6%,
+      var(--morgillo-red, #da1820) 6%,
       var(--background)
     );
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   transition:
     transform 250ms ease,
@@ -16520,7 +16522,7 @@ body {
   display: flex;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   transition:
     transform 220ms ease;
@@ -16598,7 +16600,7 @@ body {
   height: 4px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   transform:
     scaleX(0);
@@ -16622,7 +16624,7 @@ body {
     border-color:
       color-mix(
         in srgb,
-        var(--morgillo-red, #d71920) 30%,
+        var(--morgillo-red, #da1820) 30%,
         transparent
       );
 
@@ -16630,7 +16632,7 @@ body {
       color-mix(
         in srgb,
         var(--background) 96%,
-        var(--morgillo-red, #d71920) 4%
+        var(--morgillo-red, #da1820) 4%
       );
 
     box-shadow:
@@ -16646,7 +16648,7 @@ body {
     background:
       color-mix(
         in srgb,
-        var(--morgillo-red, #d71920) 11%,
+        var(--morgillo-red, #da1820) 11%,
         var(--background)
       );
 
@@ -16657,10 +16659,10 @@ body {
   .morgillo-service-card:hover
     .morgillo-service-card__cta {
     border-color:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
 
     color:
-      var(--morgillo-red, #d71920);
+      var(--morgillo-red, #da1820);
   }
 
   .morgillo-service-card:hover
@@ -16720,12 +16722,12 @@ body {
   background:
     color-mix(
       in srgb,
-      var(--morgillo-red, #d71920) 7%,
+      var(--morgillo-red, #da1820) 7%,
       var(--background)
     );
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-service-hub__empty-icon
@@ -16742,7 +16744,7 @@ body {
   margin-bottom: 7px;
 
   color:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   font-size: 0.43rem;
   font-weight: 900;
@@ -16789,7 +16791,7 @@ body {
   padding-inline: 15px;
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   color: #fff;
 
@@ -16836,7 +16838,7 @@ body {
     rotate(45deg);
 
   background:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 }
 
 .morgillo-service-hub__bottom
@@ -17092,7 +17094,7 @@ body {
   a:focus-visible {
   outline:
     2px solid
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   outline-offset: 4px;
 }
@@ -17240,7 +17242,7 @@ body {
   color:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 
   font-size: 0.51rem;
@@ -17260,7 +17262,7 @@ body {
   background:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 }
 
@@ -17429,7 +17431,7 @@ body {
   color:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 
   font-size:
@@ -17515,7 +17517,7 @@ body {
   background:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 }
 
@@ -17642,7 +17644,7 @@ body {
   color:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 }
 
@@ -17705,7 +17707,7 @@ body {
     3px solid
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 
   color: var(--muted);
@@ -17784,7 +17786,7 @@ body {
   color:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 
   font-size: 0.43rem;
@@ -17856,13 +17858,13 @@ body {
   border-color:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 
   background:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 
   color: #fff;
@@ -17875,7 +17877,7 @@ body {
     border-color:
       color-mix(
         in srgb,
-        var(--morgillo-red, #d71920)
+        var(--morgillo-red, #da1820)
           45%,
         transparent
       );
@@ -17883,7 +17885,7 @@ body {
     color:
       var(
         --morgillo-red,
-        #d71920
+        #da1820
       );
   }
 }
@@ -17974,7 +17976,7 @@ body {
   color:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 }
 
@@ -18015,14 +18017,14 @@ body {
   border-color:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 
   box-shadow:
     0 0 0 3px
     color-mix(
       in srgb,
-      var(--morgillo-red, #d71920)
+      var(--morgillo-red, #da1820)
         8%,
       transparent
     );
@@ -18109,7 +18111,7 @@ body {
   color:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 
   font-size: 0.7rem;
@@ -18125,14 +18127,14 @@ body {
   border-color:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 
   box-shadow:
     0 0 0 3px
     color-mix(
       in srgb,
-      var(--morgillo-red, #d71920)
+      var(--morgillo-red, #da1820)
         8%,
       transparent
     );
@@ -18155,7 +18157,7 @@ body {
   background:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 
   color: #fff;
@@ -18208,7 +18210,7 @@ body {
       0 12px 28px
       color-mix(
         in srgb,
-        var(--morgillo-red, #d71920)
+        var(--morgillo-red, #da1820)
           18%,
         transparent
       );
@@ -18267,7 +18269,7 @@ body {
   background:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 }
 
@@ -18350,7 +18352,7 @@ body {
   color:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 }
 
@@ -18408,7 +18410,7 @@ body {
     1px solid
     color-mix(
       in srgb,
-      var(--morgillo-red, #d71920)
+      var(--morgillo-red, #da1820)
         16%,
       transparent
     );
@@ -18417,13 +18419,13 @@ body {
     4px solid
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 
   background:
     color-mix(
       in srgb,
-      var(--morgillo-red, #d71920)
+      var(--morgillo-red, #da1820)
         3%,
       var(--background)
     );
@@ -18434,7 +18436,7 @@ body {
   color:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 
   font-size: 0.43rem;
@@ -18567,7 +18569,7 @@ body {
   background:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 }
 
@@ -18589,7 +18591,7 @@ body {
   color:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 
   font-size: 0.46rem;
@@ -18653,7 +18655,7 @@ body {
   background:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 
   color: #fff;
@@ -18740,7 +18742,7 @@ body {
   background:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 }
 
@@ -18800,7 +18802,7 @@ body {
   background:
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 
   transform:
@@ -19123,7 +19125,7 @@ body {
     2px solid
     var(
       --morgillo-red,
-      #d71920
+      #da1820
     );
 
   outline-offset: 3px;
@@ -19186,7 +19188,7 @@ body {
 .morgillo-catalog-hero,
 .morgillo-catalog {
   --mg-red:
-    var(--morgillo-red, #d71920);
+    var(--morgillo-red, #da1820);
 
   --mg-red-deep:
     #b9141a;
@@ -20236,7 +20238,7 @@ body {
     margin-left: auto;
     position: static !important;
     transform: none;
-    color: #d71920;
+    color: #da1820;
     line-height: 1;
     text-align: right;
   }
@@ -20253,3 +20255,24 @@ body {
     border-bottom-color: #dedede;
   }
 }
+
+@font-face { font-family:Oswald; src:url("/fonts/Oswald.ttf") format("truetype"); font-weight:200 700; font-style:normal; font-display:swap; }
+body { font-family:Oswald,Arial,sans-serif; font-size:17px; }
+input,textarea,select,button { font:inherit; }
+h1,h2 { font-family:Arial,sans-serif; font-style:italic; font-weight:900; }
+:root { --mg-red:#da1820; --mg-kubota:#ff7600; --mg-kobelco:#00c8c4; --mg-bull:#f7ab00; }
+.mg-page { padding-block:36px 60px; }
+.mg-title { font-size:clamp(30px,4vw,54px); text-transform:uppercase; line-height:1.08; margin:0 0 18px; }
+.mg-band { background:#132a5c; color:#fff; padding:30px; }
+.mg-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:20px; }
+.mg-card { border:1px solid var(--border); padding:20px; background:var(--surface); }
+.mg-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-block:18px; }
+.mg-tabs a { padding:8px 15px; background:var(--surface); border:1px solid var(--border); }
+.mg-tabs a:hover { background:#132a5c; color:#fff; }
+.mg-video { display:block; width:100%; max-height:600px; background:#132a5c; }
+
+.mg-brand-hero{position:relative;isolation:isolate;min-height:350px;display:flex;align-items:center;color:white;overflow:hidden;margin-bottom:24px}.mg-brand-photo{object-fit:cover;z-index:-2}.mg-brand-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#132a5cf0,#132a5c55 65%,transparent);z-index:-1}.mg-brand-copy{padding:clamp(24px,4vw,60px);max-width:600px}.mg-brand-copy p{font-size:20px;margin:10px 0 22px}.mg-tabs button{padding:10px 18px;border:1px solid var(--border);min-height:44px}.mg-tabs button[aria-pressed="true"]{background:var(--morgillo-red);color:white;border-color:var(--morgillo-red)}.mg-tabs button:focus-visible{outline:3px solid var(--morgillo-blue);outline-offset:3px}
+
+.mg-tabs a.button-red{background:var(--morgillo-red);color:#fff;border-color:var(--morgillo-red)}.mg-tabs a:not(.button){color:var(--foreground)}.mg-tabs a:not(.button):hover{color:#fff}.mg-service-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:32px}@media(max-width:850px){.mg-service-layout{grid-template-columns:1fr}}
+
+.mg-event-recap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-block:20px}.mg-event-recap figure{margin:0}.mg-event-recap video,.mg-event-recap img{display:block;width:100%;height:440px;object-fit:cover;background:#0c1b3c}.mg-event-recap figcaption{font-size:16px;margin-top:8px}@media(max-width:700px){.mg-event-recap{grid-template-columns:1fr 1fr}.mg-event-recap video{grid-column:1/-1;object-fit:contain}.mg-event-recap img{height:240px}}

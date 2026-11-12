@@ -25,7 +25,7 @@
   --red:
     var(
       --mg-red,
-      #d71920
+      #da1820
     );
 
   --graphite:
@@ -516,7 +516,7 @@
   background:
     var(
       --mg-red,
-      #d71920
+      #da1820
     );
 }
 
@@ -783,3 +783,11 @@
   border-color:
     #373939;
 }
+
+.hero {
+  padding-bottom: clamp(32px, 5vw, 65px);
+  background: var(--morgillo-blue);
+}
+.hero .heroHeading h1 { color: #fff; letter-spacing: -.025em; }
+.hero .heroHeading h1 span { color: #fff; }
+.hero .heroSide > p, .hero .eyebrow p { color: #fff; }

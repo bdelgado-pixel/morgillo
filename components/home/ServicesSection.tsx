@@ -1,3 +1,4 @@
+import ServiceLink from "@/components/ui/ServiceLink";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -173,11 +174,7 @@ export default async function ServicesSection() {
                 service,
                 index,
               ) => (
-                <Link
-                  key={
-                    service.slug
-                  }
-                  href={`/servicios/${service.slug}`}
+                <ServiceLink key={service.slug} slug={service.slug}
                   className={
                     styles.service
                   }
@@ -271,7 +268,7 @@ export default async function ServicesSection() {
                     }
                     aria-hidden="true"
                   />
-                </Link>
+                </ServiceLink>
               ),
             )}
           </div>

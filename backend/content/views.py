@@ -3,7 +3,7 @@ from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_GET
 from django.views.decorators.cache import never_cache
 from .models import MediaAsset
-from .serializers import content_payload,campaign_payload
+from .serializers import content_payload,campaign_payload,locations_payload
 from pathlib import Path
 
 @require_GET
@@ -14,6 +14,11 @@ def content(request):
 @require_GET
 @never_cache
 def campaigns(request):return JsonResponse(campaign_payload())
+
+@require_GET
+@never_cache
+def locations(request):
+    return JsonResponse(locations_payload())
 @require_GET
 def health(request):return JsonResponse({'status':'ok'})
 @require_GET

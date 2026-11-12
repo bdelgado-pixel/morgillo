@@ -1,4 +1,6 @@
 import json, uuid
+from importlib import import_module
+from django.apps import apps
 from pathlib import Path
 from django.core.management.base import BaseCommand
 from django.core.files import File
@@ -32,7 +34,10 @@ class Command(BaseCommand):
         defaults={k:s[k] for k in ['name','phone','office','service','whatsapp','address','hours']}
         defaults.update(url='http://localhost:3000',logo=asset('/images/logo-morgillo.webp','Logo Morgillo'),hero_image=asset('/images/hero-morgillo.webp','Portada Morgillo'))
         for social in s['social']:defaults[social['label'].lower()]=social['href']
-        SiteSettings.objects.get_or_create(pk=1,defaults=defaults)
+        defaults['hours'] = import_module('content.migrations.0005_official_opening_hours').NEW
+        _, site_created = SiteSettings.objects.get_or_create(pk=1,defaults=defaults)
+        if site_created:
+            import_module('content.migrations.0007_initial_branches').seed_branches(apps, 'default')
         for i,(slug,title,description) in enumerate([
             ('servicio-tecnico','Servicio técnico','Soporte para mantener tus equipos trabajando y atender las necesidades de tu operación.'),
             ('mantenimiento','Mantenimiento','Atención y mantenimiento para conservar el rendimiento y la disponibilidad de tu maquinaria.'),
