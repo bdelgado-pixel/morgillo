@@ -60,8 +60,43 @@ async function run() {
   if (result) throw new Error(`La compilación estática terminó con código ${result}.`);
   // GitHub Pages and ordinary file servers must preserve Next's _next directory.
   await fs.writeFile(path.join(root,'out/.nojekyll'),'');
+  await injectLiveRefresh(path.join(root,'out'));
+  await injectSiteExtras(path.join(root,'out'));
   // The old unused duplicate is kept in source, but is not needed in the published website.
   await fs.rm(path.join(root,'out/models/kubota.glb'),{force:true});
   console.log('Exportación terminada: publicar el contenido de out/. No requiere Node.js en el hosting.');
+}
+
+async function injectLiveRefresh(directory) {
+  const tag = '<script src="/morgillo-live-refresh.js"></script>';
+  const files = await fs.readdir(directory, { recursive: true });
+  for (const relative of files) {
+    if (!String(relative).endsWith('.html')) continue;
+    const file = path.join(directory, String(relative));
+    const html = await fs.readFile(file, 'utf8');
+    if (html.includes('/morgillo-live-refresh.js') || !html.includes('<head>')) continue;
+    await fs.writeFile(file, html.replace('<head>', `<head>${tag}`));
+  }
+}
+// Google Analytics, estilos de redes sociales/pie y flechas: antes se agregaban a mano en la web publicada.
+const SITE_HEAD = `<script async src="https://www.googletagmanager.com/gtag/js?id=G-NDVPKNY5RF"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-NDVPKNY5RF');
+</script><link rel="stylesheet" href="/morgillo-social.css?v=2"/><link rel="stylesheet" href="/morgillo-footer.css?v=1"/>`;
+const SITE_BODY = '<script defer src="/morgillo-arrows.js?v=1"></script>';
+
+async function injectSiteExtras(directory) {
+  const files = await fs.readdir(directory, { recursive: true });
+  for (const relative of files) {
+    if (!String(relative).endsWith('.html')) continue;
+    const file = path.join(directory, String(relative));
+    let html = await fs.readFile(file, 'utf8');
+    if (!html.includes('googletagmanager.com/gtag/js?id=G-NDVPKNY5RF') && html.includes('</head>')) html = html.replace('</head>', `${SITE_HEAD}</head>`);
+    if (!html.includes('/morgillo-arrows.js') && html.includes('</body>')) html = html.replace('</body>', `${SITE_BODY}</body>`);
+    await fs.writeFile(file, html);
+  }
 }
 run().catch(error=>{console.error(error.message);process.exitCode=1;});

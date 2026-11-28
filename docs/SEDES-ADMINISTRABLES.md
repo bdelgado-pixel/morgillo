@@ -20,7 +20,7 @@ La ficha y la tarjeta de la oficina principal en Contacto, y la dirección princ
 - `Branch` es la fuente de las sedes; no queda un catálogo de ciudades fijo en el frontend.
 - `/api/content/` incluye `locations` para la copia pública inicial.
 - `/api/locations/` entrega solo ubicaciones visibles, ordenadas y sin campos internos. Solo permite lectura pública.
-- Un proveedor compartido actualiza Contacto y el footer con la misma respuesta cada 30 segundos y al volver a la ventana.
+- Un proveedor compartido actualiza Contacto y el footer con la misma respuesta: al abrir la página y, como máximo, cada 10 minutos al volver a una pestaña visible.
 - Las altas, cambios, ocultaciones y eliminaciones no requieren compilar de nuevo el frontend cuando está conectado al backend.
 - Una lista vacía válida elimina las sedes de la presentación: no vuelve a cargar las antiguas.
 - Si Django está temporalmente inaccesible, se conserva la última copia disponible para mantener la página usable.
