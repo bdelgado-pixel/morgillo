@@ -148,3 +148,15 @@ section[aria-label="Redes sociales"] .mg-tabs::before {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+/* Iconos de redes: sin flecha al lado para que el logo quede centrado */
+section[aria-label="Redes sociales"] .mg-tabs > a .mg-link-arrow,
+footer[class*="Footer-module__"] [class*="__columns"] > div:last-child a .mg-link-arrow {
+  display: none !important;
+}
+@media (max-width: 767px) {
+  section[aria-label="Redes sociales"] .mg-tabs > a::before,
+  footer[class*="Footer-module__"] [class*="__columns"] > div:last-child a::before {
+    margin: 0 auto !important;
+    flex-shrink: 0;
+  }
+}

@@ -85,7 +85,7 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-NDVPKNY5RF');
-</script><link rel="stylesheet" href="/morgillo-social.css?v=2"/><link rel="stylesheet" href="/morgillo-footer.css?v=2"/>`;
+</script><link rel="stylesheet" href="/morgillo-social.css?v=3"/><link rel="stylesheet" href="/morgillo-footer.css?v=2"/>`;
 const SITE_BODY = '<script defer src="/morgillo-arrows.js?v=1"></script>';
 
 async function injectSiteExtras(directory) {
