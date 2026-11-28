@@ -9,6 +9,7 @@ import Footer from "@/components/layout/Footer";
 import LocationsProvider from "@/components/locations/LocationsProvider";
 import CampaignFeed from "@/components/campaigns/CampaignFeed";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import CompareBar from "@/components/catalog/CompareBar";
 import { getContactNumbers } from "@/lib/contact";
 
 import {
@@ -132,8 +133,13 @@ export default async function RootLayout({
         ===================================== */}
 
         <WhatsAppButton numbers={getContactNumbers(content.site)} />
+
+        {/* EQUIPOS ELEGIDOS PARA COMPARAR */}
+
+        <CompareBar items={content.products.map(p => ({ id: p.id, name: p.name, image: p.images[0]?.url }))} />
         </LocationsProvider>
 
+      <script defer src="/morgillo-editor-runtime.js" />
       </body>
     </html>
   );

@@ -13,6 +13,7 @@ import type {
 import { whatsapp } from "@/data/site";
 import { productInquiry, normalize } from "@/lib/catalog";
 
+import CompareButton from "./CompareButton";
 import styles from "./ProductCard.module.css";
 
 
@@ -298,6 +299,7 @@ export default function ProductCard({
           Consultar por WhatsApp <ArrowUpRight size={17} aria-hidden="true" />
         </a>
       )}
+      <CompareButton productId={product.id} productName={product.name} />
     </article>
   );
 }

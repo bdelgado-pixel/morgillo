@@ -9,6 +9,7 @@ import LegacyCategoryRedirect from "@/components/catalog/LegacyCategoryRedirect"
 import { getContactNumbers } from "@/lib/contact";
 import { productInquiry } from "@/lib/catalog";
 import { whatsapp } from "@/data/site";
+import CompareButton from "@/components/catalog/CompareButton";
 import styles from "./page.module.css";
 type Props={params:Promise<{slug:string}>};
 export async function generateMetadata({params}:Props){
@@ -34,7 +35,7 @@ export default async function ProductPage({params}:Props){
         <h1 id="equipment-title" className="mg-title">{product.name}</h1>
         <p className={styles.description}>{productApplication(product)}</p>
         <dl className={styles.specGrid}>{product.specifications.map(displaySpecification).map((spec,index)=><div key={index}><dt>{spec.label}</dt><dd>{spec.value} {spec.unit}</dd></div>)}</dl>
-        <a className="button button-red" href={whatsapp(productInquiry(product),phone)} target="_blank" rel="noopener noreferrer">Consultar este equipo →</a>
+        <div style={{display:"flex",flexWrap:"wrap",gap:10}}><a className="button button-red" href={whatsapp(productInquiry(product),phone)} target="_blank" rel="noopener noreferrer">Consultar este equipo →</a><CompareButton productId={product.id} productName={product.name} variant="page"/></div>
         <div className={styles.documents}>{product.documents.filter(doc=>doc.kind==="pdf").map(doc=><a key={doc.id} href={doc.url} target="_blank" rel="noopener noreferrer">Descargar ficha técnica (PDF) ↗</a>)}</div>
       </div>
     </section>
