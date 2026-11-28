@@ -26,6 +26,23 @@ async function get(url) {
   }
 }
 
+// Descarga completa de un archivo (fotos grandes en conexiones lentas): hasta 5 intentos de 4 minutos.
+async function download(url) {
+  let last;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(240000), redirect:'error' });
+      if (!response.ok) throw new Error(`El CMS respondió ${response.status}.`);
+      return { bytes: Buffer.from(await response.arrayBuffer()), type: response.headers.get('content-type') || '' };
+    } catch (error) {
+      last = error;
+      console.log(`Reintentando ${url.split('/').slice(-2, -1)[0]} (${attempt + 1}/5)…`);
+      await new Promise(resolve => setTimeout(resolve, 2000 * (attempt + 1)));
+    }
+  }
+  throw last;
+}
+
 export async function prepareStatic() {
   if (process.env.CONTENT_SOURCE === 'mock') throw new Error('La entrega estática debe usar el contenido real del CMS, no datos de demostración.');
   const cms = origin(process.env.CMS_INTERNAL_URL || 'http://127.0.0.1:8000', 'CMS_INTERNAL_URL');
@@ -44,10 +61,9 @@ export async function prepareStatic() {
   async function worker() {
     while (position < ids.length) {
       const id = ids[position++];
-      const response = await get(`${cms}/api/media/${id}/`);
-      const bytes = Buffer.from(await response.arrayBuffer());
+      const { bytes, type } = await download(`${cms}/api/media/${id}/`);
       let extension;
-      try { extension = assetExtension(bytes, response.headers.get('content-type') || ''); }
+      try { extension = assetExtension(bytes, type); }
       catch { throw new Error(`El archivo público ${id} no es una imagen o PDF válido. Revisa ese archivo en el CMS.`); }
       const name = `${id}.${extension}`;
       await fs.writeFile(path.join(directory, name), bytes);
@@ -56,7 +72,7 @@ export async function prepareStatic() {
       console.log(`Medios del CMS: ${files.length}/${ids.length}`);
     }
   }
-  await Promise.all(Array.from({length:4}, worker));
+  await Promise.all(Array.from({length:3}, worker));
   const snapshot = mapMedia(data, replacements);
   snapshot.site.url = siteUrl;
   // Build metadata is private to the build directory; the snapshot contains public content only.
