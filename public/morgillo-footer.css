@@ -11,9 +11,25 @@ footer[class*="Footer-module__"][class*="__footer"] {
     overflow-x: clip;
 }
 
-/* Evitar logo duplicado en celular */
+/* Franja blanca con el logo y la linea roja, igual que en computadora */
 footer[class*="Footer-module__"] > [class*="__brand"] {
-    display: none !important;
+    display: block !important;
+    background: #ffffff !important;
+    padding: 26px 20px 22px !important;
+    border-bottom: 4px solid #e30613 !important;
+}
+
+footer[class*="Footer-module__"] > [class*="__brand"] > div {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+footer[class*="Footer-module__"] > [class*="__brand"] img {
+    display: block;
+    width: 170px !important;
+    height: auto !important;
 }
 
 /* Contenedor a todo el ancho */
@@ -136,15 +152,45 @@ footer[class*="Footer-module__"] [class*="__columns"] > div:last-child h2 {
     flex-basis: 100%;
 }
 
+/* Iconos de colores (mismo estilo que "Conectate con Morgillo") */
 footer[class*="Footer-module__"] [class*="__columns"] > div:last-child a {
     display: inline-flex !important;
     align-items: center;
-    padding: 7px 10px !important;
+    justify-content: center;
+    width: 46px !important;
+    height: 46px !important;
+    padding: 0 !important;
     margin: 0 !important;
-    background: rgba(255,255,255,.08);
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 6px;
+    border: 0 !important;
+    border-radius: 12px !important;
+    color: transparent !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    overflow: hidden;
 }
+
+footer[class*="Footer-module__"] [class*="__columns"] > div:last-child a::before {
+    content: "";
+    display: block;
+    width: 26px;
+    height: 26px;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+footer[class*="Footer-module__"] [class*="__columns"] > div:last-child a[href*="facebook.com"] { order: 2; background: #1877f2 !important; }
+footer[class*="Footer-module__"] [class*="__columns"] > div:last-child a[href*="facebook.com"]::before { background-image: url('/social-icons/facebook.svg'); }
+footer[class*="Footer-module__"] [class*="__columns"] > div:last-child a[href*="instagram.com"] { order: 1; background: linear-gradient(40deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5) !important; }
+footer[class*="Footer-module__"] [class*="__columns"] > div:last-child a[href*="instagram.com"]::before { background-image: url('/social-icons/instagram.svg'); }
+footer[class*="Footer-module__"] [class*="__columns"] > div:last-child a[href*="linkedin.com"] { order: 3; background: #0a66c2 !important; }
+footer[class*="Footer-module__"] [class*="__columns"] > div:last-child a[href*="linkedin.com"]::before { background-image: url('/social-icons/linkedin.svg'); }
+footer[class*="Footer-module__"] [class*="__columns"] > div:last-child a[href*="youtube.com"] { order: 4; background: #ff0033 !important; }
+footer[class*="Footer-module__"] [class*="__columns"] > div:last-child a[href*="youtube.com"]::before { background-image: url('/social-icons/youtube.svg'); }
+footer[class*="Footer-module__"] [class*="__columns"] > div:last-child a[href*="tiktok.com"] { order: 5; background: #080808 !important; }
+footer[class*="Footer-module__"] [class*="__columns"] > div:last-child a[href*="tiktok.com"]::before { background-image: url('/social-icons/tiktok.svg'); }
+footer[class*="Footer-module__"] [class*="__columns"] > div:last-child h2 { order: 0; }
+footer[class*="Footer-module__"] [class*="__columns"] > div:last-child a:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
 
 /* Copyright */
 footer[class*="Footer-module__"] [class*="__legal"] {
