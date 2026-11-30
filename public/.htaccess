@@ -8,6 +8,12 @@ ErrorDocument 404 /404.html
   AddType image/webp .webp
 </IfModule>
 <IfModule mod_headers.c>
+  # Seguridad (cabeceras que no rompen el sitio)
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   <Files "morgillo-config.json">
     Header set Cache-Control "no-store"
   </Files>
