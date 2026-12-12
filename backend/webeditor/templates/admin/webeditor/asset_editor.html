@@ -1,0 +1,80 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<style>
+.mg-edit{max-width:1050px;margin:0 auto;color:var(--body-fg,#182737)}.mg-edit h1{font-size:28px;margin:20px 0 8px}
+.mg-desc{color:var(--body-quiet-color,#65717f);margin-bottom:28px}
+.mg-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}
+.mg-panel{border:1px solid var(--hairline-color,#ccd4de);border-radius:15px;overflow:hidden;background:var(--body-bg,#fff)}
+.mg-panel h3{padding:15px;margin:0;font-size:15px;border-bottom:1px solid var(--hairline-color,#ddd)}
+.mg-view{aspect-ratio:16/10;background:#12202f;display:flex;align-items:center;justify-content:center}
+.mg-view img,.mg-view video{display:block;max-height:100%;max-width:100%;object-fit:contain}
+.mg-caption{padding:13px;font-size:13px;color:var(--body-quiet-color,#667)}
+.mg-upload{border:2px dashed #9ba8b9;border-radius:14px;padding:22px;background:var(--darkened-bg,#f4f6f8);margin:18px 0}
+.mg-upload label{font-weight:800;font-size:15px;display:block;margin-bottom:12px}
+.mg-upload input{max-width:100%;padding:12px;background:var(--body-bg,#fff);border-radius:9px}
+.mg-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.mg-button{border:0;padding:12px 18px;border-radius:9px;cursor:pointer;font-weight:800;background:#e8edf3;color:#202e3b}
+.mg-button.primary{background:#e1b12c;color:#151515}.mg-button.danger{background:#fbebeb;color:#8c2424}
+.mg-help{font-size:13px;color:var(--body-quiet-color,#667);line-height:1.6}.mg-error{color:#a11212;font-weight:700}
+@media(max-width:650px){.mg-columns{grid-template-columns:1fr}.mg-edit h1{font-size:23px}}
+</style>
+<div class="mg-edit">
+  <a href="{{ galeria_url }}">← Volver a Editar web</a>
+  <h1>{{ titulo }}</h1>
+  <p class="mg-desc">{{ ruta }} · {% if tipo == 'video' %}Video{% else %}Imagen{% endif %}</p>
+  <div class="mg-columns">
+    <section class="mg-panel">
+      <h3>Actual en tu web</h3>
+      <div class="mg-view" id="mg-actual">
+        {% if tipo == 'video' %}<video controls muted playsinline preload="metadata" src="{% if publicada_url %}{{ publicada_url }}{% else %}{{ original_url }}{% endif %}"></video>
+        {% else %}<img src="{% if publicada_url %}{{ publicada_url }}{% else %}{{ original_url }}{% endif %}" alt="Archivo actual"/>{% endif %}
+      </div>
+      <div class="mg-caption">{% if publicada_url %}Versión publicada desde el CMS{% else %}Archivo original que ya usa tu web{% endif %}</div>
+    </section>
+    <section class="mg-panel">
+      <h3>Reemplazo / Vista previa</h3>
+      <div class="mg-view" id="mg-nuevo">
+        {% if borrador_url %}
+          {% if tipo == 'video' %}<video controls muted playsinline preload="metadata" src="{{ borrador_url }}"></video>{% else %}<img src="{{ borrador_url }}" alt="Archivo de reemplazo"/>{% endif %}
+        {% else %}<span style="color:white">Elige un archivo para ver la vista previa</span>{% endif %}
+      </div>
+      <div class="mg-caption">Puedes guardar el borrador sin cambiar la web.</div>
+    </section>
+  </div>
+  <form method="post" enctype="multipart/form-data" id="mg-form">{% csrf_token %}
+    {% if formulario.non_field_errors %}<p class="mg-error">{{ formulario.non_field_errors }}</p>{% endif %}
+    <div class="mg-upload">
+      <label for="id_archivo">Reemplazar {% if tipo == 'video' %}video{% else %}imagen{% endif %}</label>
+      {{ formulario.archivo }}
+      {% if formulario.archivo.errors %}<p class="mg-error">{{ formulario.archivo.errors }}</p>{% endif %}
+      <p class="mg-help">{% if tipo == 'video' %}MP4 o WebM · Hasta 150 MB{% else %}JPG, PNG, WebP o GIF · Hasta 15 MB{% endif %}. El archivo original nunca se borra.</p>
+    </div>
+    <div class="mg-actions">
+      <button type="submit" class="mg-button" name="accion" value="guardar">Guardar borrador</button>
+      <button type="submit" class="mg-button primary" name="accion" value="publicar" onclick="return confirm('¿Publicar este reemplazo en la web?')">Publicar cambio</button>
+      {% if publicada_url %}<button type="submit" class="mg-button danger" name="accion" value="restaurar" onclick="return confirm('¿Restaurar el archivo original publicado en la web?')">Restaurar original</button>{% endif %}
+    </div>
+    <p class="mg-help" style="margin-top:15px">«Guardar borrador» no cambia la web. «Publicar cambio» aplica el nuevo archivo. Luego actualiza la web con Ctrl + F5 para comprobarlo.</p>
+  </form>
+</div>
+<script>
+(function(){
+  const input = document.getElementById('id_archivo');
+  const region = document.getElementById('mg-nuevo');
+  if (!input || !region) return;
+  let last = null;
+  input.addEventListener('change', function(){
+    if (last) URL.revokeObjectURL(last);
+    if (!input.files || !input.files.length) return;
+    last = URL.createObjectURL(input.files[0]);
+    const tipo = "{{ tipo|escapejs }}";
+    const tag = tipo === 'video' ? 'video' : 'img';
+    const el = document.createElement(tag);
+    el.src = last;
+    if (tag === 'video') { el.controls = true; el.muted = true; el.playsInline = true; }
+    else {el.alt = 'Vista previa del reemplazo';}
+    region.replaceChildren(el);
+  });
+})();
+</script>
+{% endblock %}

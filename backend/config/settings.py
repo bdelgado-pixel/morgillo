@@ -17,7 +17,8 @@ CSRF_TRUSTED_ORIGINS = [v.strip() for v in os.environ.get('DJANGO_CSRF_TRUSTED_O
 if os.environ.get('RENDER_EXTERNAL_HOSTNAME'):
     ALLOWED_HOSTS.append(os.environ['RENDER_EXTERNAL_HOSTNAME'])
     CSRF_TRUSTED_ORIGINS.append('https://' + os.environ['RENDER_EXTERNAL_HOSTNAME'])
-INSTALLED_APPS = ['content.admin_site.MorgilloAdminConfig','django.contrib.auth','django.contrib.contenttypes','django.contrib.sessions','django.contrib.messages','django.contrib.staticfiles','content.apps.ContentConfig']
+INSTALLED_APPS = ['content.admin_site.MorgilloAdminConfig','django.contrib.auth','django.contrib.contenttypes','django.contrib.sessions','django.contrib.messages','django.contrib.staticfiles',
+    'inventario', 'rest_framework', 'rest_framework.authtoken','content.apps.ContentConfig']
 MIDDLEWARE = ['django.middleware.security.SecurityMiddleware','content.middleware.PublicContentCorsMiddleware','whitenoise.middleware.WhiteNoiseMiddleware','django.contrib.sessions.middleware.SessionMiddleware','django.middleware.common.CommonMiddleware','django.middleware.csrf.CsrfViewMiddleware','django.contrib.auth.middleware.AuthenticationMiddleware','django.contrib.messages.middleware.MessageMiddleware','django.middleware.clickjacking.XFrameOptionsMiddleware']
 ROOT_URLCONF = 'config.urls'
 TEMPLATES = [{'BACKEND':'django.template.backends.django.DjangoTemplates','DIRS':[BASE_DIR/'templates'],'APP_DIRS':True,'OPTIONS':{'context_processors':['django.template.context_processors.request','django.contrib.auth.context_processors.auth','django.contrib.messages.context_processors.messages']}}]
@@ -52,3 +53,13 @@ FILE_UPLOAD_MAX_MEMORY_SIZE = 2 * 1024 * 1024
 DATA_UPLOAD_MAX_MEMORY_SIZE = 20 * 1024 * 1024
 FILE_UPLOAD_PERMISSIONS = 0o644
 
+
+
+# Editor de contenido web Morgillo
+INSTALLED_APPS += ['webeditor']
+
+# Modulo de trazabilidad de Morgillo One.
+INSTALLED_APPS = list(INSTALLED_APPS) + ["logistica"]
+
+# CRM y seguimiento interno de Morgillo One.
+INSTALLED_APPS = list(INSTALLED_APPS) + ["ventas_one"]

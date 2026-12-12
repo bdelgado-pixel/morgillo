@@ -1,0 +1,59 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<style>
+.mg-carga{max-width:780px;border:1px solid #d9dde5;
+border-radius:16px;padding:26px;background:var(--body-bg,#fff)}
+.mg-carga h2{font-size:24px;margin-top:0}
+.mg-carga p{margin:16px 0}
+.mg-carga form p{display:flex;flex-direction:column;gap:7px}
+.mg-carga label{font-weight:700}
+.mg-carga select,.mg-carga textarea,
+.mg-carga input[type=number]{
+max-width:100%;width:100%;box-sizing:border-box;
+padding:11px;border-radius:8px;border:1px solid #cbd2dd}
+.mg-carga button{background:#d4aa28;color:#111;
+border:0;border-radius:9px;padding:13px 19px;
+font-weight:800;cursor:pointer}
+.mg-carga .previa{padding:18px;border-radius:12px;
+background:var(--darkened-bg,#f3f4f6)}
+.mg-carga ol{max-height:260px;overflow:auto;columns:2}
+.mg-carga .errorlist{color:#b42318}
+</style>
+
+<div class="mg-carga">
+<h2>Registrar varias maquinas</h2>
+<p>Selecciona el modelo, la sede y la cantidad.
+Pega las series desde Excel o importa tu archivo.</p>
+
+{% if previa %}
+<div class="previa">
+  <h3>Vista previa del lote</h3>
+  <p><strong>Modelo:</strong> {{ previa.producto }}</p>
+  <p><strong>Sede:</strong> {{ previa.sede }}</p>
+  <p><strong>Unidades:</strong> {{ previa.cantidad }}</p>
+  <ol>
+    {% for serie in previa.series %}
+    <li>{{ serie }}</li>
+    {% endfor %}
+  </ol>
+</div>
+<form method="post"
+  onsubmit="return confirm('Registrar todas estas maquinas?')">
+  {% csrf_token %}
+  <input type="hidden" name="accion" value="confirmar">
+  <input type="hidden" name="token" value="{{ token }}">
+  <button type="submit">Guardar {{ previa.cantidad }} maquinas</button>
+  <a href="{% url 'admin:inventario_unidadmaquinaria_carga_masiva' %}">
+    Corregir listado
+  </a>
+</form>
+{% else %}
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <input type="hidden" name="accion" value="previsualizar">
+  {{ form.as_p }}
+  <button type="submit">Revisar antes de guardar</button>
+</form>
+{% endif %}
+</div>
+{% endblock %}

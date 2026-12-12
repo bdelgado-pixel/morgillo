@@ -1,0 +1,141 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { ArrowUpRight, Check, X } from "lucide-react";
+import { submitQuote, type QuotePayload } from "@/lib/quote";
+import styles from "./QuoteButton.module.css";
+
+type Tipo = "persona" | "empresa";
+
+export default function QuoteButton({ maquina, modelo }: { maquina: string; modelo: string }) {
+  const [abierto, setAbierto] = useState(false);
+  const [tipo, setTipo] = useState<Tipo>("persona");
+  const [enviando, setEnviando] = useState(false);
+  const [error, setError] = useState("");
+  const [listo, setListo] = useState(false);
+
+  function cerrar() {
+    setAbierto(false);
+    setError("");
+    setListo(false);
+    setEnviando(false);
+    setTipo("persona");
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const f = new FormData(event.currentTarget);
+    const t = (f.get("website") || "").toString(); // honeypot
+    const nombre = (f.get("nombre") || "").toString().trim();
+    const celular = (f.get("celular") || "").toString().replace(/\D/g, "");
+    const ciudad = (f.get("ciudad") || "").toString().trim();
+    const direccion = (f.get("direccion") || "").toString().trim();
+    const correo = (f.get("correo") || "").toString().trim();
+    const documento = (f.get("documento") || "").toString().replace(/\D/g, "");
+    const empresa = (f.get("empresa") || "").toString().trim();
+    const empresaRuc = (f.get("empresa_ruc") || "").toString().replace(/\D/g, "");
+    const cargo = (f.get("cargo") || "").toString().trim();
+
+    if (nombre.length < 2) return setError("Escribe tu nombre completo.");
+    if (!/^9\d{8}$/.test(celular)) return setError("El celular debe tener 9 dígitos y empezar con 9.");
+    if (ciudad.length < 2) return setError("Indica tu ciudad.");
+    if (direccion.length < 2) return setError("Indica tu dirección.");
+    if (tipo === "persona") {
+      if (documento.length < 8 || documento.length > 11) return setError("Ingresa un DNI o RUC válido.");
+    } else {
+      if (empresa.length < 2) return setError("Ingresa la razón social de la empresa.");
+      if (empresaRuc.length !== 11 || !["10", "15", "16", "17", "20"].includes(empresaRuc.slice(0, 2)))
+        return setError("El RUC de la empresa debe tener 11 dígitos y empezar con 10, 15, 16, 17 o 20.");
+      if (cargo.length < 2) return setError("Indica tu cargo en la empresa.");
+    }
+
+    const payload: QuotePayload = {
+      nombre, celular, ciudad, direccion, correo,
+      maquina, modelo,
+      origen: `Cotizador web · ${maquina}${modelo ? ` ${modelo}` : ""} · ${tipo === "empresa" ? "Empresa" : "Persona"}`,
+      documento: tipo === "persona" ? documento : "",
+      empresa: tipo === "empresa" ? empresa : "",
+      empresa_ruc: tipo === "empresa" ? empresaRuc : "",
+      cargo: tipo === "empresa" ? cargo : "",
+      website: t,
+      consentimiento: true,
+    };
+
+    setEnviando(true);
+    setError("");
+    const r = await submitQuote(payload);
+    setEnviando(false);
+    if (r.ok) setListo(true);
+    else setError(r.error || "No se pudo enviar. Intenta de nuevo.");
+  }
+
+  return (
+    <>
+      <button type="button" className={styles.trigger} onClick={() => setAbierto(true)}>
+        Cotizar <ArrowUpRight size={17} aria-hidden="true" />
+      </button>
+
+      {abierto && (
+        <div className={styles.overlay} role="dialog" aria-modal="true" aria-label={`Cotizar ${maquina}`} onMouseDown={cerrar}>
+          <div className={styles.modal} onMouseDown={(e) => e.stopPropagation()}>
+            <button type="button" className={styles.close} onClick={cerrar} aria-label="Cerrar">
+              <X size={20} />
+            </button>
+
+            {listo ? (
+              <div className={styles.done}>
+                <span className={styles.doneIcon}><Check size={28} /></span>
+                <h3>¡Solicitud enviada!</h3>
+                <p>Un asesor de Morgillo te contactará pronto con tu cotización de <strong>{maquina}</strong>.</p>
+                <button type="button" className={styles.submit} onClick={cerrar}>Cerrar</button>
+              </div>
+            ) : (
+              <form className={styles.form} onSubmit={handleSubmit}>
+                <h3 className={styles.heading}>Cotizar</h3>
+                <p className={styles.sub}>{maquina}{modelo ? ` · ${modelo}` : ""}</p>
+
+                <div className={styles.toggle} role="tablist" aria-label="A nombre de">
+                  <button type="button" role="tab" aria-selected={tipo === "persona"}
+                    className={tipo === "persona" ? styles.tabOn : styles.tab} onClick={() => setTipo("persona")}>Persona</button>
+                  <button type="button" role="tab" aria-selected={tipo === "empresa"}
+                    className={tipo === "empresa" ? styles.tabOn : styles.tab} onClick={() => setTipo("empresa")}>Empresa</button>
+                </div>
+
+                {/* Honeypot anti-spam (oculto) */}
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" className={styles.hp} aria-hidden="true" />
+
+                {tipo === "persona" ? (
+                  <div className={styles.grid}>
+                    <label className={styles.field}><span>Nombre completo *</span><input name="nombre" required maxLength={100} /></label>
+                    <label className={styles.field}><span>DNI o RUC *</span><input name="documento" required inputMode="numeric" maxLength={11} /></label>
+                  </div>
+                ) : (
+                  <div className={styles.grid}>
+                    <label className={styles.field}><span>Razón social *</span><input name="empresa" required maxLength={180} /></label>
+                    <label className={styles.field}><span>RUC *</span><input name="empresa_ruc" required inputMode="numeric" maxLength={11} /></label>
+                    <label className={styles.field}><span>Persona de contacto *</span><input name="nombre" required maxLength={100} /></label>
+                    <label className={styles.field}><span>Cargo *</span><input name="cargo" required maxLength={120} /></label>
+                  </div>
+                )}
+
+                <div className={styles.grid}>
+                  <label className={styles.field}><span>Celular *</span><input name="celular" required inputMode="numeric" maxLength={9} placeholder="9XXXXXXXX" /></label>
+                  <label className={styles.field}><span>Ciudad *</span><input name="ciudad" required maxLength={100} /></label>
+                  <label className={`${styles.field} ${styles.full}`}><span>Dirección *</span><input name="direccion" required maxLength={300} /></label>
+                  <label className={`${styles.field} ${styles.full}`}><span>Correo (opcional)</span><input name="correo" type="email" maxLength={254} /></label>
+                </div>
+
+                {error && <p className={styles.error}>{error}</p>}
+                <p className={styles.consent}>Al enviar, autorizas que Morgillo te contacte para atender tu solicitud.</p>
+
+                <button type="submit" className={styles.submit} disabled={enviando}>
+                  {enviando ? "Enviando…" : "Enviar solicitud"}
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

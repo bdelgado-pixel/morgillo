@@ -1,0 +1,14 @@
+{% extends "admin/change_list.html" %}
+{% block content %}
+<style>
+.mi-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.mi-tab{border:1px solid #d6dce4;border-radius:10px;padding:10px 15px;font-weight:700;text-decoration:none!important;color:inherit!important;background:#fff}
+.mi-tab.active{background:#d71920;color:white!important;border-color:#d71920}
+</style>
+<nav class="mi-tabs" aria-label="Secciones de inventario">
+  <a class="mi-tab active" href="{% url 'admin:inventario_unidadmaquinaria_changelist' %}">Maquinaria</a>
+  <a class="mi-tab" href="{% url 'admin:inventario_stockimplemento_changelist' %}">Implementos</a>
+  <a class="mi-tab" href="{% url 'admin:inventario_movimientoimplemento_changelist' %}">Historial de movimientos</a>
+</nav>
+{{ block.super }}
+{% endblock %}

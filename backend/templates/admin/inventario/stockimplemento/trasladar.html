@@ -1,0 +1,85 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<style>
+.mg-transfer {
+    max-width:740px;
+    border:1px solid #d7dce3;
+    border-radius:16px;
+    padding:28px;
+    background:var(--body-bg,#fff);
+}
+.mg-transfer h2 {margin-top:0;font-size:23px}
+.mg-transfer .summary {
+    padding:18px;
+    background:var(--darkened-bg,#f4f5f7);
+    border-radius:12px;
+    margin:18px 0;
+}
+.mg-transfer .units {
+    font-size:30px;
+    font-weight:800;
+}
+.mg-transfer label {
+    display:block;
+    font-weight:700;
+    margin:18px 0 7px;
+}
+.mg-transfer input,.mg-transfer select {
+    max-width:100%;
+    width:100%;
+    padding:11px;
+    box-sizing:border-box;
+}
+.mg-transfer .save {
+    background:#d4aa25;
+    color:#161616;
+    border:0;
+    border-radius:9px;
+    padding:13px 20px;
+    font-weight:800;
+    cursor:pointer;
+}
+.mg-transfer .actions {display:flex;align-items:center;gap:16px;margin-top:24px}
+.mg-transfer .errorlist {color:#b42318}
+</style>
+
+<div class="mg-transfer">
+    <h2>Trasladar implemento</h2>
+    <p>Envia existencias a otra sede sin perder el historial.</p>
+
+    <div class="summary">
+        <strong>{{ origen.producto }}</strong>
+        <p>Sede de origen: <strong>{{ origen.sede }}</strong></p>
+        <span class="units">{{ origen.cantidad }}</span>
+        <div>Unidades disponibles</div>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <label for="{{ form.destino.id_for_label }}">Sede de destino</label>
+        {{ form.destino }}
+        {{ form.destino.errors }}
+
+        <label for="{{ form.cantidad.id_for_label }}">Cantidad a trasladar</label>
+        {{ form.cantidad }}
+        {{ form.cantidad.errors }}
+
+        <label for="{{ form.motivo.id_for_label }}">Observaciones</label>
+        {{ form.motivo }}
+        {{ form.motivo.errors }}
+
+        <div class="actions">
+            <button class="save" type="submit"
+              onclick="return confirm('Confirmar traslado de implementos?')">
+                Confirmar traslado
+            </button>
+            <a href="{% url 'admin:inventario_stockimplemento_changelist' %}">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

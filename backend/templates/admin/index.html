@@ -8,7 +8,218 @@
 <div class="mg-dashboard">
   <section class="mg-page-heading"><div><p class="mg-eyebrow">TU ESPACIO DE TRABAJO · {% now 'd M Y' %}</p><h1>Todo listo para <span>avanzar.</span></h1><p>El contenido de Morgillo, en un solo lugar.</p></div><div class="mg-heading-actions">{% for action in cms_quick_actions %}{% if action.key == 'product' %}<a class="mg-button mg-button-primary" href="{{ action.add_url }}">{% include 'admin/morgillo/icon.html' with name='plus' %}Nuevo equipo</a>{% endif %}{% endfor %}{% if site_url %}<a class="mg-button" href="{{ site_url }}" target="_blank" rel="noopener">Ver sitio {% include 'admin/morgillo/icon.html' with name='external' %}</a>{% endif %}</div></section>
   {% if cms_stats %}<section class="mg-stats" aria-label="Resumen de contenido">{% for stat in cms_stats %}<a class="mg-stat" href="{{ stat.url }}"><div><span>{{ stat.label }}</span><span class="mg-stat-icon mg-tone-{{ stat.tone }}">{% include 'admin/morgillo/icon.html' with name=stat.icon %}</span></div><strong>{{ stat.value }}</strong><small>{{ stat.detail }}</small></a>{% endfor %}</section>{% endif %}
-  <div class="mg-dashboard-columns"><div class="mg-dashboard-main">
+<style>
+.mg-inv-analytics{margin:28px 0}
+.mg-inv-title{margin-bottom:18px}
+.mg-inv-title h2{font-size:22px;font-weight:800;margin:0 0 5px}
+.mg-inv-title p{margin:0;opacity:.7;font-size:13px}
+.mg-inv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mg-inv-card{
+  min-width:0;padding:22px;border:1px solid var(--hairline-color,#dce2e9);
+  border-radius:18px;background:var(--body-bg,#fff);
+  box-shadow:0 4px 18px rgba(10,20,40,.035)
+}
+.mg-inv-card h3{font-size:15px;font-weight:800;margin:0 0 20px}
+.mg-inv-donut{
+  width:180px;height:180px;max-width:100%;aspect-ratio:1;
+  border-radius:50%;display:grid;place-items:center;
+  margin:0 auto 20px
+}
+.mg-inv-hole{
+  width:67%;height:67%;border-radius:50%;
+  background:var(--body-bg,#fff);display:flex;
+  flex-direction:column;justify-content:center;align-items:center
+}
+.mg-inv-hole strong{font-size:32px;font-weight:850;line-height:1.1}
+.mg-inv-hole small{font-size:11px;opacity:.65}
+.mg-inv-legend{padding:0;margin:0;list-style:none}
+.mg-inv-legend li{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 0;font-size:12px
+}
+.mg-inv-legend li b{margin-left:auto;font-size:13px}
+.mg-inv-dot{
+  width:10px;height:10px;flex:0 0 10px;border-radius:50%;
+  background:var(--dot-color)
+}
+.mg-inv-bar-row{margin-bottom:17px}
+.mg-inv-bar-info{
+  display:flex;justify-content:space-between;gap:12px;
+  margin-bottom:7px;font-size:12px
+}
+.mg-inv-bar-info span{overflow-wrap:anywhere}
+.mg-inv-bar-info b{font-size:13px}
+.mg-inv-track{
+  height:10px;border-radius:100px;
+  background:var(--darkened-bg,#eef1f5);overflow:hidden
+}
+.mg-inv-fill{
+  height:100%;border-radius:100px;
+  background:linear-gradient(90deg,#1d385e,#4c8ed2)
+}
+.mg-inv-fill-brand{
+  background:linear-gradient(90deg,#b88805,#f2cc4a)
+}
+.mg-inv-empty{font-size:13px;opacity:.65;padding:18px 0}
+.mg-inv-note{margin-top:15px;font-size:11px;opacity:.65}
+@media(max-width:1150px){
+  .mg-inv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mg-inv-card:first-child{grid-column:1/-1}
+}
+@media(max-width:650px){
+  .mg-inv-grid{grid-template-columns:minmax(0,1fr)}
+  .mg-inv-card:first-child{grid-column:auto}
+  .mg-inv-card{padding:18px}
+}
+</style>
+
+{% if cms_inventory_graphs %}
+<section class="mg-inv-analytics" aria-label="Analisis de inventario">
+  <div class="mg-inv-title">
+    <h2>Analisis de inventario</h2>
+    <p>Distribucion de maquinaria por estado, sede y marca</p>
+  </div>
+  <div class="mg-inv-grid">
+
+    <article class="mg-inv-card">
+      <h3>Estado de maquinaria</h3>
+      <div class="mg-inv-donut"
+           style="background:{{ cms_inventory_graphs.gradiente }}">
+        <div class="mg-inv-hole">
+          <strong>{{ cms_inventory_graphs.total }}</strong>
+          <small>unidades</small>
+        </div>
+      </div>
+      <ul class="mg-inv-legend">
+        {% for item in cms_inventory_graphs.leyenda %}
+        <li>
+          <span class="mg-inv-dot"
+                style="--dot-color:{{ item.color }}"></span>
+          <span>{{ item.nombre }}</span>
+          <b>{{ item.cantidad }}</b>
+        </li>
+        {% endfor %}
+      </ul>
+    </article>
+
+    <article class="mg-inv-card">
+      <h3>Stock por sede</h3>
+      {% for item in cms_inventory_graphs.sedes %}
+      <div class="mg-inv-bar-row">
+        <div class="mg-inv-bar-info">
+          <span>{{ item.nombre }}</span>
+          <b>{{ item.cantidad }}</b>
+        </div>
+        <div class="mg-inv-track">
+          <div class="mg-inv-fill"
+               style="width:{{ item.ancho }}%"></div>
+        </div>
+      </div>
+      {% empty %}
+      <p class="mg-inv-empty">Aun no hay maquinaria registrada.</p>
+      {% endfor %}
+    </article>
+
+    <article class="mg-inv-card">
+      <h3>Stock por marca</h3>
+      {% for item in cms_inventory_graphs.marcas %}
+      <div class="mg-inv-bar-row">
+        <div class="mg-inv-bar-info">
+          <span>{{ item.nombre }}</span>
+          <b>{{ item.cantidad }}</b>
+        </div>
+        <div class="mg-inv-track">
+          <div class="mg-inv-fill mg-inv-fill-brand"
+               style="width:{{ item.ancho }}%"></div>
+        </div>
+      </div>
+      {% empty %}
+      <p class="mg-inv-empty">Aun no hay maquinaria registrada.</p>
+      {% endfor %}
+    </article>
+  </div>
+  <p class="mg-inv-note">
+    El stock por sede y marca incluye disponibles,
+    reservadas y en mantenimiento. No incluye vendidas
+    ni inactivas. Las recuperadas se identifican
+    por su origen y pueden estar en cualquier estado.
+  </p>
+</section>
+{% endif %}
+
+  {% if cms_operativo.tarjetas %}
+<style>
+.mg-ops{margin:28px 0}
+.mg-ops h2{font-size:22px;font-weight:800}
+.mg-ops-grid{display:grid;grid-template-columns:
+repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+.mg-ops-card,.mg-ops-panel{
+background:var(--body-bg,#fff);border:1px solid
+var(--hairline-color,#ddd);border-radius:15px;padding:20px}
+.mg-ops-card{display:block;color:inherit!important;
+text-decoration:none!important}
+.mg-ops-card span{font-size:12px;opacity:.75}
+.mg-ops-card strong{display:block;font-size:30px;margin-top:8px}
+.mg-ops-bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mg-ops-row{padding:10px 0;border-bottom:1px solid #ddd}
+.mg-ops-row a{display:block;text-decoration:none}
+.mg-ops-row small{display:block;opacity:.7;margin-top:5px}
+.mg-ops-track{height:9px;background:#e5e7eb;
+border-radius:20px;overflow:hidden;margin-top:7px}
+.mg-ops-fill{height:100%;background:#d4aa28;border-radius:20px}
+@media(max-width:900px){
+.mg-ops-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+.mg-ops-grid,.mg-ops-bottom{grid-template-columns:1fr}
+}
+</style>
+
+<section class="mg-ops">
+<h2>Control operativo del inventario</h2>
+<p>Maquinaria, implementos y alertas de Morgillo.</p>
+
+<div class="mg-ops-grid">
+{% for dato in cms_operativo.tarjetas %}
+<a class="mg-ops-card" href="{{ dato.url }}">
+<span>{{ dato.nombre }}</span>
+<strong>{{ dato.valor }}</strong>
+</a>
+{% endfor %}
+</div>
+
+<div class="mg-ops-bottom">
+<div class="mg-ops-panel">
+<h3>Implementos por sede</h3>
+{% for s in cms_operativo.sedes %}
+<div class="mg-ops-row">
+<strong>{{ s.nombre }}</strong> — {{ s.cantidad }} unidades
+<div class="mg-ops-track">
+<div class="mg-ops-fill" style="width:{{ s.ancho }}%"></div>
+</div>
+</div>
+{% empty %}
+<p>Aun no hay implementos registrados.</p>
+{% endfor %}
+</div>
+
+<div class="mg-ops-panel">
+<h3>Alertas del inventario</h3>
+{% for alerta in cms_operativo.alertas %}
+<div class="mg-ops-row">
+<a href="{{ alerta.url }}">
+<strong>{{ alerta.nombre }}</strong>
+<small>{{ alerta.detalle }}</small>
+</a>
+</div>
+{% empty %}
+<p>No hay alertas pendientes.</p>
+{% endfor %}
+</div>
+</div>
+</section>
+{% endif %}
+<div class="mg-dashboard-columns"><div class="mg-dashboard-main">
     {% if cms_product_module %}<section class="mg-panel"><div class="mg-panel-head"><div><h2>Últimos equipos actualizados</h2><p>Retoma el trabajo donde lo dejaste.</p></div><a class="mg-text-link" href="{{ cms_product_module.url }}">Ver catálogo {% include 'admin/morgillo/icon.html' with name='arrow' %}</a></div><div class="mg-equipment-list">{% for product in cms_recent_products %}<a class="mg-equipment-row" href="{% url 'admin:content_product_change' product.pk %}"><span class="mg-equipment-image">{% with photo=product.gallery.all.0 %}{% if photo %}<img src="/api/media/{{ photo.asset_id }}/" alt="{{ photo.asset.alt }}" loading="lazy">{% else %}{% include 'admin/morgillo/icon.html' with name='tractor' %}{% endif %}{% endwith %}</span><span class="mg-equipment-name"><strong>{{ product.name }}</strong><small>{{ product.brand.name|default:'Sin marca' }} · {{ product.model }} · {{ product.category.name }}</small></span><span class="mg-badge" data-tone="{% if product.published %}success{% else %}warning{% endif %}">{% if product.published %}Publicado{% else %}Borrador{% endif %}</span>{% include 'admin/morgillo/icon.html' with name='arrow' %}</a>{% empty %}<div class="mg-empty">{% include 'admin/morgillo/icon.html' with name='tractor' %}<strong>Tu catálogo comienza aquí</strong><p>Crea tu primer equipo y completa sus imágenes y características.</p>{% if cms_product_module.add_url %}<a class="mg-button mg-button-primary" href="{{ cms_product_module.add_url }}">Crear equipo</a>{% endif %}</div>{% endfor %}</div></section>{% endif %}
     <section class="mg-panel"><div class="mg-panel-head"><div><h2>Gestiona tu contenido</h2><p>Accesos directos a cada parte del sitio.</p></div><span class="mg-section-code">01 / CONTENIDO</span></div><div class="mg-module-grid">{% for module in cms_modules %}<a class="mg-module-card" href="{{ module.url }}"><span class="mg-module-icon">{% include 'admin/morgillo/icon.html' with name=module.icon %}</span><div><h3>{{ module.label }}{% if module.count != None %}<span>{{ module.count }}</span>{% endif %}</h3><p>{{ module.description }}</p></div>{% include 'admin/morgillo/icon.html' with name='arrow' %}</a>{% empty %}<p class="mg-empty">Tu cuenta todavía no tiene acceso a módulos. Solicita los permisos al administrador.</p>{% endfor %}</div></section>
     {% if cms_categories %}<section class="mg-panel"><div class="mg-panel-head"><div><h2>Tu catálogo por sector</h2><p>Distribución de todos tus equipos.</p></div></div><div class="mg-sectors">{% for category in cms_categories %}<a class="mg-sector mg-sector-{{ category.slug }}" href="{{ category.cms_url }}"><span>{{ category.name }}</span><strong>{{ category.equipment_count }} <small>equipos</small></strong><div class="mg-progress"><span style="width:{{ category.share }}%"></span></div></a>{% endfor %}</div></section>{% endif %}

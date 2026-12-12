@@ -1,0 +1,65 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<style>
+.mg-wrap{max-width:1380px;margin:0 auto;color:var(--body-fg,#263347)}
+.mg-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 22px}
+.mg-top h1{font-size:26px;margin:0 0 6px;font-weight:800}.mg-top p{margin:0;color:var(--body-quiet-color,#667587)}
+.mg-link{color:var(--link-fg,#2474a6);font-weight:700;text-decoration:none}
+.mg-search{display:flex;gap:10px;margin:18px 0 25px}.mg-search input{flex:1;max-width:520px;padding:12px 13px;border:1px solid #cbd4df;border-radius:10px;box-sizing:border-box;background:var(--body-bg,#fff);color:var(--body-fg,#111)}
+.mg-search button,.mg-btn{border:0;border-radius:9px;background:#e1b12c;color:#101820!important;padding:11px 16px;text-decoration:none!important;font-weight:800;cursor:pointer;display:inline-block;text-align:center}
+.mg-grouph{display:flex;align-items:center;gap:12px;margin:30px 0 14px;font-weight:800;font-size:19px}
+.mg-grouph span{font-size:12px;color:var(--body-quiet-color,#777);font-weight:500}
+.mg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.mg-card{border:1px solid var(--hairline-color,#d5dce3);border-radius:16px;overflow:hidden;background:var(--body-bg,#fff);box-shadow:0 3px 14px rgba(0,0,0,.04)}
+.mg-media{height:164px;position:relative;background:#111c27;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mg-media img,.mg-media video{width:100%;height:100%;object-fit:cover;display:block}
+.mg-file-error{padding:16px;color:#fff;font-size:13px;text-align:center}.mg-file-error small{display:block;margin-top:8px;color:#e3bcbc;font-size:11px}
+.mg-pill{font-size:11px;font-weight:800;border-radius:30px;background:#ecf4e7;color:#28652d;padding:6px 9px}
+.mg-pill.pending{background:#fff0cc;color:#8b5a11}.mg-pill.original{background:#e5e8eb;color:#3a4955}
+.mg-badges{position:absolute;top:10px;left:10px;display:flex;gap:5px;flex-wrap:wrap}
+.mg-text{padding:15px;min-width:0}.mg-text strong{display:block;font-size:15px;line-height:1.35;margin-bottom:6px}
+.mg-path{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11px;color:var(--body-quiet-color,#637282);margin-bottom:14px}
+.mg-foot{display:flex;align-items:center;justify-content:space-between;gap:6px}.mg-kind{font-size:12px;color:var(--body-quiet-color,#637282)}
+.mg-empty{padding:26px;border-radius:14px;background:var(--darkened-bg,#f4f6f9);color:var(--body-fg,#111)}
+@media(max-width:600px){.mg-grid{grid-template-columns:repeat(auto-fill,minmax(175px,1fr))}.mg-media{height:135px}.mg-top h1{font-size:22px}.mg-search{flex-wrap:wrap}}
+</style>
+<div class="mg-wrap">
+  <div class="mg-top">
+    <div><h1>Editar web</h1><p>Selecciona una foto o video de tu web y reemplázalo sin tocar el original.</p></div>
+    <a class="mg-link" href="{{ frontend_url }}/" target="_blank" rel="noopener noreferrer">Abrir sitio ↗</a>
+  </div>
+  <form class="mg-search" method="get">
+    <input type="search" name="q" value="{{ q }}" placeholder="Buscar Kubota, Empresa, video, foto..." aria-label="Buscar contenido"/>
+    <button type="submit">Buscar</button>
+  </form>
+  {% for grupo, cards in grupos %}
+  <h2 class="mg-grouph">{{ grupo }} <span>{{ cards|length }} elementos</span></h2>
+  <div class="mg-grid">
+    {% for item in cards %}
+      <article class="mg-card">
+        <div class="mg-media">
+          {% if item.estado_original == False and not item.publicado %}
+          <div class="mg-file-error">Archivo local invalido o incompleto.<small>La copia guardada en public/ no contiene una imagen o video valido. No se ha eliminado ni cambiado.</small></div>
+          {% elif item.tipo == 'video' %}
+          <video controls muted playsinline preload="metadata" src="{{ item.url_actual }}"></video>
+          {% else %}
+          <img src="{{ item.url_actual }}" alt="{{ item.titulo }}" loading="lazy"/>
+          {% endif %}
+          <div class="mg-badges">
+            {% if item.publicado %}<span class="mg-pill">Publicado</span>{% else %}<span class="mg-pill original">Original</span>{% endif %}
+            {% if item.borrador %}<span class="mg-pill pending">Borrador</span>{% endif %}
+          </div>
+        </div>
+        <div class="mg-text"><strong>{{ item.titulo }}</strong>
+          <span class="mg-path" title="{{ item.ruta }}">{{ item.ruta }}</span>
+          <div class="mg-foot"><span class="mg-kind">{% if item.tipo == 'video' %}🎬 Video{% else %}🖼 Foto{% endif %}</span>
+          <a class="mg-btn" href="{{ item.editar }}">Ver y editar</a></div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  {% empty %}
+    <div class="mg-empty">No se encontraron archivos. Verifica que las imágenes y videos estén en <code>public/images</code> o <code>public/videos</code> y que existan en la web.</div>
+  {% endfor %}
+</div>
+{% endblock %}

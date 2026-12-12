@@ -1,0 +1,83 @@
+{% extends "admin/change_list.html" %}
+
+{% block content %}
+<style>
+.mg-editor-heading{margin:14px 0 22px}
+.mg-editor-heading h2{font-size:26px;margin:0 0 8px;font-weight:800}
+.mg-editor-heading p{opacity:.7;margin:0}
+.mg-editor-gallery{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+gap:20px;margin:18px 0 30px
+}
+.mg-editor-card{
+border:1px solid var(--hairline-color,#ddd);
+border-radius:16px;overflow:hidden;
+background:var(--body-bg,#fff)
+}
+.mg-editor-media{
+aspect-ratio:16/10;background:#131c2c;
+display:flex;align-items:center;justify-content:center
+}
+.mg-editor-media video,
+.mg-editor-media img{
+width:100%;height:100%;object-fit:cover;display:block
+}
+.mg-editor-body{padding:18px}
+.mg-editor-body strong{display:block;font-size:15px;margin-bottom:7px}
+.mg-editor-body small{display:block;opacity:.7;margin-bottom:12px}
+.mg-editor-btn{
+display:inline-flex;align-items:center;justify-content:center;
+background:#d0a629;color:#111!important;
+padding:10px 15px;border-radius:9px;
+font-weight:800;text-decoration:none!important
+}
+.mg-editor-pending{font-size:12px;opacity:.75}
+.mg-editor-group{font-size:19px;font-weight:800;margin:28px 0 10px}
+</style>
+
+<div class="mg-editor-heading">
+  <h2>Editar web</h2>
+  <p>Visualiza el contenido actual de Morgillo antes de modificarlo.</p>
+</div>
+
+{% regroup cms_visual_cards by pagina as paginas %}
+
+{% for grupo in paginas %}
+<h3 class="mg-editor-group">{{ grupo.grouper }}</h3>
+<div class="mg-editor-gallery">
+  {% for item in grupo.list %}
+  <article class="mg-editor-card">
+    <div class="mg-editor-media">
+      {% if item.tipo == "video" %}
+      <video controls muted playsinline preload="none"
+             poster="{{ item.poster }}" src="{{ item.origen }}">
+      </video>
+      {% else %}
+      <img src="{{ item.origen }}" alt="{{ item.nombre }}"
+           loading="lazy">
+      {% endif %}
+    </div>
+    <div class="mg-editor-body">
+      <strong>{{ item.nombre }}</strong>
+      <small>
+        {% if item.tipo == "video" %}Video{% else %}Fotografia{% endif %}
+        {% if item.publicado %} · Editado en CMS{% endif %}
+      </small>
+      {% if item.enlace %}
+      <a class="mg-editor-btn" href="{{ item.enlace }}">
+        Editar contenido
+      </a>
+      {% else %}
+      <p class="mg-editor-pending">
+        Vista previa actual. Edicion desde CMS pendiente de conectar.
+      </p>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endfor %}
+
+{{ block.super }}
+{% endblock %}

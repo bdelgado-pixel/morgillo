@@ -11,7 +11,11 @@ class MorgilloAdminConfig(AdminConfig):
 
 
 MODULES = (
+    ("Editar web", "archivoweb", "Contenido de páginas", "image", "Fotografías, videos y textos de la web", "Editar página"),
     ("Resultados", "interactionevent", "Métricas de la web", "grid", "Visitas y clics en WhatsApp y banners", "Ver métricas"),
+    ("Inventario", "unidadmaquinaria", "Stock de maquinaria", "tractor", "Unidades, reservas y recuperaciones", "Nueva unidad"),
+    ('Inventario', 'stockimplemento', 'Stock de implementos', 'tractor', 'Cantidades, sedes y alertas de implementos', 'Agregar stock de implemento'),
+    ('Inventario', 'movimientoimplemento', 'Movimientos de implementos', 'tractor', 'Historial de entradas y salidas', 'Registrar movimiento'),
     ("Catálogo", "product", "Maquinaria", "tractor", "Equipos, fotografías y fichas técnicas", "Nuevo equipo"),
     ("Catálogo", "brand", "Marcas", "layers", "Marcas y representación comercial", "Nueva marca"),
     ("Catálogo", "category", "Categorías", "grid", "Agricultura, construcción e implementos", "Nueva categoría"),
@@ -40,7 +44,8 @@ class MorgilloAdminSite(AdminSite):
                   for app in context["available_apps"] for model in app["models"]}
         groups, modules = {}, []
         for group, name, label, icon, description, create_label in MODULES:
-            model = models.pop(("content", name), None)
+            app_label = "inventario" if name in ("unidadmaquinaria", "stockimplemento", "movimientoimplemento") else "webeditor" if name in ("contenidopagina", "archivoweb") else "content"
+            model = models.pop((app_label, name), None)
             if not model:
                 continue
             url = model.get("admin_url") or model.get("add_url")
@@ -100,6 +105,113 @@ class MorgilloAdminSite(AdminSite):
                     category.cms_url = f'{visible["product"]["url"]}?category__id__exact={category.pk}'
                 context["cms_categories"] = categories
             context["cms_product_module"] = visible["product"]
+        if "unidadmaquinaria" in visible:
+            from inventario.models import UnidadMaquinaria
+
+            unidades = queryset(UnidadMaquinaria)
+            resumen = unidades.aggregate(
+                disponibles=Count("pk", filter=Q(estado="disponible")),
+                reservadas=Count("pk", filter=Q(estado="reservada")),
+                vendidas=Count("pk", filter=Q(estado="vendida")),
+                recuperadas=Count("pk", filter=Q(origen="recuperada")),
+            )
+
+            for label, key, tone in (
+                ("Disponibles", "disponibles", "green"),
+                ("Reservadas", "reservadas", "amber"),
+                ("Vendidas", "vendidas", "blue"),
+                ("Recuperadas", "recuperadas", "red"),
+            ):
+                stats.append({
+                    "label": label,
+                    "value": resumen[key],
+                    "detail": "Control de stock Morgillo",
+                    "url": visible["unidadmaquinaria"]["url"],
+                    "icon": "tractor",
+                    "tone": tone,
+                })
+
+        if "unidadmaquinaria" in visible:
+            from inventario.models import UnidadMaquinaria
+
+            unidades_graf = queryset(UnidadMaquinaria)
+
+            estados = [
+                ("disponible", "Disponibles", "#16a36d"),
+                ("reservada", "Reservadas", "#eab308"),
+                ("mantenimiento", "Mantenimiento", "#f97316"),
+                ("vendida", "Vendidas", "#2563eb"),
+                ("inactiva", "Inactivas", "#94a3b8"),
+            ]
+
+            conteos = {
+                row["estado"]: row["total"]
+                for row in unidades_graf.values("estado").annotate(
+                    total=Count("pk")
+                )
+            }
+
+            total = sum(conteos.values())
+            posiciones = []
+            leyenda = []
+            inicio = 0.0
+
+            for clave, nombre, color in estados:
+                cantidad = conteos.get(clave, 0)
+                fin = inicio + (cantidad / total * 100 if total else 0)
+                posiciones.append(
+                    f"{color} {inicio:.2f}% {fin:.2f}%"
+                )
+                leyenda.append({
+                    "nombre": nombre,
+                    "cantidad": cantidad,
+                    "color": color,
+                })
+                inicio = fin
+
+            gradiente = (
+                "conic-gradient(" + ", ".join(posiciones) + ")"
+                if total else "#e5e7eb"
+            )
+
+            # Stock fisico actual, excluyendo vendidas e inactivas
+            stock = unidades_graf.filter(
+                estado__in=[
+                    "disponible",
+                    "reservada",
+                    "mantenimiento",
+                ]
+            )
+
+            def crear_barras(campo):
+                datos = list(
+                    stock.values(campo)
+                    .annotate(total=Count("pk"))
+                    .order_by("-total", campo)[:10]
+                )
+                mayor = max(
+                    (fila["total"] for fila in datos),
+                    default=1,
+                )
+                return [
+                    {
+                        "nombre": fila[campo] or "Sin marca",
+                        "cantidad": fila["total"],
+                        "ancho": round(
+                            fila["total"] / mayor * 100, 1
+                        ),
+                    }
+                    for fila in datos
+                ]
+
+            context["cms_inventory_graphs"] = {
+                "total": total,
+                "gradiente": gradiente,
+                "leyenda": leyenda,
+                "sedes": crear_barras("sede__name"),
+                "marcas": crear_barras("producto__brand__name"),
+            }
+
         if "mediaasset" in visible:
             totals = queryset(MediaAsset).aggregate(images=Count("pk", filter=Q(kind="image")), pdfs=Count("pk", filter=Q(kind="pdf")))
             stats.append({"label": "Archivos de biblioteca", "value": totals["images"] + totals["pdfs"],
@@ -134,6 +246,87 @@ class MorgilloAdminSite(AdminSite):
                 activity.append(log)
             if len(activity) == 5:
                 break
+        from datetime import timedelta
+        from django.db.models import F, Sum
+        from inventario.models import UnidadMaquinaria, StockImplemento
+
+        hoy = timezone.localdate()
+        operativo = {"tarjetas": [], "alertas": [], "sedes": []}
+
+        if "unidadmaquinaria" in visible:
+            unidades = queryset(UnidadMaquinaria)
+            url = "/admin/inventario/unidadmaquinaria/"
+            ferias = unidades.filter(estado="en_feria")
+            vencidas = ferias.filter(fecha_retorno_prevista__lt=hoy)
+            antiguas = unidades.exclude(estado="vendida").filter(
+                fecha_ingreso__lte=hoy - timedelta(days=730)
+            )
+
+            for nombre, valor in [
+                ("Maquinarias", unidades.count()),
+                ("Disponibles", unidades.filter(estado="disponible").count()),
+                ("En feria", ferias.count()),
+                ("Retornos vencidos", vencidas.count()),
+                ("Recuperadas", unidades.filter(origen="recuperada").count()),
+                ("Mas de 730 dias", antiguas.count()),
+            ]:
+                operativo["tarjetas"].append({
+                    "nombre": nombre, "valor": valor, "url": url
+                })
+
+            for u in vencidas.select_related("producto", "sede")[:5]:
+                operativo["alertas"].append({
+                    "nombre": "Retorno vencido",
+                    "detalle": str(u.producto) + " - " + u.feria_actual,
+                    "url": url + str(u.pk) + "/mover/",
+                })
+
+            for u in antiguas.select_related("producto", "sede")[:5]:
+                operativo["alertas"].append({
+                    "nombre": "Maquinaria con mas de 730 dias",
+                    "detalle": str(u.producto) + " - " + str(u.sede),
+                    "url": url + str(u.pk) + "/change/",
+                })
+
+        if "stockimplemento" in visible:
+            stocks = queryset(StockImplemento)
+            url = "/admin/inventario/stockimplemento/"
+            total = stocks.aggregate(total=Sum("cantidad"))["total"] or 0
+            bajos = stocks.filter(cantidad__lte=F("stock_minimo"))
+
+            for nombre, valor in [
+                ("Unidades de implementos", total),
+                ("Referencias con stock bajo", bajos.count()),
+            ]:
+                operativo["tarjetas"].append({
+                    "nombre": nombre, "valor": valor, "url": url
+                })
+
+            for s in bajos.select_related("producto", "sede")[:6]:
+                operativo["alertas"].append({
+                    "nombre": "Stock bajo: " + str(s.producto),
+                    "detalle": str(s.sede) + " - " + str(s.cantidad)
+                              + " unidades",
+                    "url": url + str(s.pk) + "/change/",
+                })
+
+            sedes = list(
+                stocks.values("sede__name")
+                .annotate(total=Sum("cantidad"))
+                .order_by("-total")[:8]
+            )
+            mayor = max((s["total"] or 0 for s in sedes), default=0) or 1
+
+            operativo["sedes"] = [
+                {
+                    "nombre": s["sede__name"],
+                    "cantidad": s["total"] or 0,
+                    "ancho": round((s["total"] or 0) * 100 / mayor),
+                }
+                for s in sedes
+            ]
+
+        context["cms_operativo"] = operativo
         context.update({
             "cms_stats": stats, "cms_attention": attention, "cms_can_review": "product" in visible,
             "cms_agenda": sorted(agenda, key=lambda item: item["start"])[:4], "cms_activity": activity,

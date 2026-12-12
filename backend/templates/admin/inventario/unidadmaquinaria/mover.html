@@ -1,0 +1,85 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<style>
+.mg-move{max-width:780px;padding:26px;border:1px solid #d9dee6;
+border-radius:16px;background:var(--body-bg,#fff)}
+.mg-move .summary{background:var(--darkened-bg,#f3f5f7);
+border-radius:12px;padding:20px;margin:18px 0}
+.mg-move .field{margin:18px 0}
+.mg-move label{display:block;font-weight:700;margin-bottom:8px}
+.mg-move input,.mg-move select,.mg-move textarea{
+width:100%;max-width:100%;box-sizing:border-box;padding:11px}
+.mg-move .save{background:#d5aa28;color:#111;border:0;
+border-radius:9px;padding:13px 18px;font-weight:800;cursor:pointer}
+.mg-move .actions{display:flex;gap:16px;align-items:center}
+.mg-move [hidden]{display:none!important}
+</style>
+
+<div class="mg-move">
+<h2>Movimiento de maquinaria</h2>
+<div class="summary">
+  <h3>{{ unidad.producto }}</h3>
+  <p>Serie: <strong>{{ unidad.numero_serie|default:"Sin serie" }}</strong></p>
+  <p>Sede: <strong>{{ unidad.sede }}</strong></p>
+  <p>Estado: <strong>{{ unidad.get_estado_display }}</strong></p>
+  {% if unidad.feria_actual %}
+    <p>Feria actual: <strong>{{ unidad.feria_actual }}</strong></p>
+    <p>Lugar: {{ unidad.ubicacion_temporal }}</p>
+    <p>Retorno previsto: {{ unidad.fecha_retorno_prevista|default:"No indicado" }}</p>
+  {% endif %}
+</div>
+
+<form method="post" onsubmit="return confirm('Confirmar movimiento de maquinaria?')">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+
+  <div class="field">
+    <label for="{{ form.tipo.id_for_label }}">Accion</label>
+    {{ form.tipo }}{{ form.tipo.errors }}
+  </div>
+  <div class="field" data-group="traslado">
+    <label for="{{ form.sede_destino.id_for_label }}">Nueva sede</label>
+    {{ form.sede_destino }}{{ form.sede_destino.errors }}
+  </div>
+  <div class="field" data-group="feria">
+    <label for="{{ form.feria.id_for_label }}">Feria</label>
+    {{ form.feria }}{{ form.feria.errors }}
+  </div>
+  <div class="field" data-group="feria">
+    <label for="{{ form.ubicacion.id_for_label }}">Ciudad o lugar</label>
+    {{ form.ubicacion }}{{ form.ubicacion.errors }}
+  </div>
+  <div class="field" data-group="feria">
+    <label for="{{ form.retorno_previsto.id_for_label }}">Retorno previsto</label>
+    {{ form.retorno_previsto }}{{ form.retorno_previsto.errors }}
+  </div>
+  <div class="field">
+    <label for="{{ form.responsable.id_for_label }}">Responsable</label>
+    {{ form.responsable }}{{ form.responsable.errors }}
+  </div>
+  <div class="field">
+    <label for="{{ form.observaciones.id_for_label }}">Observaciones</label>
+    {{ form.observaciones }}{{ form.observaciones.errors }}
+  </div>
+  <div class="actions">
+    <button class="save" type="submit">Guardar movimiento</button>
+    <a href="{% url 'admin:inventario_unidadmaquinaria_changelist' %}">
+       Cancelar
+    </a>
+  </div>
+</form>
+</div>
+<script>
+(function(){
+  const select=document.getElementById("id_tipo");
+  if(!select)return;
+  function mostrar(){
+    document.querySelectorAll("[data-group]").forEach(function(el){
+      el.hidden=el.dataset.group!==select.value;
+    });
+  }
+  select.addEventListener("change",mostrar);
+  mostrar();
+})();
+</script>
+{% endblock %}
