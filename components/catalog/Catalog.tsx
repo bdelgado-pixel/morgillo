@@ -25,6 +25,7 @@ import ProductCard from "./ProductCard";
 import styles from "./Catalog.module.css";
 import { whatsapp } from "@/data/site";
 import { normalize, compatibleCategory, compareProducts, matchesProductSearch } from "@/lib/catalog";
+import { useLiveCatalog } from "@/lib/live-catalog";
 type CatalogProps = {products: Product[]; brands: Brand[]; categories: CategoryItem[]; salesPhone: string};
 const subscribe = () => () => {};
 const clientSnapshot = () => true;
@@ -36,12 +37,14 @@ export default function Catalog(props: CatalogProps) {
   if (!ready) return <section className={styles.section} aria-busy="true"><div className="morgillo-container"><p role="status">Preparando catálogo…</p></div></section>;
   return <CatalogContent {...props} />;
 }
-function CatalogContent({
-  products,
-  brands,
-  categories,
-  salesPhone,
-}: CatalogProps) {
+function CatalogContent(props: CatalogProps) {
+  const { salesPhone } = props;
+  // Catálogo en vivo: parte del estático (SEO + primer pintado) y se actualiza desde el CMS.
+  const { products, brands, categories } = useLiveCatalog({
+    products: props.products,
+    brands: props.brands,
+    categories: props.categories,
+  });
   const [filtersOpen, setFiltersOpen] = useState(false);
   const router =
     useRouter();
