@@ -7,6 +7,7 @@ import type { Product } from "@/types/content";
 import { normalize } from "@/lib/catalog";
 import { whatsapp } from "@/data/site";
 import styles from "./MachineryAdvisor.module.css";
+import QuoteButton from "@/components/catalog/QuoteButton";
 
 const tasks = {
   Campo: [
@@ -68,8 +69,8 @@ export default function MachineryAdvisor({ products, salesPhone }: { products: P
             <h3>Equipos para tu trabajo</h3>
             <div aria-live="polite">
               {!task ? <p>Elige el trabajo que quieres hacer.</p> : suggestions.length ? (
-                <ul>{suggestions.map(product => <li key={product.slug}><Link href={"/maquinaria/" + productSlug(product.slug) + "/"}>{product.name} →</Link></li>)}</ul>
-              ) : <p>Te ayudamos a revisar las opciones disponibles.</p>}
+                <ul className={styles.suggestions}>{suggestions.map(product => <li key={product.slug}><Link href={"/maquinaria/" + productSlug(product.slug) + "/"}>{product.name} →</Link><QuoteButton maquina={product.name} modelo="" variant="card" label="Pedir cotización" /></li>)}</ul>
+              ) : <><p>Te ayudamos a revisar las opciones disponibles.</p><QuoteButton maquina={taskLabel ? sector + " · " + taskLabel : sector} modelo="" variant="card" label="Pedir cotización" /></>}
             </div>
             {task && salesPhone && <a className={styles.whatsapp} href={whatsapp(message, salesPhone)} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>}
           </div>

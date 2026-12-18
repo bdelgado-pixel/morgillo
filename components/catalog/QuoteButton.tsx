@@ -1,29 +1,63 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
 import { ArrowUpRight, Check, X } from "lucide-react";
 import { submitQuote, type QuotePayload } from "@/lib/quote";
+import { prepareQuoteConfirmation, QUOTE_CONFIRMATION_PATH } from "@/lib/quote-confirmation";
 import styles from "./QuoteButton.module.css";
 
 type Tipo = "persona" | "empresa";
 
-export default function QuoteButton({ maquina, modelo }: { maquina: string; modelo: string }) {
+export default function QuoteButton({ maquina, modelo, variant = "card", label }: { maquina: string; modelo: string; variant?: "card" | "page"; label?: string }) {
   const [abierto, setAbierto] = useState(false);
   const [tipo, setTipo] = useState<Tipo>("persona");
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState("");
   const [listo, setListo] = useState(false);
+  const modal = useRef<HTMLDivElement>(null);
+  const pending = useRef(false);
+  const session = useRef(0);
+  const equipment = modelo && !maquina.toLowerCase().includes(modelo.toLowerCase()) ? `${maquina} · ${modelo}` : maquina;
 
-  function cerrar() {
+  const cerrar = useCallback(() => {
+    session.current++;
     setAbierto(false);
     setError("");
     setListo(false);
-    setEnviando(false);
     setTipo("persona");
-  }
+  }, []);
+
+  useEffect(() => {
+    if (!abierto) return;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    modal.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    function keyboard(event: KeyboardEvent) {
+      if (event.key === "Escape") { event.preventDefault(); cerrar(); return; }
+      if (event.key !== "Tab") return;
+      const fields = Array.from(modal.current?.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex="0"]'
+      ) || []).filter(element => element.getClientRects().length > 0);
+      const first = fields[0], last = fields.at(-1);
+      if (event.shiftKey && (document.activeElement === first || !modal.current?.contains(document.activeElement))) {
+        event.preventDefault(); last?.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !modal.current?.contains(document.activeElement))) {
+        event.preventDefault(); first?.focus();
+      }
+    }
+    document.addEventListener("keydown", keyboard);
+    return () => {
+      document.removeEventListener("keydown", keyboard);
+      document.body.style.overflow = overflow;
+      previous?.focus();
+    };
+  }, [abierto, cerrar]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (pending.current) return;
     const f = new FormData(event.currentTarget);
     const t = (f.get("website") || "").toString(); // honeypot
     const nombre = (f.get("nombre") || "").toString().trim();
@@ -52,7 +86,7 @@ export default function QuoteButton({ maquina, modelo }: { maquina: string; mode
     const payload: QuotePayload = {
       nombre, celular, ciudad, direccion, correo,
       maquina, modelo,
-      origen: `Cotizador web · ${maquina}${modelo ? ` ${modelo}` : ""} · ${tipo === "empresa" ? "Empresa" : "Persona"}`,
+      origen: `Cotizador web · ${equipment} · ${tipo === "empresa" ? "Empresa" : "Persona"}`,
       documento: tipo === "persona" ? documento : "",
       empresa: tipo === "empresa" ? empresa : "",
       empresa_ruc: tipo === "empresa" ? empresaRuc : "",
@@ -61,29 +95,39 @@ export default function QuoteButton({ maquina, modelo }: { maquina: string; mode
       consentimiento: true,
     };
 
+    const requestSession = session.current;
+    pending.current = true;
     setEnviando(true);
     setError("");
-    const r = await submitQuote(payload);
-    setEnviando(false);
-    if (r.ok) setListo(true);
-    else setError(r.error || "No se pudo enviar. Intenta de nuevo.");
+    try {
+      const r = await submitQuote(payload);
+      if (session.current !== requestSession) return;
+      if (r.ok) {
+        if (prepareQuoteConfirmation()) window.location.assign(QUOTE_CONFIRMATION_PATH);
+        else setListo(true);
+      }
+      else setError(r.error || "No se pudo enviar. Intenta de nuevo.");
+    } finally {
+      pending.current = false;
+      setEnviando(false);
+    }
   }
 
   return (
     <>
-      <button type="button" className={styles.trigger} onClick={() => setAbierto(true)}>
-        Cotizar <ArrowUpRight size={17} aria-hidden="true" />
+      <button type="button" className={variant === "page" ? "button button-red" : styles.trigger} onClick={() => setAbierto(true)}>
+        {label ?? (variant === "page" ? "Solicitar cotización" : "Cotizar")} <ArrowUpRight size={17} aria-hidden="true" />
       </button>
 
-      {abierto && (
+      {abierto && createPortal(
         <div className={styles.overlay} role="dialog" aria-modal="true" aria-label={`Cotizar ${maquina}`} onMouseDown={cerrar}>
-          <div className={styles.modal} onMouseDown={(e) => e.stopPropagation()}>
+          <div ref={modal} className={styles.modal} onMouseDown={(e) => e.stopPropagation()}>
             <button type="button" className={styles.close} onClick={cerrar} aria-label="Cerrar">
               <X size={20} />
             </button>
 
             {listo ? (
-              <div className={styles.done}>
+              <div className={styles.done} role="status">
                 <span className={styles.doneIcon}><Check size={28} /></span>
                 <h3>¡Solicitud enviada!</h3>
                 <p>Un asesor de Morgillo te contactará pronto con tu cotización de <strong>{maquina}</strong>.</p>
@@ -92,7 +136,7 @@ export default function QuoteButton({ maquina, modelo }: { maquina: string; mode
             ) : (
               <form className={styles.form} onSubmit={handleSubmit}>
                 <h3 className={styles.heading}>Cotizar</h3>
-                <p className={styles.sub}>{maquina}{modelo ? ` · ${modelo}` : ""}</p>
+                <p className={styles.sub}>{equipment}</p>
 
                 <div className={styles.toggle} role="tablist" aria-label="A nombre de">
                   <button type="button" role="tab" aria-selected={tipo === "persona"}
@@ -125,7 +169,7 @@ export default function QuoteButton({ maquina, modelo }: { maquina: string; mode
                   <label className={`${styles.field} ${styles.full}`}><span>Correo (opcional)</span><input name="correo" type="email" maxLength={254} /></label>
                 </div>
 
-                {error && <p className={styles.error}>{error}</p>}
+                {error && <p className={styles.error} role="alert">{error}</p>}
                 <p className={styles.consent}>Al enviar, autorizas que Morgillo te contacte para atender tu solicitud.</p>
 
                 <button type="submit" className={styles.submit} disabled={enviando}>
@@ -134,7 +178,7 @@ export default function QuoteButton({ maquina, modelo }: { maquina: string; mode
               </form>
             )}
           </div>
-        </div>
+        </div>, document.body
       )}
     </>
   );

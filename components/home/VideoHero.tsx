@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 import Link from "next/link";
 import { Pause, Play } from "lucide-react";
 import styles from "./VideoHero.module.css";
+import QuoteButton from "@/components/catalog/QuoteButton";
 
 type Slide = {
   id: "kubota" | "kobelco" | "bull";
@@ -117,6 +119,8 @@ export default function VideoHero() {
   const slide = slides[index];
   const src = slide.videoUrl || `/videos/${slide.id}-campo.mp4`;
   const poster = slide.posterUrl || `/videos/${slide.id}-poster.webp`;
+  // The visible video poster is the homepage LCP resource; discover it in the head.
+  preload(poster, { as: "image", fetchPriority: "high" });
   const href = slide.buttonHref || `/marcas/${slide.id}/`;
   return <section className={styles.hero} aria-label="Maquinaria Morgillo en acción">
     <video key={`${slide.id}-${src}`} ref={video} className={styles.video} src={src} poster={poster} muted playsInline preload="metadata" onEnded={() => setIndex((index+1)%slides.length)} aria-hidden="true" />
@@ -125,7 +129,10 @@ export default function VideoHero() {
       <p className={styles.motto}>{motto}</p>
       <div className={styles.caption}>
         <h1>{slide.name}</h1><p>{slide.line}</p>
-        <Link href={href} style={{background:slide.color}}>{slide.buttonText || `Ver equipos ${slide.name} →`}</Link>
+        <div className={styles.ctaRow}>
+          <Link href={href} style={{background:slide.color}}>{slide.buttonText || `Ver equipos ${slide.name} →`}</Link>
+          <QuoteButton maquina={slide.name} modelo="" variant="page" label="Cotizar" />
+        </div>
       </div>
       <div className={styles.controls}>
         <div role="group" aria-label="Elegir marca">{slides.map((item,i) => <button type="button" key={item.id} aria-pressed={index === i} onClick={() => setIndex(i)}>{item.name}<span>{i === 0 ? "Campo" : "Construcción"}</span></button>)}</div>
