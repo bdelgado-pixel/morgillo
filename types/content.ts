@@ -113,3 +113,4 @@ export type ContentSnapshot = {
   site: SiteSettings;
   serverNow: string;
 };
+export type EventItem = Event;

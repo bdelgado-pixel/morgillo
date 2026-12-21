@@ -36,7 +36,7 @@ export default function Header({ site, brands, categories }: {
   function finish() { setOpen(false); setDropdown(""); }
   const items = [
     ["/servicios", "Servicios"], ["/empresa", "Nuestra historia"],
-    ["/eventos", "Eventos"], ["/contacto", "Sedes y contacto"],
+    ["/novedades", "Novedades"], ["/contacto", "Sedes y contacto"],
   ];
   return <header ref={root} className={styles.header} onKeyDown={event => {
     if (event.key === "Escape") {
