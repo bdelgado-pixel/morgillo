@@ -15,6 +15,7 @@ export default function QuoteButton({ maquina, modelo, variant = "card", label }
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState("");
   const [listo, setListo] = useState(false);
+  const [aviso, setAviso] = useState("");
   const modal = useRef<HTMLDivElement>(null);
   const pending = useRef(false);
   const session = useRef(0);
@@ -25,6 +26,7 @@ export default function QuoteButton({ maquina, modelo, variant = "card", label }
     setAbierto(false);
     setError("");
     setListo(false);
+    setAviso("");
     setTipo("persona");
   }, []);
 
@@ -99,11 +101,13 @@ export default function QuoteButton({ maquina, modelo, variant = "card", label }
     pending.current = true;
     setEnviando(true);
     setError("");
+    setAviso("");
     try {
       const r = await submitQuote(payload);
       if (session.current !== requestSession) return;
       if (r.ok) {
-        if (prepareQuoteConfirmation()) window.location.assign(QUOTE_CONFIRMATION_PATH);
+        if (r.duplicado) { setAviso(r.aviso || "Ya recibimos tu consulta. En breve un asesor se comunicará contigo."); setListo(true); }
+        else if (prepareQuoteConfirmation()) window.location.assign(QUOTE_CONFIRMATION_PATH);
         else setListo(true);
       }
       else setError(r.error || "No se pudo enviar. Intenta de nuevo.");
@@ -129,8 +133,10 @@ export default function QuoteButton({ maquina, modelo, variant = "card", label }
             {listo ? (
               <div className={styles.done} role="status">
                 <span className={styles.doneIcon}><Check size={28} /></span>
-                <h3>¡Solicitud enviada!</h3>
-                <p>Un asesor de Morgillo te contactará pronto con tu cotización de <strong>{maquina}</strong>.</p>
+                <h3>{aviso ? "Ya recibimos tu consulta" : "¡Solicitud enviada!"}</h3>
+                {aviso
+                  ? <p>{aviso}</p>
+                  : <p>Un asesor de Morgillo te contactará pronto con tu cotización de <strong>{maquina}</strong>.</p>}
                 <button type="button" className={styles.submit} onClick={cerrar}>Cerrar</button>
               </div>
             ) : (
