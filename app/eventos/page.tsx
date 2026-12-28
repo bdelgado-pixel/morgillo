@@ -2,7 +2,7 @@ import { buildTime } from "@/lib/build-time";
 import Link from "next/link";
 import Image from "next/image";
 import { getEvents } from "@/lib/content";
-export const metadata={title:"Eventos | Morgillo",alternates:{canonical:"/eventos"}};
+export const metadata={title:"Eventos | Morgillo",description:"Conoce los próximos eventos y las participaciones de Morgillo en encuentros de maquinaria y agricultura en el Perú.",alternates:{canonical:"/eventos/"}};
 export default async function EventsPage(){
   const events=(await getEvents()).filter(event=>event.published);
   const now=buildTime;

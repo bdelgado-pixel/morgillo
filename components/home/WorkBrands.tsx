@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Brand, Product } from "@/types/content";
 import styles from "./WorkBrands.module.css";
+import { ImplementBrands } from "./ImplementBrands";
 
 const sectors = [
   { label: "Campo", ids: ["kubota"] },
@@ -43,7 +44,7 @@ export default function WorkBrands({ brands, products }: { brands: Brand[]; prod
                 );
               })}
             </div>
-            {sector.label === "Campo" && <div className={styles.implementBrands}>{brands.filter(brand => !["kubota","kobelco","bull"].includes(brand.id)).map(brand=><Link key={brand.id} href={"/marcas/"+brand.id+"/"}><strong>{brand.name}</strong><span>{brand.description}</span><b>Ver implementos →</b></Link>)}</div>}
+            {sector.label === "Campo" && <ImplementBrands brands={brands.filter(brand => !["kubota", "kobelco", "bull"].includes(brand.id))} />}
             {sector.label === "Campo" && implementsCount > 0 && (
               <Link className={styles.implements} href="/maquinaria/?categoria=implementos">
                 <strong>Implementos</strong> para preparar y sembrar. Ver {implementsCount} equipos →

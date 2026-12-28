@@ -3,6 +3,8 @@ import type {
   Metadata,
 
 } from "next";
+import ArticleBody from "@/components/ArticleBody";
+import { getSite } from "@/lib/content";
 
 
 
@@ -244,10 +246,23 @@ export async function generateMetadata({
 
       canonical:
 
-        `/novedades/${article.slug}`,
+        `/novedades/${article.slug}/`,
 
     },
-
+    openGraph: {
+      type: "article",
+      title: article.title,
+      description: article.excerpt,
+      url: `/novedades/${article.slug}/`,
+      publishedTime: article.publishedAt,
+      ...(article.image ? { images: [{ url: article.image, alt: article.title }] } : {}),
+    },
+    twitter: {
+      card: article.image ? "summary_large_image" : "summary",
+      title: article.title,
+      description: article.excerpt,
+      ...(article.image ? { images: [article.image] } : {}),
+    },
   };
 
 }
@@ -352,6 +367,7 @@ export default async function ArticlePage({
 
 
 
+  const site = await getSite();
   const related =
 
     articles
@@ -934,7 +950,7 @@ export default async function ArticlePage({
 
                   {
 
-                    article.body
+                    <ArticleBody body={article.body} siteUrl={site.url} />
 
                   }
 

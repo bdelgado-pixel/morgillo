@@ -1,4 +1,6 @@
 import VideoHero from "@/components/home/VideoHero";
+import StructuredData from "@/components/StructuredData";
+import { organizationData } from "@/lib/structured-data";
 import MachineryAdvisor from "@/components/home/MachineryAdvisor";
 import { getContactNumbers } from "@/lib/contact";
 import WorkBrands from "@/components/home/WorkBrands";
@@ -47,6 +49,7 @@ export default async function Home() {
 
   return (
     <main>
+      <StructuredData data={organizationData(content.site)} />
       <VideoHero />
 
       <MachineryAdvisor

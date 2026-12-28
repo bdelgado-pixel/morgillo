@@ -3,7 +3,7 @@ import ContactLocations from "@/components/contact/ContactLocations";
 import { getSite } from "@/lib/content";
 import { getContactNumbers } from "@/lib/contact";
 import { withMorgilloTikTok } from "@/data/site";
-export const metadata={title:"Sedes y contacto | Morgillo",alternates:{canonical:"/contacto"}};
+export const metadata={title:"Sedes y contacto | Morgillo",description:"Encuentra las sedes, teléfonos y horarios de Morgillo. Contacta con ventas, servicio técnico o repuestos para atender tu consulta.",alternates:{canonical:"/contacto/"}};
 export default async function ContactPage(){
   const site=await getSite();
   return <main>

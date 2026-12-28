@@ -1,7 +1,7 @@
 import Link from "next/link";
 import ServiceHelp from "@/components/home/ServiceHelp";
 import { getSite, getServices } from "@/lib/content";
-export const metadata={title:"Servicios | Morgillo",alternates:{canonical:"/servicios"}};
+export const metadata={title:"Servicios | Morgillo",description:"Solicita servicio técnico, mantenimiento, repuestos y asesoría para tu maquinaria. Encuentra el área de atención de Morgillo que necesitas.",alternates:{canonical:"/servicios/"}};
 export default async function ServicesPage(){
   const [site,services]=await Promise.all([getSite(),getServices()]);
   return <main>

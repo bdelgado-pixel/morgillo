@@ -74,7 +74,7 @@ export default function Header({ site, brands, categories }: {
             </div>
           </div>
         ))}
-        {items.map(([href,label]) => <Link key={href} href={href} onClick={finish} aria-current={path.startsWith(href) ? "page" : undefined}>{label}</Link>)}
+        {items.map(([href,label]) => href === "/novedades" ? <Link key={href} href="/novedades/" onClick={(e) => { e.preventDefault(); finish(); window.location.href = "/novedades/"; }} aria-current={path.startsWith(href) ? "page" : undefined}>{label}</Link> : <Link key={href} href={href} onClick={finish} aria-current={path.startsWith(href) ? "page" : undefined}>{label}</Link>)}
         <a href="https://webmail.supremecluster.com/" target="_blank" rel="noopener noreferrer" onClick={finish}>Web mail</a>
       </nav>
       <div className={styles.actions}><a aria-label="Consultar por WhatsApp" href={whatsapp(undefined, site.whatsapp)} target="_blank" rel="noopener noreferrer"><FaWhatsapp size={27} /></a></div>

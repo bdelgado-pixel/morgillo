@@ -6,6 +6,8 @@ import { spawn } from 'node:child_process';
 import { existsSync, renameSync } from 'node:fs';
 import crypto from 'node:crypto';
 import { prepareStatic } from './prepare-static.mjs';
+import { writeSeoRedirects } from './seo-redirects.mjs';
+import { writeSegmentAliases } from './static-segment-aliases.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -58,10 +60,12 @@ async function run() {
     child.on('error',reject);child.on('exit',code=>resolve(code ?? 1));
   });}finally{restore();}
   if (result) throw new Error(`La compilación estática terminó con código ${result}.`);
+  await writeSegmentAliases(path.join(root, 'out'));
   // GitHub Pages and ordinary file servers must preserve Next's _next directory.
   await fs.writeFile(path.join(root,'out/.nojekyll'),'');
   await injectLiveRefresh(path.join(root,'out'));
   await injectSiteExtras(path.join(root,'out'));
+  await writeSeoRedirects(root, snapshot);
   // The old unused duplicate is kept in source, but is not needed in the published website.
   await fs.rm(path.join(root,'out/models/kubota.glb'),{force:true});
   console.log('Exportación terminada: publicar el contenido de out/. No requiere Node.js en el hosting.');
@@ -75,7 +79,9 @@ async function injectLiveRefresh(directory) {
     const file = path.join(directory, String(relative));
     const html = await fs.readFile(file, 'utf8');
     if (html.includes('/morgillo-live-refresh.js') || !html.includes('<head>')) continue;
-    await fs.writeFile(file, html.replace('<head>', `<head>${tag}`));
+    const confirmation = String(relative).replaceAll('\\', '/') === 'cotizacion-enviada/index.html';
+    const guard = confirmation ? '<script src="/morgillo-quote-confirmation.js"></script>' : '';
+    await fs.writeFile(file, html.replace('<head>', `<head>${guard}${tag}`));
   }
 }
 // Google Analytics, estilos de redes sociales/pie y flechas: antes se agregaban a mano en la web publicada.
@@ -94,7 +100,9 @@ async function injectSiteExtras(directory) {
     if (!String(relative).endsWith('.html')) continue;
     const file = path.join(directory, String(relative));
     let html = await fs.readFile(file, 'utf8');
-    if (!html.includes('googletagmanager.com/gtag/js?id=G-NDVPKNY5RF') && html.includes('</head>')) html = html.replace('</head>', `${SITE_HEAD}</head>`);
+    const confirmation = String(relative).replaceAll('\\', '/') === 'cotizacion-enviada/index.html';
+    const head = confirmation ? SITE_HEAD.replace("gtag('config', 'G-NDVPKNY5RF');", "gtag('config', 'G-NDVPKNY5RF', {send_page_view: document.documentElement.dataset.quoteConfirmed === 'true'});") : SITE_HEAD;
+    if (!html.includes('googletagmanager.com/gtag/js?id=G-NDVPKNY5RF') && html.includes('</head>')) html = html.replace('</head>', `${head}</head>`);
     if (!html.includes('/morgillo-arrows.js') && html.includes('</body>')) html = html.replace('</body>', `${SITE_BODY}</body>`);
     await fs.writeFile(file, html);
   }

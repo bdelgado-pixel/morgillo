@@ -6,11 +6,27 @@ import BrandEquipment from "@/components/catalog/BrandEquipment";
 import { getContactNumbers } from "@/lib/contact";
 import { compareProducts } from "@/lib/catalog";
 import styles from "./page.module.css";
+import StructuredData from "@/components/StructuredData";
+import { breadcrumbData } from "@/lib/structured-data";
 type Props = { params:Promise<{slug:string}> };
 export async function generateMetadata({params}:Props) {
   const {slug} = await params;
   const brand=(await getBrands()).find(item=>item.id===slug);
-  return {title:(brand?.name || "Marca")+" | Morgillo",alternates:{canonical:"/marcas/"+slug+"/"}};
+  const categories: Record<string, string> = {
+    kubota: "Tractores y cosechadoras",
+    kobelco: "Excavadoras y miniexcavadoras",
+    bull: "Retroexcavadoras y minicargadores",
+  };
+  const name = brand?.name || "Marca";
+  const label = categories[slug];
+  const title = label ? `${label} ${name} en Perú` : name;
+  return {
+    title: title + " | Morgillo",
+    description: label
+      ? `${title}. Compara modelos, revisa sus fichas técnicas y solicita una cotización por WhatsApp a Morgillo para tu zona.`
+      : brand?.description,
+    alternates: { canonical: "/marcas/" + slug + "/" },
+  };
 }
 export default async function BrandPage({params}:Props) {
   const {slug}=await params;
@@ -20,6 +36,10 @@ export default async function BrandPage({params}:Props) {
   const products=content.products.filter(product=>product.brandId===slug).sort(compareProducts);
   const official=["kubota","kobelco","bull"].includes(slug);
   return <main className="mg-page morgillo-container">
+    <StructuredData data={breadcrumbData(content.site.url, [
+      { name: "Marcas", path: "/marcas/" },
+      { name: brand.name, path: `/marcas/${brand.id}/` },
+    ])} />
     <div className={official ? "mg-brand-hero" : "mg-band"}>
       {official && <Image className="mg-brand-photo" src={"/videos/"+slug+"-poster.webp"} alt={brand.name+" trabajando"} fill sizes="100vw" priority/>}
       <div className="mg-brand-copy">

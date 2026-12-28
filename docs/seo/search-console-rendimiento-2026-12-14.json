@@ -1,0 +1,3917 @@
+{
+  "property": "https://morgillo.pe/",
+  "capturedAt": "2026-12-14",
+  "searchType": "Web",
+  "selectedPeriod": "3 meses",
+  "chartAvailableDates": {
+    "from": "2026-10-17",
+    "to": "2026-12-12"
+  },
+  "countryFilter": null,
+  "totals": {
+    "clicks": 607,
+    "impressions": 7757,
+    "ctr": 7.8,
+    "position": 6.6
+  },
+  "queries": [
+    {
+      "label": "morgillo",
+      "clicks": 80,
+      "impressions": 156,
+      "ctr": 51.3,
+      "position": 2.7
+    },
+    {
+      "label": "morgillo selva sac",
+      "clicks": 27,
+      "impressions": 70,
+      "ctr": 38.6,
+      "position": 2.2
+    },
+    {
+      "label": "morgillo sac",
+      "clicks": 24,
+      "impressions": 40,
+      "ctr": 60,
+      "position": 1
+    },
+    {
+      "label": "morguillo",
+      "clicks": 21,
+      "impressions": 43,
+      "ctr": 48.8,
+      "position": 1.5
+    },
+    {
+      "label": "morgillo selva s.a.c.",
+      "clicks": 19,
+      "impressions": 40,
+      "ctr": 47.5,
+      "position": 1
+    },
+    {
+      "label": "kobelco peru",
+      "clicks": 7,
+      "impressions": 32,
+      "ctr": 21.9,
+      "position": 1.8
+    },
+    {
+      "label": "kobelco",
+      "clicks": 4,
+      "impressions": 143,
+      "ctr": 2.8,
+      "position": 5.4
+    },
+    {
+      "label": "retroexcavadora bull",
+      "clicks": 4,
+      "impressions": 34,
+      "ctr": 11.8,
+      "position": 5.1
+    },
+    {
+      "label": "kubota peru",
+      "clicks": 3,
+      "impressions": 243,
+      "ctr": 1.2,
+      "position": 5.5
+    },
+    {
+      "label": "kubota",
+      "clicks": 3,
+      "impressions": 212,
+      "ctr": 1.4,
+      "position": 8.1
+    },
+    {
+      "label": "kubota tarapoto",
+      "clicks": 3,
+      "impressions": 50,
+      "ctr": 6,
+      "position": 2.2
+    },
+    {
+      "label": "tractor kubota",
+      "clicks": 2,
+      "impressions": 82,
+      "ctr": 2.4,
+      "position": 4.5
+    },
+    {
+      "label": "maquinaria agricola peru",
+      "clicks": 1,
+      "impressions": 30,
+      "ctr": 3.3,
+      "position": 10.1
+    },
+    {
+      "label": "kubota m108s",
+      "clicks": 1,
+      "impressions": 18,
+      "ctr": 5.6,
+      "position": 5.6
+    },
+    {
+      "label": "tractores kubota",
+      "clicks": 1,
+      "impressions": 18,
+      "ctr": 5.6,
+      "position": 6.9
+    },
+    {
+      "label": "bull retroexcavadora",
+      "clicks": 1,
+      "impressions": 8,
+      "ctr": 12.5,
+      "position": 4.1
+    },
+    {
+      "label": "kubota m8540 ficha técnica",
+      "clicks": 1,
+      "impressions": 8,
+      "ctr": 12.5,
+      "position": 6.9
+    },
+    {
+      "label": "kubota m135x precio",
+      "clicks": 1,
+      "impressions": 7,
+      "ctr": 14.3,
+      "position": 3.7
+    },
+    {
+      "label": "kubota m108s ficha técnica",
+      "clicks": 1,
+      "impressions": 7,
+      "ctr": 14.3,
+      "position": 5
+    },
+    {
+      "label": "bull hd96",
+      "clicks": 1,
+      "impressions": 6,
+      "ctr": 16.7,
+      "position": 4
+    },
+    {
+      "label": "agri expo 2026",
+      "clicks": 1,
+      "impressions": 6,
+      "ctr": 16.7,
+      "position": 5.7
+    },
+    {
+      "label": "excavadora kobelco sk210lc",
+      "clicks": 1,
+      "impressions": 3,
+      "ctr": 33.3,
+      "position": 5.3
+    },
+    {
+      "label": "nuevo",
+      "clicks": 1,
+      "impressions": 2,
+      "ctr": 50,
+      "position": 2
+    },
+    {
+      "label": "dc-105x",
+      "clicks": 1,
+      "impressions": 2,
+      "ctr": 50,
+      "position": 4
+    },
+    {
+      "label": "cual es el precio en peru",
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 100,
+      "position": 1
+    },
+    {
+      "label": "precio ?",
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 100,
+      "position": 1
+    },
+    {
+      "label": "tractor kubota 45 hp",
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 100,
+      "position": 1
+    },
+    {
+      "label": "bull machines",
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 100,
+      "position": 4
+    },
+    {
+      "label": "donde consigo una asi",
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 100,
+      "position": 5
+    },
+    {
+      "label": "agriexpo perú 2026",
+      "clicks": 0,
+      "impressions": 92,
+      "ctr": 0,
+      "position": 8.9
+    },
+    {
+      "label": "kobelco excavadora",
+      "clicks": 0,
+      "impressions": 61,
+      "ctr": 0,
+      "position": 3.1
+    },
+    {
+      "label": "kubota tractor",
+      "clicks": 0,
+      "impressions": 61,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "label": "agriexpo 2026",
+      "clicks": 0,
+      "impressions": 56,
+      "ctr": 0,
+      "position": 7.8
+    },
+    {
+      "label": "agriexpo",
+      "clicks": 0,
+      "impressions": 52,
+      "ctr": 0,
+      "position": 7.6
+    },
+    {
+      "label": "excavadora kobelco",
+      "clicks": 0,
+      "impressions": 40,
+      "ctr": 0,
+      "position": 3.6
+    },
+    {
+      "label": "retroexcavadora bull hd 100",
+      "clicks": 0,
+      "impressions": 35,
+      "ctr": 0,
+      "position": 5.5
+    },
+    {
+      "label": "kobelco sk210",
+      "clicks": 0,
+      "impressions": 27,
+      "ctr": 0,
+      "position": 3.7
+    },
+    {
+      "label": "kobelco excavator",
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 16.2
+    },
+    {
+      "label": "cubota",
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 5.9
+    },
+    {
+      "label": "simulador de credito vehicular",
+      "clicks": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 28.5
+    },
+    {
+      "label": "kubota m8540",
+      "clicks": 0,
+      "impressions": 18,
+      "ctr": 0,
+      "position": 7.7
+    },
+    {
+      "label": "auto loan",
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 7.4
+    },
+    {
+      "label": "tractor kubota m108s",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 2.5
+    },
+    {
+      "label": "excavadora kobelco sk210",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 3.1
+    },
+    {
+      "label": "rotavator",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 3.4
+    },
+    {
+      "label": "rigor hd96",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 40.8
+    },
+    {
+      "label": "agriexpo perú",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 8.3
+    },
+    {
+      "label": "kubotas",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 5.4
+    },
+    {
+      "label": "agriexpo peru",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 8.8
+    },
+    {
+      "label": "maquinaria kobelco",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 2.8
+    },
+    {
+      "label": "gaspardo",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "precio",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 4.6
+    },
+    {
+      "label": "mogillo",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 19.7
+    },
+    {
+      "label": "kubota l4508",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 6.6
+    },
+    {
+      "label": "m7040d",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 8.5
+    },
+    {
+      "label": "agriexpo 2026 peru",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 9.6
+    },
+    {
+      "label": "kovelco",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 3.6
+    },
+    {
+      "label": "kubota m8540n",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "bull marca",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 3.3
+    },
+    {
+      "label": "hd100",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 3.3
+    },
+    {
+      "label": "si",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 3.5
+    },
+    {
+      "label": "marca bull",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "kubota 108",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 5.3
+    },
+    {
+      "label": "excavadora kobelco 210",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 6.2
+    },
+    {
+      "label": "tractor agricola kubota",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 6.7
+    },
+    {
+      "label": "maquina kobelco",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "tractor compacto",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 2.4
+    },
+    {
+      "label": "bull maquinarias",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 4.8
+    },
+    {
+      "label": "cosechadora kubota",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "excavadoras kobelco",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 6.4
+    },
+    {
+      "label": "kubota m135x",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 9.6
+    },
+    {
+      "label": "maquinarias trujillo",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 26.2
+    },
+    {
+      "label": "kobelco sk350lc",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 2.5
+    },
+    {
+      "label": "maschio gaspardo",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "kubota m7040d",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 3.3
+    },
+    {
+      "label": "precio perú",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 3.8
+    },
+    {
+      "label": "tractor kubota m8540",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "bull hd100",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 4.8
+    },
+    {
+      "label": "kubota 9540",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 5.3
+    },
+    {
+      "label": "tractor cubota",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 5.5
+    },
+    {
+      "label": "kubita",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 7.3
+    },
+    {
+      "label": "kubota b2401",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 7.8
+    },
+    {
+      "label": "kobelco sk260",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "label": "kobelco sk350",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "label": "agriexpo lima",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8.3
+    },
+    {
+      "label": "maquinaria agricola",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 10.8
+    },
+    {
+      "label": "maquinaria agrícola",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 15.3
+    },
+    {
+      "label": "venta de maquinaria",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 22.3
+    },
+    {
+      "label": "retroexcavadora kobelco",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 36.3
+    },
+    {
+      "label": "maquinas agricolas",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 45
+    },
+    {
+      "label": "venta de maquinaria agricola en peru",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 45.3
+    },
+    {
+      "label": "kubota dc70g",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 2.3
+    },
+    {
+      "label": "precio en peru",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 2.7
+    },
+    {
+      "label": "bull 2032",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "marca kubota",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "bull 100",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 3.3
+    },
+    {
+      "label": "gaspardo sembradora",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 4.7
+    },
+    {
+      "label": "kobelco excavadora precio",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 4.7
+    },
+    {
+      "label": "hd 100",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "label": "excavadora kobelco sk350",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 5.3
+    },
+    {
+      "label": "kobelko",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 5.3
+    },
+    {
+      "label": "bull maquinaria",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 5.7
+    },
+    {
+      "label": "agri expo",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "en peru",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "kobelco 210",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 6.3
+    },
+    {
+      "label": "kubota m8540 tractor",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 6.3
+    },
+    {
+      "label": "sk350lc",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 6.3
+    },
+    {
+      "label": "kubota 8540",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 6.7
+    },
+    {
+      "label": "maschio",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 6.7
+    },
+    {
+      "label": "simulador de credito automotriz",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 6.7
+    },
+    {
+      "label": "feria de agroexpo 2026",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 7.3
+    },
+    {
+      "label": "kubota m7040 ficha técnica",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 7.3
+    },
+    {
+      "label": "repuestos kobelco",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8.3
+    },
+    {
+      "label": "bull",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9.3
+    },
+    {
+      "label": "kabuta",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9.3
+    },
+    {
+      "label": "kobelco sk35sr",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 13.3
+    },
+    {
+      "label": "kubota 5100",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 16.7
+    },
+    {
+      "label": "cabina",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "kubota 95 hp",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "kubota dc 70",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "m108s",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "m135x kubota",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "rotavator.",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "en soles",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1.5
+    },
+    {
+      "label": "marcas",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1.5
+    },
+    {
+      "label": "kubota 135",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "sk210lc",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "tractor kubota de 95 hp",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "kobelco maquinaria",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2.5
+    },
+    {
+      "label": "kubota m 108s",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2.5
+    },
+    {
+      "label": "m108",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "rotavator maschio",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "sk350lc-10",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "tractor kubita",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "kobelco 260",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3.5
+    },
+    {
+      "label": "kobelco sk 210",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3.5
+    },
+    {
+      "label": "kubota dc70",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3.5
+    },
+    {
+      "label": "loan car",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3.5
+    },
+    {
+      "label": "maquinaria bull",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3.5
+    },
+    {
+      "label": "tractor kubota 24 hp",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "empresa de maquinaria agricola",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4.5
+    },
+    {
+      "label": "kubota m108",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4.5
+    },
+    {
+      "label": "m135x",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4.5
+    },
+    {
+      "label": "m8540 kubota",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4.5
+    },
+    {
+      "label": "tractor kubota 108",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4.5
+    },
+    {
+      "label": "bull hd 96",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "label": "kubota 135 hp",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "label": "modelos de tractores kubota",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "label": "sembradora abonadora",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "label": "simulador credito vehicular",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "label": "kubota mx5100",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5.5
+    },
+    {
+      "label": "cobelko",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "kobelco sk210lc",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "kobelco sk210lc-10",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "kobellco",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "kubota tractores",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
+    },
+    {
+      "label": "cubotas",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "label": "kubota 135x",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "label": "bmw i8 precio perú",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5
+    },
+    {
+      "label": "kubora",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5
+    },
+    {
+      "label": "mx5100d",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5
+    },
+    {
+      "label": "bull 12 maquinaria",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "el tigrillo carro",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "kubota m9540",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "label": "simulador credito automotriz",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "label": "bull hd 100",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 18.5
+    },
+    {
+      "label": "kubota dc105x",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 23.5
+    },
+    {
+      "label": "nissan estados unidos",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 41.5
+    },
+    {
+      "label": "kubota hermosillo",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 42
+    },
+    {
+      "label": "tractor kubota m108s precio",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 84.5
+    },
+    {
+      "label": "35sr",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "agricultura",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "altro",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "cabadoras",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "caballaje",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "cabinado",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "covelco",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "escavadoras",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "frutero",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "kobelc",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "kubota 108s tractor",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "kubota 135 hp tractor",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "kubota 24 hp",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "kubota 4508",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "kubota 570",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "kubota 90 hp",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "kubota 90 hp tractor",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "kubota dc-70g",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "kubota dealer",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "kubota l4508 hp",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "kubota m9540dt",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "l4508 kubota tractor",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "maquina bull",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "maquinaria agrícola nueva",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "maschio gaspardo mtr",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "negocio propio",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "nueva",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "perú",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "peso en kg",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "potencia",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "precio de tractor kubota m9540",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "precio tractor kubota nuevo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "sk 210",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "sk260",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "sk350lc kobelco",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "tractor kubota 9540",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "tractor kubota m7040 precio",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "tractor kubota precio",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "tractor rotavator",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "tractores japoneses",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "y bull",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "y un tractor",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "arándano",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "b2401",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "dame contactos",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "dealers",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "en soles cuanto esta",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "equipo nuevo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "especificaciones técnicas",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "gaspardo maschio",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "kubota m7040",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "kubota ss100",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "maquinaria construccion",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "marca agricola",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "mx5500",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "p553000 cross reference",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "para que equipo es",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "precios",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "que hace",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "rotoveitor",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "sembradora gaspardo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "sk75",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "talleres agricolas",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "y en perú ?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "label": "3,800",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "arador",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "bull 4wd",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "calcular cuota mensual",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "donde lo encuentro en peru",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "en lima",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "fotos",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "john deere 3036e",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "m954",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "motor kubota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "nueva precio",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "papa maiz quinua",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "precio aproximado",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "precio en soles",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "qubota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "quiero su contacto",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "si comparacion",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "sk35sr kobelco",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "tem quantos cv",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "100 bull",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "b2741s",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "cubota tractor",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "en perú",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "en soles porfavor",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "gas pardo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "imagenes",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "inroda",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "kobelco distributor",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "kobelco parts",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "kobeloc",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "kobota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "kubota dc-70",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "kubota dc105",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "mantenimiento tractor kubota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "new chrysler peru",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "new hollan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "para que carro es",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "precio en perú nuevo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "tractores cubota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "un kubota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "クボタ",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "label": "100,000 dolares",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "label": "108 kubota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "label": "agroexpo 2026",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "label": "dime todas",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "label": "kelco",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "label": "kibota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "label": "kobelco sk 35 sr",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "label": "kublta",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "label": "maquina kubota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "label": "maschio gaspardo catálogo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "label": "precio de tractor kubota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "label": "que precio tiene?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "label": "210 kobelco",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "bmw i8 peru",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "bull empresa",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "cat 220",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "cobelco",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "donde venden eso en peru",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "excavadora agricola",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "fecha agroexpo 2026",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "fábrica de implementos agrícolas",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "gaspado",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "kobelto",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "los bul",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "retroexcavadora bull precio",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "rock motors",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "tractor cabinado",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "tractor pequeño precio",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "venden en perú",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "calculadora prestamo auto",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "label": "catalogo de maquinaria",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "label": "feria agroindustrial 2026",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "label": "kubota m704",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "label": "marmillo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "label": "murillo ferreteria",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "label": "realiza la comparación",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "label": "sembradora y abonadora",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "label": "tarapoto",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "label": "tractor marca kubota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "label": "yo estoy en peru",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "label": "agriexpo horario",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "label": "empresa bull",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "label": "guerrado sac",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "label": "kubota 108 hp",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "label": "kubota 130 hp tractor",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "label": "maquinaria agr",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "label": "108 hp",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "9540 kubota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "agro maquinaria",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "bmw i8 precio peru",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "implementos cusco",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "kobelco de donde es",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "kobelco sk 75",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "kobelco sk210 lc",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "kobrlco",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "kubota m108 s",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "kubota m108s tractor",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "kubota m9540 cabinado",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "kubota mx5100d",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "kuboto",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "kuboza",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "mini excavadora kobelco",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "mium-270",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "sembradora gaspardo 4 surcos",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "tractor kubota 85 hp",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "venta de maquinarias agricolas",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "label": "implementos agricola",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "label": "implementos chiclayo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "label": "kabota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "label": "kobelco 210 sk",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "label": "kobelco sk140lc",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "label": "kubota m9540 ficha técnica",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "label": "kubota tractor l4508",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "label": "kubota tractors",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "label": "m9540 kubota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "label": "minicargador bull av490",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "label": "muéstrame fotos y precio",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "label": "repuestos en lima",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "label": "simulador financiamiento auto",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "label": "tractor japones kubota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "label": "tractor kubota b2401",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "label": "40000 car loan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "label": "calcular prestamo coche",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "label": "empresa maquinaria",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "label": "fabricante de maquinaria agrícola verde y amarilla",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "label": "kubota 70",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "label": "mquinaria",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "label": "máquina kubota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "label": "prestamo auto calculadora",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "label": "rastra de tractor",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "label": "taller agricola",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "label": "tractor kubota m9540",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "label": "dc105x kubota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 12
+    },
+    {
+      "label": "calcular financiacion coche",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 13
+    },
+    {
+      "label": "car loan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 13
+    },
+    {
+      "label": "financiamiento de autos simulador",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 13
+    },
+    {
+      "label": "sk260 kobelco",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 13
+    },
+    {
+      "label": "kubota kx042-4",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 14
+    },
+    {
+      "label": "mini kubota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 14
+    },
+    {
+      "label": "kubota dc70g pro",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 15
+    },
+    {
+      "label": "repuestos para motor kubota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 15
+    },
+    {
+      "label": "xl hd 100",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 16
+    },
+    {
+      "label": "kubota 46hd hydraulic fluid",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 17
+    },
+    {
+      "label": "acequiadora",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 18
+    },
+    {
+      "label": "concesionario kubota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 18
+    },
+    {
+      "label": "repuestos kubota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 18
+    },
+    {
+      "label": "calcular cuota prestamo coche",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 20
+    },
+    {
+      "label": "exca kobelco",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 21
+    },
+    {
+      "label": "miniexcavadora",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 24
+    },
+    {
+      "label": "hd bull",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 26
+    },
+    {
+      "label": "old muscle cars for sale near me",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 26
+    },
+    {
+      "label": "classics for sale near me",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 27
+    },
+    {
+      "label": "kubota presov",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 28
+    },
+    {
+      "label": "kubota 5202",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 31
+    },
+    {
+      "label": "inroda implementos agricolas",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 32
+    },
+    {
+      "label": "retro bull",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 34
+    },
+    {
+      "label": "shelby trucks for sale near me",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 36
+    },
+    {
+      "label": "inroda logo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 41
+    },
+    {
+      "label": "kubota lp360",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 41
+    },
+    {
+      "label": "kubota 8540m",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 42
+    },
+    {
+      "label": "kubota power crawler",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 42
+    },
+    {
+      "label": "m9540 kubota hp",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 43
+    },
+    {
+      "label": "m135x drive",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 45
+    },
+    {
+      "label": "whatsapp ica",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 45
+    },
+    {
+      "label": "kobelco excavator sk210",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 48
+    },
+    {
+      "label": "mx 135 sniper",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 48
+    },
+    {
+      "label": "maquinando",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 50
+    },
+    {
+      "label": "inroda maquinas agricolas",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 51
+    },
+    {
+      "label": "selva implementos",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 53
+    },
+    {
+      "label": "nissan usa",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 54
+    },
+    {
+      "label": "new holland peru",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 57
+    },
+    {
+      "label": "kobelco sk 350",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 58
+    },
+    {
+      "label": "m7040d kubota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 61
+    },
+    {
+      "label": "gaspardo sickle mower",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 62
+    },
+    {
+      "label": "kubota cu",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 62
+    },
+    {
+      "label": "m108s kubota specs",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 63
+    },
+    {
+      "label": "sunlight tawau kubota",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 63
+    },
+    {
+      "label": "kubota m105s",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 64
+    },
+    {
+      "label": "tesla model x portas",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 65
+    },
+    {
+      "label": "servicio maquinaria",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 71
+    },
+    {
+      "label": "mtr b",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 74
+    },
+    {
+      "label": "hp bull vet",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 76
+    },
+    {
+      "label": "dom maschio pizzaria",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 83
+    },
+    {
+      "label": "matador 108 teile",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 90
+    },
+    {
+      "label": "kubota bayii",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 95
+    }
+  ],
+  "pages": [
+    {
+      "label": "https://morgillo.pe/",
+      "clicks": 411,
+      "impressions": 2134,
+      "ctr": 19.3,
+      "position": 4.8
+    },
+    {
+      "label": "https://morgillo.pe/marcas/kubota/",
+      "clicks": 31,
+      "impressions": 930,
+      "ctr": 3.3,
+      "position": 7.9
+    },
+    {
+      "label": "https://morgillo.pe/la-empresa/",
+      "clicks": 19,
+      "impressions": 261,
+      "ctr": 7.3,
+      "position": 2.9
+    },
+    {
+      "label": "https://morgillo.pe/contacto/",
+      "clicks": 17,
+      "impressions": 471,
+      "ctr": 3.6,
+      "position": 3.9
+    },
+    {
+      "label": "https://morgillo.pe/empresa/",
+      "clicks": 16,
+      "impressions": 534,
+      "ctr": 3,
+      "position": 4.1
+    },
+    {
+      "label": "https://morgillo.pe/kobelco/",
+      "clicks": 13,
+      "impressions": 339,
+      "ctr": 3.8,
+      "position": 4.3
+    },
+    {
+      "label": "https://morgillo.pe/contact-us/",
+      "clicks": 13,
+      "impressions": 333,
+      "ctr": 3.9,
+      "position": 3.3
+    },
+    {
+      "label": "https://morgillo.pe/marcas/kobelco/",
+      "clicks": 13,
+      "impressions": 228,
+      "ctr": 5.7,
+      "position": 6.3
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/demo-excavadora/",
+      "clicks": 8,
+      "impressions": 203,
+      "ctr": 3.9,
+      "position": 6.3
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-m135x/",
+      "clicks": 7,
+      "impressions": 151,
+      "ctr": 4.6,
+      "position": 6.3
+    },
+    {
+      "label": "https://morgillo.pe/bull/",
+      "clicks": 6,
+      "impressions": 242,
+      "ctr": 2.5,
+      "position": 5.4
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-m7040d/",
+      "clicks": 5,
+      "impressions": 112,
+      "ctr": 4.5,
+      "position": 6.7
+    },
+    {
+      "label": "https://morgillo.pe/series-2-2/",
+      "clicks": 5,
+      "impressions": 106,
+      "ctr": 4.7,
+      "position": 6.3
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-m9540d-cabinado/",
+      "clicks": 5,
+      "impressions": 70,
+      "ctr": 7.1,
+      "position": 4.7
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/demo-tractor/",
+      "clicks": 4,
+      "impressions": 350,
+      "ctr": 1.1,
+      "position": 6.8
+    },
+    {
+      "label": "https://morgillo.pe/front-page-2/",
+      "clicks": 4,
+      "impressions": 299,
+      "ctr": 1.3,
+      "position": 2.6
+    },
+    {
+      "label": "https://morgillo.pe/servicio/",
+      "clicks": 4,
+      "impressions": 152,
+      "ctr": 2.6,
+      "position": 4.7
+    },
+    {
+      "label": "https://morgillo.pe/eventos/",
+      "clicks": 4,
+      "impressions": 32,
+      "ctr": 12.5,
+      "position": 8
+    },
+    {
+      "label": "https://morgillo.pe/eventos/agriexpo-peru-2026/",
+      "clicks": 3,
+      "impressions": 399,
+      "ctr": 0.8,
+      "position": 7.5
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-m108s/",
+      "clicks": 3,
+      "impressions": 111,
+      "ctr": 2.7,
+      "position": 10.6
+    },
+    {
+      "label": "https://morgillo.pe/marcas/maschio-gaspardo/",
+      "clicks": 3,
+      "impressions": 109,
+      "ctr": 2.8,
+      "position": 7.7
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-l4508/",
+      "clicks": 3,
+      "impressions": 90,
+      "ctr": 3.3,
+      "position": 6
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-m8540n",
+      "clicks": 3,
+      "impressions": 73,
+      "ctr": 4.1,
+      "position": 6.9
+    },
+    {
+      "label": "https://morgillo.pe/implementosymaquinas/",
+      "clicks": 3,
+      "impressions": 68,
+      "ctr": 4.4,
+      "position": 3.7
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/bull-hd100/",
+      "clicks": 3,
+      "impressions": 61,
+      "ctr": 4.9,
+      "position": 9.1
+    },
+    {
+      "label": "https://morgillo.pe/marcas/bull/",
+      "clicks": 3,
+      "impressions": 57,
+      "ctr": 5.3,
+      "position": 4.9
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-m9540d",
+      "clicks": 3,
+      "impressions": 23,
+      "ctr": 13,
+      "position": 4
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-m9540d/",
+      "clicks": 2,
+      "impressions": 140,
+      "ctr": 1.4,
+      "position": 4.6
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/bull-hd96/",
+      "clicks": 2,
+      "impressions": 107,
+      "ctr": 1.9,
+      "position": 5.5
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/demo-implemento/",
+      "clicks": 2,
+      "impressions": 52,
+      "ctr": 3.8,
+      "position": 8.4
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-dc70/",
+      "clicks": 2,
+      "impressions": 37,
+      "ctr": 5.4,
+      "position": 7.1
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-dc105",
+      "clicks": 2,
+      "impressions": 33,
+      "ctr": 6.1,
+      "position": 6.2
+    },
+    {
+      "label": "https://morgillo.pe/marcas/maschio-gaspardo",
+      "clicks": 2,
+      "impressions": 18,
+      "ctr": 11.1,
+      "position": 4.2
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/",
+      "clicks": 1,
+      "impressions": 379,
+      "ctr": 0.3,
+      "position": 6.5
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kobelco-sk210/",
+      "clicks": 1,
+      "impressions": 207,
+      "ctr": 0.5,
+      "position": 7.2
+    },
+    {
+      "label": "https://morgillo.pe/marcas/",
+      "clicks": 1,
+      "impressions": 173,
+      "ctr": 0.6,
+      "position": 4.6
+    },
+    {
+      "label": "https://morgillo.pe/novedades/",
+      "clicks": 1,
+      "impressions": 150,
+      "ctr": 0.7,
+      "position": 6.4
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/demo-bull/",
+      "clicks": 1,
+      "impressions": 145,
+      "ctr": 0.7,
+      "position": 6.3
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-m108s-cabinado/",
+      "clicks": 1,
+      "impressions": 121,
+      "ctr": 0.8,
+      "position": 6
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kobelco-sk260/",
+      "clicks": 1,
+      "impressions": 104,
+      "ctr": 1,
+      "position": 4.3
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-b2401d/",
+      "clicks": 1,
+      "impressions": 66,
+      "ctr": 1.5,
+      "position": 6
+    },
+    {
+      "label": "https://morgillo.pe/shop/",
+      "clicks": 1,
+      "impressions": 56,
+      "ctr": 1.8,
+      "position": 2.3
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-l4508",
+      "clicks": 1,
+      "impressions": 56,
+      "ctr": 1.8,
+      "position": 6.4
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/gaspardo-mtr4/",
+      "clicks": 1,
+      "impressions": 55,
+      "ctr": 1.8,
+      "position": 9.1
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/maschio-c230/",
+      "clicks": 1,
+      "impressions": 38,
+      "ctr": 2.6,
+      "position": 6.4
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-m7040d",
+      "clicks": 1,
+      "impressions": 33,
+      "ctr": 3,
+      "position": 11
+    },
+    {
+      "label": "https://morgillo.pe/listings/",
+      "clicks": 1,
+      "impressions": 24,
+      "ctr": 4.2,
+      "position": 7.1
+    },
+    {
+      "label": "https://morgillo.pe/marcas/inroda/",
+      "clicks": 1,
+      "impressions": 23,
+      "ctr": 4.3,
+      "position": 11
+    },
+    {
+      "label": "https://morgillo.pe/servicios/servicio-tecnico/",
+      "clicks": 1,
+      "impressions": 21,
+      "ctr": 4.8,
+      "position": 11.3
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-mx5100d",
+      "clicks": 1,
+      "impressions": 10,
+      "ctr": 10,
+      "position": 7.7
+    },
+    {
+      "label": "https://morgillo.pe/tag/project/",
+      "clicks": 1,
+      "impressions": 4,
+      "ctr": 25,
+      "position": 3.8
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/inroda-super-premium-270",
+      "clicks": 1,
+      "impressions": 3,
+      "ctr": 33.3,
+      "position": 3.7
+    },
+    {
+      "label": "https://morgillo.pe/auto-loan-calculator/",
+      "clicks": 0,
+      "impressions": 217,
+      "ctr": 0,
+      "position": 7.8
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kobelco-sk350/",
+      "clicks": 0,
+      "impressions": 95,
+      "ctr": 0,
+      "position": 6.1
+    },
+    {
+      "label": "https://morgillo.pe/listings/sk350lc/",
+      "clicks": 0,
+      "impressions": 95,
+      "ctr": 0,
+      "position": 8.6
+    },
+    {
+      "label": "https://morgillo.pe/servicios/",
+      "clicks": 0,
+      "impressions": 81,
+      "ctr": 0,
+      "position": 4.8
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-m8540n/",
+      "clicks": 0,
+      "impressions": 78,
+      "ctr": 0,
+      "position": 8.1
+    },
+    {
+      "label": "https://morgillo.pe/services/",
+      "clicks": 0,
+      "impressions": 75,
+      "ctr": 0,
+      "position": 5.3
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/bull-av490/",
+      "clicks": 0,
+      "impressions": 56,
+      "ctr": 0,
+      "position": 5.9
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/inroda-super-premium-270/",
+      "clicks": 0,
+      "impressions": 50,
+      "ctr": 0,
+      "position": 6.2
+    },
+    {
+      "label": "https://morgillo.pe/listings/bull-hd-76-4wd-2/",
+      "clicks": 0,
+      "impressions": 50,
+      "ctr": 0,
+      "position": 15.7
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-m8540n-power-crawler/",
+      "clicks": 0,
+      "impressions": 49,
+      "ctr": 0,
+      "position": 6.6
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-dc105/",
+      "clicks": 0,
+      "impressions": 39,
+      "ctr": 0,
+      "position": 11.7
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/gaspardo-mtr4",
+      "clicks": 0,
+      "impressions": 29,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "label": "https://morgillo.pe/listings/bull-hd-76-4wd/",
+      "clicks": 0,
+      "impressions": 27,
+      "ctr": 0,
+      "position": 5.9
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kobelco-sk260",
+      "clicks": 0,
+      "impressions": 27,
+      "ctr": 0,
+      "position": 7.4
+    },
+    {
+      "label": "https://morgillo.pe/listings/bull-hd-100/",
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": 0,
+      "position": 6.6
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-m8540n-cabinado/",
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 5.1
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kobelco-sk35sr/",
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 9.4
+    },
+    {
+      "label": "https://morgillo.pe/eventos/agriexpo-peru-2026",
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 7.6
+    },
+    {
+      "label": "https://morgillo.pe/compare/",
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 5.9
+    },
+    {
+      "label": "https://morgillo.pe/servicios/asesoria/",
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 11.6
+    },
+    {
+      "label": "https://morgillo.pe/listings/sk260lc/",
+      "clicks": 0,
+      "impressions": 18,
+      "ctr": 0,
+      "position": 7.6
+    },
+    {
+      "label": "https://morgillo.pe/servicios/mantenimiento/",
+      "clicks": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "position": 7.2
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-mx5100d/",
+      "clicks": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "position": 14.6
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-b2401d",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 4.2
+    },
+    {
+      "label": "https://morgillo.pe/implementos/",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 4.3
+    },
+    {
+      "label": "https://morgillo.pe/listings/sk2010lc/",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 6.7
+    },
+    {
+      "label": "https://morgillo.pe/m9540d-2/",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 3.4
+    },
+    {
+      "label": "https://morgillo.pe/wp-content/uploads/2026/04/M135X.pdf",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "https://morgillo.pe/wp-content/uploads/2026/04/M7040D.pdf",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 3.5
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-dc70",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 4.8
+    },
+    {
+      "label": "https://morgillo.pe/b2401d/",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 5.5
+    },
+    {
+      "label": "https://morgillo.pe/m135x-3/",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "https://morgillo.pe/listings/sk35sr/",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 7.5
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/maschio-c230",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 6.7
+    },
+    {
+      "label": "https://morgillo.pe/m7040d-2/",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 7.5
+    },
+    {
+      "label": "https://morgillo.pe/motors-rocks/",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 13.7
+    },
+    {
+      "label": "https://morgillo.pe/listings/av-490-bull/",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 5.4
+    },
+    {
+      "label": "https://morgillo.pe/listings/page/2/",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 11.2
+    },
+    {
+      "label": "https://morgillo.pe/wp-content/uploads/2026/04/M8540N.pdf",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 5.3
+    },
+    {
+      "label": "https://morgillo.pe/listings/sk500lc/",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 8.1
+    },
+    {
+      "label": "https://morgillo.pe/wp-content/uploads/2026/04/MX5100D.pdf",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 11.1
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-m9540d-cabinado",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 6.4
+    },
+    {
+      "label": "https://morgillo.pe/listings/sk140lc/",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 8.1
+    },
+    {
+      "label": "https://morgillo.pe/listings/sk75/",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 11.6
+    },
+    {
+      "label": "https://morgillo.pe/servicios",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 5.6
+    },
+    {
+      "label": "https://morgillo.pe/wp-content/uploads/2026/04/M108S.pdf",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 4.3
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-m135x",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 7.5
+    },
+    {
+      "label": "https://morgillo.pe/wp-content/uploads/2026/04/M9540D.pdf",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-m8540n-cabinado",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8.3
+    },
+    {
+      "label": "https://morgillo.pe/nissan-vehicles-are-distributed-throughout-the-united-states/",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 35.5
+    },
+    {
+      "label": "https://morgillo.pe/m8540n-2/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "https://morgillo.pe/m8540n-cabinado-2/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 3.7
+    },
+    {
+      "label": "https://morgillo.pe/maquinaria/kubota-m8540n-power-crawler",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 6.7
+    },
+    {
+      "label": "https://morgillo.pe/mx5100d-3/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "label": "https://morgillo.pe/wp-content/uploads/2026/04/M8540N-CABINADO.pdf",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8.3
+    },
+    {
+      "label": "https://morgillo.pe/tag/motors/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2.5
+    },
+    {
+      "label": "https://morgillo.pe/m108s-3/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3.5
+    },
+    {
+      "label": "https://morgillo.pe/motors-rock/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5.5
+    },
+    {
+      "label": "https://morgillo.pe/test/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "https://morgillo.pe/servicios/repuestos/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "label": "https://morgillo.pe/m8540n-power-crawler/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "label": "https://morgillo.pe/how-the-tesla-model-xs-falcon-doors-handle-a-tight-parking-space/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 43.5
+    },
+    {
+      "label": "https://morgillo.pe/category/non-classifiee/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "https://morgillo.pe/tag/vehicles/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "label": "https://morgillo.pe/category/test_cat/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "label": "https://morgillo.pe/category/uncategorized/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "label": "https://morgillo.pe/we-believe-the-cars-we-offer-are-the-highest-quality/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "label": "https://morgillo.pe/category/tesla/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "label": "https://morgillo.pe/wp-content/uploads/2026/04/B2401D.pdf",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "label": "https://morgillo.pe/tap-yourself-on-the-back-for-being-a-savvy-car-shopper/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 37
+    }
+  ],
+  "devices": [
+    {
+      "label": "Ordenador",
+      "clicks": 359,
+      "impressions": 2835,
+      "ctr": 12.7,
+      "position": 6
+    },
+    {
+      "label": "Móviles",
+      "clicks": 247,
+      "impressions": 4901,
+      "ctr": 5,
+      "position": 6.9
+    },
+    {
+      "label": "Tablet",
+      "clicks": 1,
+      "impressions": 21,
+      "ctr": 4.8,
+      "position": 6
+    }
+  ],
+  "countriesTop10": [
+    {
+      "label": "Perú",
+      "clicks": 523,
+      "impressions": 6417,
+      "ctr": 8.2,
+      "position": 5.5
+    },
+    {
+      "label": "Italia",
+      "clicks": 18,
+      "impressions": 50,
+      "ctr": 36,
+      "position": 4.1
+    },
+    {
+      "label": "Chile",
+      "clicks": 8,
+      "impressions": 105,
+      "ctr": 7.6,
+      "position": 7.8
+    },
+    {
+      "label": "Brasil",
+      "clicks": 8,
+      "impressions": 53,
+      "ctr": 15.1,
+      "position": 13.7
+    },
+    {
+      "label": "China",
+      "clicks": 8,
+      "impressions": 34,
+      "ctr": 23.5,
+      "position": 10.6
+    },
+    {
+      "label": "Estados Unidos",
+      "clicks": 6,
+      "impressions": 183,
+      "ctr": 3.3,
+      "position": 12.2
+    },
+    {
+      "label": "España",
+      "clicks": 6,
+      "impressions": 65,
+      "ctr": 9.2,
+      "position": 7.5
+    },
+    {
+      "label": "La India",
+      "clicks": 4,
+      "impressions": 27,
+      "ctr": 14.8,
+      "position": 11.5
+    },
+    {
+      "label": "México",
+      "clicks": 3,
+      "impressions": 109,
+      "ctr": 2.8,
+      "position": 10.4
+    },
+    {
+      "label": "Guatemala",
+      "clicks": 3,
+      "impressions": 57,
+      "ctr": 5.3,
+      "position": 7.1
+    }
+  ],
+  "limitations": [
+    "Datos históricos anteriores a la publicación del commit SEO 2d5451f.",
+    "420 consultas visibles: sus sumas no representan todos los clics/impresiones del gráfico.",
+    "La tabla de países conserva únicamente las 10 primeras filas.",
+    "La posición es una media, no una posición fija ni una garantía de visibilidad.",
+    "Search Console no indica cuántas consultas terminaron en cotización."
+  ]
+}

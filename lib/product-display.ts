@@ -14,7 +14,7 @@ export function equipmentType(product: Product) {
 }
 export const legacyProductSlugs: Record<string,string> = {
   "demo-tractor":"kubota-m108s", "demo-excavadora":"kobelco-sk210",
-  "demo-bull":"bull-hd100", "demo-implemento":"maschio-b230",
+  "demo-bull":"bull-hd100-pro", "demo-implemento":"maschio-b230",
 };
 export function productSlug(slug: string) { return legacyProductSlugs[slug] || slug; }
 

@@ -22,3 +22,5 @@
 /* Compensate for the transparent margins in the original Kubota logo. */
 .card[data-brand="kubota"] .brandLogo{width:114%;max-width:none;max-height:none}
 .implementBrands{display:grid;gap:8px;margin-top:10px}.implementBrands a{display:flex;flex-direction:column;padding:12px;background:var(--surface);border-left:4px solid var(--morgillo-red)}.implementBrands span{font-size:15px}.implementBrands b{font-size:15px;color:var(--morgillo-red);margin-top:5px}
+
+.verMas{display:block;width:100%;text-align:left;background:none;border:0;border-left:4px solid transparent;padding:10px 12px;color:var(--morgillo-red);font-weight:bold;font-size:15px;cursor:pointer}

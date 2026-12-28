@@ -1,4 +1,5 @@
 import { publicBackendUrl } from "./static-runtime";
+import { trackConversion } from "./conversions";
 type Metric = { kind: "page_view" | "whatsapp_click" | "banner_view" | "banner_click"; area?: string; source?: string; campaign?: string };
 let endpoint: Promise<string> | undefined;
 function destination() {
@@ -21,6 +22,7 @@ export function trackWhatsApp(href:string,source="link",campaign="") {
   try {const url=new URL(href); if(!["wa.me","api.whatsapp.com","web.whatsapp.com"].includes(url.hostname))return;
     const number=(url.hostname==="wa.me"?url.pathname:url.searchParams.get("phone")||"").replace(/\D/g,"");
     const area=number.endsWith("942012195")?"repuestos":number.endsWith("942420214")?"servicio":"ventas";
+    trackConversion({name:"whatsapp_click",method:"whatsapp",area,source});
     void trackMetric({kind:"whatsapp_click",area,source,campaign});
   }catch{}
 }

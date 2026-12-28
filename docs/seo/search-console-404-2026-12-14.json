@@ -1,0 +1,281 @@
+{
+  "source": "Google Search Console · https://morgillo.pe/ · No se ha encontrado (404)",
+  "reportUpdated": "2026-12-10",
+  "reviewedAt": "2026-12-14",
+  "urls": [
+    {
+      "url": "https://morgillo.pe/front-page-2/",
+      "action": "redirect301",
+      "reason": "Página equivalente en el sitio actual.",
+      "target": "/"
+    },
+    {
+      "url": "https://morgillo.pe/auto-loan-calculator/",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/bull/",
+      "action": "redirect301",
+      "reason": "Página equivalente en el sitio actual.",
+      "target": "/marcas/bull/"
+    },
+    {
+      "url": "https://morgillo.pe/how-the-new-mercedes-benz-sls-amg-on-the-track/",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/servicio/",
+      "action": "redirect301",
+      "reason": "Página equivalente en el sitio actual.",
+      "target": "/servicios/"
+    },
+    {
+      "url": "https://morgillo.pe/contact-us/",
+      "action": "redirect301",
+      "reason": "Página equivalente en el sitio actual.",
+      "target": "/contacto/"
+    },
+    {
+      "url": "https://morgillo.pe/2015/10/",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/test/",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/we-strive-to-deliver-a-superior-experience-with-motors-rock/",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/category/uncategorized/",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/listings/sk28sr/",
+      "action": "keep404",
+      "reason": "Modelo sin ficha publicada equivalente. No sustituir por otro modelo."
+    },
+    {
+      "url": "https://morgillo.pe/listings/sk350lc/",
+      "action": "redirect301",
+      "reason": "Página equivalente en el sitio actual.",
+      "target": "/maquinaria/kobelco-sk350/"
+    },
+    {
+      "url": "https://morgillo.pe/tag/awards/",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/m8540n-2/",
+      "action": "redirect301",
+      "reason": "Página equivalente en el sitio actual.",
+      "target": "/maquinaria/kubota-m8540n/"
+    },
+    {
+      "url": "https://morgillo.pe/mx5100d-3/",
+      "action": "redirect301",
+      "reason": "Página equivalente en el sitio actual.",
+      "target": "/maquinaria/kubota-mx5100d/"
+    },
+    {
+      "url": "https://morgillo.pe/we-believe-the-cars-we-offer-are-the-highest-quality/",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/m8540n-cabinado-2/",
+      "action": "redirect301",
+      "reason": "Página equivalente en el sitio actual.",
+      "target": "/maquinaria/kubota-m8540n-cabinado/"
+    },
+    {
+      "url": "https://morgillo.pe/m135x-3/",
+      "action": "redirect301",
+      "reason": "Página equivalente en el sitio actual.",
+      "target": "/maquinaria/kubota-m135x/"
+    },
+    {
+      "url": "https://morgillo.pe/listings/sk35sr/",
+      "action": "redirect301",
+      "reason": "Página equivalente en el sitio actual.",
+      "target": "/maquinaria/kobelco-sk35sr/"
+    },
+    {
+      "url": "https://morgillo.pe/tag/autopilot/",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/motors-rock/",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/category/tesla/",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/teslas-autopilot-system-is-awesome-and-creepy-and-a-sign-of-a-beautiful-future/",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/tag/rock-2/",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/wp-admin/admin-ajax.php",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/motors-rocks/feed/",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/category/test_cat/",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/motors-rocks/",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/kobelco/",
+      "action": "redirect301",
+      "reason": "Página equivalente en el sitio actual.",
+      "target": "/marcas/kobelco/"
+    },
+    {
+      "url": "https://morgillo.pe/listings/bull-hd-76-4wd/",
+      "action": "keep404",
+      "reason": "Modelo sin ficha publicada equivalente. No sustituir por otro modelo."
+    },
+    {
+      "url": "https://morgillo.pe/shop/",
+      "action": "redirect301",
+      "reason": "Página equivalente en el sitio actual.",
+      "target": "/maquinaria/"
+    },
+    {
+      "url": "https://morgillo.pe/la-empresa/",
+      "action": "redirect301",
+      "reason": "Página equivalente en el sitio actual.",
+      "target": "/empresa/"
+    },
+    {
+      "url": "https://morgillo.pe/implementos/",
+      "action": "redirect301",
+      "reason": "Página equivalente en el sitio actual.",
+      "target": "/maquinaria/?categoria=implementos"
+    },
+    {
+      "url": "https://morgillo.pe/wp-content/uploads/2026/04/M108S.pdf",
+      "action": "redirect301",
+      "reason": "Ficha PDF actual del mismo equipo, obtenida del CMS al compilar.",
+      "pdfProductId": "1"
+    },
+    {
+      "url": "https://morgillo.pe/m108s-3/",
+      "action": "redirect301",
+      "reason": "Página equivalente en el sitio actual.",
+      "target": "/maquinaria/kubota-m108s/"
+    },
+    {
+      "url": "https://morgillo.pe/wp-content/uploads/2026/04/B2401D.pdf",
+      "action": "redirect301",
+      "reason": "Ficha PDF actual del mismo equipo, obtenida del CMS al compilar.",
+      "pdfProductId": "5"
+    },
+    {
+      "url": "https://morgillo.pe/tap-yourself-on-the-back-for-being-a-savvy-car-shopper-2/",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/series-2-2/",
+      "action": "keep404",
+      "reason": "Ruta ambigua; no hay evidencia de un reemplazo equivalente."
+    },
+    {
+      "url": "https://morgillo.pe/all-colors-trims-are-always-in-stock/",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/wp-content/uploads/2026/04/M7040D.pdf",
+      "action": "redirect301",
+      "reason": "Ficha PDF actual del mismo equipo, obtenida del CMS al compilar.",
+      "pdfProductId": "8"
+    },
+    {
+      "url": "https://morgillo.pe/tesla-says-reliability-problems-cut-in-half-after-consumer-reports-snub/",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/wp-content/uploads/2026/04/M8540-Narrow-Power-Crawler.pdf",
+      "action": "redirect301",
+      "reason": "Ficha PDF actual del mismo equipo, obtenida del CMS al compilar.",
+      "pdfProductId": "11"
+    },
+    {
+      "url": "https://morgillo.pe/implementosymaquinas/",
+      "action": "redirect301",
+      "reason": "Página equivalente en el sitio actual.",
+      "target": "/maquinaria/"
+    },
+    {
+      "url": "https://morgillo.pe/listings/bull-hd-100/",
+      "action": "redirect301",
+      "reason": "Página equivalente en el sitio actual.",
+      "target": "/maquinaria/bull-hd100-pro/"
+    },
+    {
+      "url": "https://morgillo.pe/listings/av-490-bull/",
+      "action": "redirect301",
+      "reason": "Página equivalente en el sitio actual.",
+      "target": "/maquinaria/bull-av490/"
+    },
+    {
+      "url": "https://morgillo.pe/listings/page/2/?view_type=list",
+      "action": "redirect301",
+      "reason": "Página equivalente en el sitio actual.",
+      "target": "/maquinaria/"
+    },
+    {
+      "url": "https://morgillo.pe/listings/sk55srx/",
+      "action": "keep404",
+      "reason": "Modelo sin ficha publicada equivalente. No sustituir por otro modelo."
+    },
+    {
+      "url": "https://morgillo.pe/servicio",
+      "action": "redirect301",
+      "reason": "Página equivalente en el sitio actual.",
+      "target": "/servicios/"
+    },
+    {
+      "url": "https://morgillo.pe/wp-content/uploads/*",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    },
+    {
+      "url": "https://morgillo.pe/wp-*.php",
+      "action": "keep404",
+      "reason": "Contenido de plantilla, prueba o ruta técnica sin equivalente actual."
+    }
+  ]
+}

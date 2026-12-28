@@ -1,0 +1,102 @@
+[
+  {
+    "from": "/maquinaria/demo-tractor/",
+    "to": "/maquinaria/kubota-m108s/"
+  },
+  {
+    "from": "/maquinaria/demo-excavadora/",
+    "to": "/maquinaria/kobelco-sk210/"
+  },
+  {
+    "from": "/maquinaria/demo-bull/",
+    "to": "/maquinaria/bull-hd100-pro/"
+  },
+  {
+    "from": "/maquinaria/demo-implemento/",
+    "to": "/maquinaria/maschio-b230/"
+  },
+  {
+    "from": "/front-page-2/",
+    "to": "/"
+  },
+  {
+    "from": "/listings/sk350lc/",
+    "to": "/maquinaria/kobelco-sk350/"
+  },
+  {
+    "from": "/m8540n-2/",
+    "to": "/maquinaria/kubota-m8540n/"
+  },
+  {
+    "from": "/mx5100d-3/",
+    "to": "/maquinaria/kubota-mx5100d/"
+  },
+  {
+    "from": "/m8540n-cabinado-2/",
+    "to": "/maquinaria/kubota-m8540n-cabinado/"
+  },
+  {
+    "from": "/m135x-3/",
+    "to": "/maquinaria/kubota-m135x/"
+  },
+  {
+    "from": "/listings/sk35sr/",
+    "to": "/maquinaria/kobelco-sk35sr/"
+  },
+  {
+    "from": "/shop/",
+    "to": "/maquinaria/"
+  },
+  {
+    "from": "/la-empresa/",
+    "to": "/empresa/"
+  },
+  {
+    "from": "/implementos/",
+    "to": "/maquinaria/?categoria=implementos"
+  },
+  {
+    "from": "/wp-content/uploads/2026/04/M108S.pdf",
+    "pdfProductId": "1"
+  },
+  {
+    "from": "/m108s-3/",
+    "to": "/maquinaria/kubota-m108s/"
+  },
+  {
+    "from": "/wp-content/uploads/2026/04/B2401D.pdf",
+    "pdfProductId": "5"
+  },
+  {
+    "from": "/wp-content/uploads/2026/04/M7040D.pdf",
+    "pdfProductId": "8"
+  },
+  {
+    "from": "/wp-content/uploads/2026/04/M8540-Narrow-Power-Crawler.pdf",
+    "pdfProductId": "11"
+  },
+  {
+    "from": "/implementosymaquinas/",
+    "to": "/maquinaria/"
+  },
+  {
+    "from": "/listings/bull-hd-100/",
+    "to": "/maquinaria/bull-hd100-pro/"
+  },
+  {
+    "from": "/listings/av-490-bull/",
+    "to": "/maquinaria/bull-av490/"
+  },
+  {
+    "from": "/listings/page/2/",
+    "to": "/maquinaria/"
+  },
+  {
+    "from": "/maquinaria/bull-hd100/",
+    "to": "/maquinaria/bull-hd100-pro/"
+  },
+  {
+    "from": "/novedades/hd100-datos-para-cotizar/",
+    "to": "/novedades/hd100-pro-datos-para-cotizar/"
+  }
+]

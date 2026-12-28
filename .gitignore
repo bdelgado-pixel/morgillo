@@ -24,3 +24,11 @@ backend/.git-backup/
 backend/config/settings_morgillo_local.py
 backend/config/settings_inventario_test.py
 backend/pdf_prueba_local.pdf
+
+# respaldos locales
+*.bak
+
+.tools/
+.frames_tmp/
+output/
+backend/*.log

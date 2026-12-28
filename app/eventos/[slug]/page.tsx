@@ -4,7 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getEvents } from "@/lib/content";
 type Props={params:Promise<{slug:string}>};
-export async function generateMetadata({params}:Props){const {slug}=await params;const event=(await getEvents()).find(item=>item.slug===slug);return {title:(event?.title || "Evento")+" | Morgillo"};}
+export async function generateMetadata({params}:Props){const {slug}=await params;const event=(await getEvents()).find(item=>item.slug===slug&&item.published);return {title:(event?.title || "Evento")+" | Morgillo",description:event?.excerpt,alternates:{canonical:`/eventos/${slug}/`}};}
 export default async function EventPage({params}:Props){
   const {slug}=await params;const event=(await getEvents()).find(item=>item.slug===slug&&item.published);
   if(!event)notFound();

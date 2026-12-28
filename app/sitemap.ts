@@ -115,7 +115,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     (path) => ({
       url:
         new URL(
-          path,
+          path === "/" ? path : `${path}/`,
           site.url,
         ).toString(),
     }),

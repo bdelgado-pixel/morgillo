@@ -4,7 +4,7 @@ import { getContent } from "@/lib/content";
 import ContactForm from "@/components/contact/ContactForm";
 import { getContactNumbers } from "@/lib/contact";
 type Props={params:Promise<{slug:string}>};
-export async function generateMetadata({params}:Props){const {slug}=await params;const service=(await getContent()).services.find(item=>item.slug===slug);return {title:(service?.title || "Servicio")+" | Morgillo"};}
+export async function generateMetadata({params}:Props){const {slug}=await params;const service=(await getContent()).services.find(item=>item.slug===slug);return {title:(service?.title || "Servicio")+" | Morgillo",description:service?.description,alternates:{canonical:`/servicios/${slug}/`}};}
 export default async function ServicePage({params}:Props){
   const {slug}=await params;const data=await getContent();const service=data.services.find(item=>item.slug===slug);
   if(!service)notFound();

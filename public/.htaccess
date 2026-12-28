@@ -1,5 +1,13 @@
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
+<IfModule mod_alias.c>
+  # Rutas antiguas con equivalencia directa en el catálogo actual.
+  RedirectMatch 301 ^/bull/?$ /marcas/bull/
+  RedirectMatch 301 ^/kubota/?$ /marcas/kubota/
+  RedirectMatch 301 ^/kobelco/?$ /marcas/kobelco/
+  RedirectMatch 301 ^/servicio/?$ /servicios/
+  RedirectMatch 301 ^/contact-us/?$ /contacto/
+</IfModule>
 <IfModule mod_mime.c>
   AddType model/gltf-binary .glb
   AddType application/wasm .wasm

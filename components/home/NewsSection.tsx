@@ -142,8 +142,9 @@ export default function NewsSection({
             </p>
 
 
-            <Link
-              href="/novedades"
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- recarga completa: evita el bug de navegacion interna de /novedades */}
+            <a
+              href="/novedades/"
               className={
                 styles.allLink
               }
@@ -154,7 +155,7 @@ export default function NewsSection({
                 size={19}
                 strokeWidth={1.8}
               />
-            </Link>
+            </a>
           </div>
         </div>
 
@@ -556,8 +557,9 @@ export default function NewsSection({
           </div>
 
 
-          <Link
-            href="/novedades"
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- recarga completa: evita el bug de navegacion interna de /novedades */}
+          <a
+            href="/novedades/"
             className={
               styles.bottomLink
             }
@@ -568,7 +570,7 @@ export default function NewsSection({
               size={18}
               strokeWidth={1.8}
             />
-          </Link>
+          </a>
         </div>
       </div>
     </section>

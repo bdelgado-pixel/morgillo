@@ -21,6 +21,7 @@ export default defineConfig([
      * Dependencies
      */
     "node_modules/**",
+    ".tools/**",
 
     /*
      * Django / Python
